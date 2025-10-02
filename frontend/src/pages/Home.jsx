@@ -77,12 +77,9 @@ function Home() {
       <section className="relative overflow-hidden" style={heroBackground}>
         <div className="mx-auto flex w-full max-w-[1152px] flex-col gap-14 px-5 pb-16 pt-8 md:px-10 lg:px-12">
           <div className="grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
-            <div className="flex flex-col items-center gap-10 text-center lg:items-start lg:text-left">
+            <div className="flex flex-col items-center gap-8 text-center lg:items-start lg:text-left">
               <div className="space-y-6">
-                <p className="text-[0.7rem] font-semibold uppercase tracking-[0.06em] text-[#8A8FA1]">
-                  Thakkar Engineering Corporation
-                </p>
-                <h1 className="text-balance bg-gradient-to-br from-[#f8fafc] via-[#d7dbe7] to-[#7a8298] bg-clip-text text-[2.75rem] font-semibold leading-tight text-transparent drop-shadow-[0_12px_35px_rgba(122,130,152,0.28)] sm:text-5xl lg:text-6xl">
+                <h1 className="mx-auto max-w-[48rem] bg-gradient-to-br from-[#f8fafc] via-[#d7dbe7] to-[#7a8298] bg-clip-text text-[2.75rem] font-semibold leading-[1.08] text-transparent drop-shadow-[0_12px_35px_rgba(122,130,152,0.28)] sm:text-5xl lg:mx-0 lg:text-6xl">
                   Sourcing Excellence in Electrical, Electronics & Instrumentation
                 </h1>
                 <p className="max-w-xl text-base leading-relaxed text-[#C0C3CE]">
@@ -119,7 +116,7 @@ function Home() {
                 fallbackSrc={heroFallback}
                 alt="TEC hero montage"
                 hint="Add hero artwork at public/media/home-hero.png"
-                className="mt-6 h-[320px] w-full max-w-[360px] rounded-[32px] scale-[2.6] lg:scale-[4.0] md:realtive bottom-10 px-6 py-10 sm:max-w-[420px] lg:mt-0 lg:max-w-[460px]"
+                className="mt-6 h-[320px] w-full max-w-[360px] rounded-[32px] px-6 py-10 sm:max-w-[420px] lg:mt-0 lg:max-w-[460px]"
                 imgClassName="rounded-[20px] drop-shadow-[0_25px_60px_rgba(225,55,48,0.18)]"
               />
             </div>
@@ -130,8 +127,46 @@ function Home() {
 
       <div className="bg-[#07080C]">
         <div className="mx-auto flex w-full max-w-[1152px] flex-col gap-24 px-5 pb-16 pt-12 md:px-10 lg:px-12">
-          <section className="grid gap-16 lg:grid-cols-[0.65fr_0.35fr]">
-            <div className="space-y-14">
+          <section className="grid gap-16 lg:grid-cols-[minmax(320px,0.42fr)_minmax(0,0.58fr)] lg:items-start lg:justify-items-center lg:gap-20">
+            <div className="order-2 space-y-12 lg:order-1 lg:sticky lg:top-28 lg:self-start lg:justify-self-end">
+              <div className="flex flex-col items-center gap-6 text-center">
+                <span className="text-[0.7rem] uppercase tracking-[0.06em] text-[#8A8FA1]">Circuitry Core Illustration</span>
+                <IllustrationSlot
+                  src="/media/home-circuit.svg"
+                  alt="Circuit core illustration"
+                  hint="Add circuit illustration at public/media/home-circuit.svg"
+                  className="flex h-[300px] w-[300px] items-center justify-center rounded-full border border-[rgba(255,198,40,0.5)] bg-[radial-gradient(circle_at_50%_38%,rgba(255,198,40,0.16),rgba(7,8,12,0.92))] p-3 shadow-[0_28px_90px_rgba(0,0,0,0.55)]"
+                  imgClassName="rounded-full scale-[1.2]"
+                  objectFit="cover"
+                />
+                <p className="text-sm text-[#B7BAC5]">
+                  Glow lines orbit the circuit core, spotlighting our instrumentation, tanker earthing, factory and grid support services.
+                </p>
+              </div>
+              <div className="space-y-6 rounded-[32px] bg-[linear-gradient(150deg,#1d1f27_0%,#101117_100%)] px-10 py-8 shadow-[0_30px_80px_rgba(0,0,0,0.45)]">
+                <h3 className="text-xl font-semibold text-[#FFC628]">Reliable Components Across Every Industry</h3>
+                <p className="text-sm text-[#B7BAC5]">Why TEC?</p>
+                <ul className="list-disc space-y-2 pl-6 text-sm text-[#B7BAC5]">
+                  {whyItems.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+              <div className="space-y-6 rounded-[32px] bg-[#FFC628] px-8 py-10 text-left text-[#0B0C0F] shadow-[0_0_60px_rgba(255,198,40,0.45)]">
+                <h3 className="text-2xl font-semibold">
+                  Build Smarter with the Partner Industries Trust
+                </h3>
+                <p className="text-sm text-[#3D3002]">Industrial sourcing simplified</p>
+                <button
+                  className="cursor-pointer w-full rounded-full bg-[#0B0C0F] px-8 py-3 text-sm font-semibold uppercase tracking-[0.06em] text-[#FFC628] transition-colors duration-200 hover:bg-[#14161d]"
+                  onClick={() => navigate('/quote')}
+                >
+                  Request a Quote Now
+                </button>
+              </div>
+            </div>
+
+            <div className="order-1 w-full space-y-14 lg:order-2 lg:max-w-[640px] lg:justify-self-start">
               <div className="space-y-8">
                 <h2 className="text-2xl font-semibold text-[#F5F6FA]">Our Product Lines</h2>
                 <ul className="space-y-6 text-sm text-[#B7BAC5]">
@@ -166,44 +201,6 @@ function Home() {
                     </div>
                   ))}
                 </div>
-              </div>
-            </div>
-
-            <div className="space-y-12">
-              <div className="flex flex-col items-center gap-6 text-center">
-                <span className="text-[0.7rem] uppercase tracking-[0.06em] text-[#8A8FA1]">Circuitry Core Illustration</span>
-                <IllustrationSlot
-                  src="/media/home-circuit.png"
-                  alt="Circuit core illustration"
-                  hint="Add circuit illustration at public/media/home-circuit.png"
-                  className="flex h-[260px] w-[260px] items-center justify-center rounded-full border border-[rgba(255,198,40,0.5)] bg-[radial-gradient(circle_at_50%_38%,rgba(255,198,40,0.16),rgba(7,8,12,0.92))] p-3 shadow-[0_28px_90px_rgba(0,0,0,0.55)] sm:h-[280px] sm:w-[280px]"
-                  imgClassName="rounded-full"
-                  objectFit="cover"
-                />
-                <p className="text-sm text-[#B7BAC5]">
-                  Glow lines orbit the circuit core, spotlighting our instrumentation, tanker earthing, factory and grid support services.
-                </p>
-              </div>
-              <div className="space-y-6 rounded-[32px] bg-[linear-gradient(150deg,#1d1f27_0%,#101117_100%)] px-10 py-8 shadow-[0_30px_80px_rgba(0,0,0,0.45)]">
-                <h3 className="text-xl font-semibold text-[#FFC628]">Reliable Components Across Every Industry</h3>
-                <p className="text-sm text-[#B7BAC5]">Why TEC?</p>
-                <ul className="list-disc space-y-2 pl-6 text-sm text-[#B7BAC5]">
-                  {whyItems.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </div>
-              <div className="space-y-6 rounded-[32px] bg-[#FFC628] px-8 py-10 text-left text-[#0B0C0F] shadow-[0_0_60px_rgba(255,198,40,0.45)]">
-                <h3 className="text-2xl font-semibold">
-                  Build Smarter with the Partner Industries Trust
-                </h3>
-                <p className="text-sm text-[#3D3002]">Industrial sourcing simplified</p>
-                <button
-                  className="cursor-pointer w-full rounded-full bg-[#0B0C0F] px-8 py-3 text-sm font-semibold uppercase tracking-[0.06em] text-[#FFC628] transition-colors duration-200 hover:bg-[#14161d]"
-                  onClick={() => navigate('/quote')}
-                >
-                  Request a Quote Now
-                </button>
               </div>
             </div>
           </section>

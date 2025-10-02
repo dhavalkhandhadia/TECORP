@@ -71,10 +71,10 @@ function Products() {
           </div>
           <div className="flex w-full justify-center lg:justify-end">
             <IllustrationSlot
-              src="/media/products-hero.png"
+              src="/media/products-hero.svg"
               alt="Products hero illustration"
               hint="Add products hero illustration at public/media/products-hero.png"
-              className="h-[320px] w-full max-w-[420px] rounded-[32px] border border-dashed border-[#3B3E4B] px-6"
+              className="h-[320px] w-full max-w-[420px] scale-[1.65] rounded-[32px]  px-6"
             />
           </div>
         </div>

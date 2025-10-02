@@ -160,7 +160,7 @@ function Layout() {
             <motion.div
               initial={{ y: -24, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
-              exit={{ y: -16, opacity: 0 }}
+              exit={{ opacity: 0 }}
               transition={mobileSheetTransition}
               className="relative mx-5 mt-[88px] overflow-hidden rounded-2xl border border-[#1F2130] bg-[rgba(11,12,18,0.95)] shadow-[0_24px_65px_rgba(0,0,0,0.6)]"
             >
