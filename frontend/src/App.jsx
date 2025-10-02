@@ -64,7 +64,6 @@ function Layout() {
   const location = useLocation()
   const [mobileOpen, setMobileOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const [fullGradient, setFullGradient] = useState(false)
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' })
@@ -86,16 +85,15 @@ function Layout() {
   }, [])
 
   const handleMobileNavClick = () => setMobileOpen(false)
-  const toggleGradient = () => setFullGradient((prev) => !prev)
 
   const headerClasses = `sticky top-0 z-40 border-b transition-[background-color,backdrop-filter,box-shadow,border-color] duration-500 ${
     scrolled
-      ? 'border-[#1C1E27] bg-[rgba(7,8,12,0.38)] backdrop-blur-xl shadow-[0_12px_45px_rgba(0,0,0,0.35)]'
+      ? 'border-[#1C1E27] bg-[rgba(7,8,12,0.88)] backdrop-blur-xl shadow-[0_12px_45px_rgba(0,0,0,0.35)]'
       : 'border-transparent bg-[rgba(7,8,12,0.05)] backdrop-blur-none shadow-none'
   }`
 
   return (
-    <div className="flex min-h-screen flex-col  text-[#F5F6FA]">
+    <div className="flex min-h-screen flex-col bg-[#07080C] text-[#F5F6FA]">
       <header className={headerClasses}>
         <div className="mx-auto flex w-full max-w-[1152px] items-center justify-between gap-5 px-5 py-4 md:px-10 lg:px-12">
           <Link
@@ -152,14 +150,6 @@ function Layout() {
             >
               Get a Quote
             </Link>
-            <button
-              type="button"
-              onClick={toggleGradient}
-              aria-pressed={fullGradient}
-              className="hidden cursor-pointer rounded-full border border-[#1F2130] px-4 py-2 text-[0.7rem] font-semibold uppercase tracking-[0.08em] text-[#D1D4E0] transition-colors duration-200 hover:border-[#FFC628] hover:text-[#FFC628] sm:inline-flex"
-            >
-              {fullGradient ? 'Base Gradient' : 'Full Gradient'}
-            </button>
             <button
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
@@ -226,17 +216,6 @@ function Layout() {
                 >
                   Request a Quote <span className="text-xs">→</span>
                 </Link>
-                <button
-                  type="button"
-                  onClick={() => {
-                    toggleGradient()
-                    handleMobileNavClick()
-                  }}
-                  aria-pressed={fullGradient}
-                  className="flex items-center justify-between px-5 py-4 uppercase tracking-[0.08em] text-[#C7CBD9] transition-colors duration-200 hover:text-[#FFC628]"
-                >
-                  {fullGradient ? 'Base Gradient' : 'Full Gradient'} <span className="text-xs">↔</span>
-                </button>
               </nav>
             </motion.div>
           </motion.div>
@@ -244,7 +223,7 @@ function Layout() {
       </AnimatePresence>
 
       <div className="flex-1">
-        <Outlet context={{ fullGradient }} />
+        <Outlet />
       </div>
 
       <footer className="border-t border-[#1C1E27] bg-[linear-gradient(180deg,#0b0c11_0%,#05060b_100%)]">

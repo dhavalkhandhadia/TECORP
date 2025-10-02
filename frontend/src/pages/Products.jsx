@@ -74,7 +74,8 @@ function Products() {
               src="/media/products-hero.svg"
               alt="Products hero illustration"
               hint="Add products hero illustration at public/media/products-hero.png"
-              className="h-[320px] w-full max-w-[420px] scale-[1.65] rounded-[32px]  px-6"
+              className="h-[320px] w-full max-w-[430px] overflow-hidden rounded-[32px] px-6"
+              imgClassName="scale-110 lg:scale-[1.3]"
             />
           </div>
         </div>
@@ -184,7 +185,7 @@ function Products() {
               >
                 ×
               </button>
-              <div className="flex items-start justify-between gap-6 pr-6">
+              <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between sm:pr-6">
                 <div className="space-y-3">
                   <p className="text-[0.7rem] uppercase tracking-[0.08em] text-[#8A8FA1]">Category Insight</p>
                   <h3 className="text-3xl font-semibold text-[#FFC628]">{selectedGroup.title}</h3>
