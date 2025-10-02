@@ -122,11 +122,11 @@ function Home() {
             </div>
           </div>
         </div>
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent via-[#08090d] to-[#07080C]" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent via-[#08090d]/80 to-[#07080C]" />
       </section>
 
       <div className="bg-[#07080C]">
-        <div className="mx-auto flex w-full max-w-[1152px] flex-col gap-24 px-5 pb-16 pt-12 md:px-10 lg:px-12">
+        <div className="mx-auto flex w-full max-w-[1152px] flex-col gap-24 px-5 pb-16 pt-8 md:px-10 lg:px-12">
           <section className="grid gap-16 lg:grid-cols-[minmax(320px,0.4fr)_minmax(0,0.6fr)] lg:items-start lg:justify-items-center lg:gap-20">
             <div className="order-2 space-y-12 lg:order-1 lg:sticky lg:top-28 lg:self-start lg:justify-self-center">
               <div className="flex flex-col items-center gap-6 text-center">
