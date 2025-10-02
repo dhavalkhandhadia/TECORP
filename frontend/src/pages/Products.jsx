@@ -179,7 +179,7 @@ function Products() {
               <button
                 type="button"
                 onClick={() => setActiveGroup(null)}
-                className="absolute right-5 top-5 flex h-9 w-9 items-center justify-center rounded-full border border-[#2A2D38] text-[#8A8FA1] transition-colors duration-200 hover:border-[#FFC628] hover:text-[#FFC628]"
+                className="absolute right-5 top-5 flex h-10 w-10 items-center justify-center rounded-full border border-[#2A2D38] text-lg text-[#8A8FA1] transition-colors duration-200 hover:border-[#FFC628] hover:text-[#FFC628] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFC628]/70"
                 aria-label="Close product details"
               >
                 ×

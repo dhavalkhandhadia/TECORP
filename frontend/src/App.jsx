@@ -70,6 +70,8 @@ function Layout() {
     setMobileOpen(false)
   }, [location.pathname])
 
+  const handleMobileNavClick = () => setMobileOpen(false)
+
   return (
     <div className="flex min-h-screen flex-col bg-[#07080C] text-[#F5F6FA]">
       <header className="sticky top-0 z-40 border-b border-[#1C1E27] bg-[rgba(7,8,12,0.82)] backdrop-blur-xl">
@@ -122,15 +124,15 @@ function Layout() {
               className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#1F2130] bg-[rgba(13,15,21,0.72)] text-[#F5F6FA] transition-colors duration-200 hover:border-[#FFC628] hover:text-[#FFC628] sm:hidden"
               aria-label="Toggle navigation"
             >
-              <span className="relative block h-4 w-4">
+              <span className="relative flex h-[14px] w-[18px] flex-col items-center justify-between">
                 <span
-                  className={`absolute left-0 h-[2px] w-full rounded-full bg-current transition-transform duration-200 ${mobileOpen ? 'translate-y-[6px] rotate-45' : '-translate-y-[5px]'}`}
+                  className={`h-[2px] w-full rounded-full bg-current transition-transform duration-200 ${mobileOpen ? 'translate-y-[6px] rotate-45' : ''}`}
                 />
                 <span
-                  className={`absolute left-0 h-[2px] w-full rounded-full bg-current transition-opacity duration-200 ${mobileOpen ? 'opacity-0' : 'opacity-100'}`}
+                  className={`h-[2px] w-full rounded-full bg-current transition-opacity duration-200 ${mobileOpen ? 'opacity-0' : 'opacity-100'}`}
                 />
                 <span
-                  className={`absolute left-0 h-[2px] w-full rounded-full bg-current transition-transform duration-200 ${mobileOpen ? '-translate-y-[6px] -rotate-45' : 'translate-y-[5px]'}`}
+                  className={`h-[2px] w-full rounded-full bg-current transition-transform duration-200 ${mobileOpen ? '-translate-y-[6px] -rotate-45' : ''}`}
                 />
               </span>
             </button>
@@ -154,6 +156,7 @@ function Layout() {
                       isActive ? 'bg-[#FFC628]/10 text-[#FFC628]' : 'text-[#C7CBD9] hover:text-[#FFC628]'
                     }`
                   }
+                  onClick={handleMobileNavClick}
                 >
                   {link.label}
                   <span className="text-xs">→</span>
@@ -162,6 +165,7 @@ function Layout() {
               <Link
                 to="/quote"
                 className="flex items-center justify-between px-5 py-4 uppercase tracking-[0.08em] text-[#FFC628] transition-colors duration-200 hover:text-white"
+                onClick={handleMobileNavClick}
               >
                 Request a Quote <span className="text-xs">→</span>
               </Link>
