@@ -88,8 +88,8 @@ function Layout() {
 
   const headerClasses = `sticky top-0 z-40 border-b transition-[background-color,backdrop-filter,box-shadow,border-color] duration-500 ${
     scrolled
-      ? 'border-[#1C1E27] bg-[rgba(7,8,12,0.88)] backdrop-blur-xl shadow-[0_12px_45px_rgba(0,0,0,0.35)]'
-      : 'border-transparent bg-[rgba(7,8,12,0.05)] backdrop-blur-none shadow-none'
+      ? 'border-[#1C1E27] bg-[#07080C] backdrop-blur-xl shadow-[0_12px_45px_rgba(0,0,0,0.35)]'
+      : 'border-[#1C1E27] bg-[#07080C] backdrop-blur-none shadow-none'
   }`
 
   const pageBackground = {

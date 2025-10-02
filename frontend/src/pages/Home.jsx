@@ -79,8 +79,10 @@ function Home() {
           <div className="grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
             <div className="flex flex-col items-center gap-8 text-center lg:items-start lg:text-left">
               <div className="space-y-6">
-                <h1 className="mx-auto max-w-[48rem] bg-gradient-to-br from-[#f8fafc] via-[#d7dbe7] to-[#7a8298] bg-clip-text text-[2.75rem] font-semibold leading-[1.08] text-transparent drop-shadow-[0_12px_35px_rgba(122,130,152,0.28)] sm:text-5xl lg:mx-0 lg:text-6xl">
-                  Sourcing Excellence in Electrical, Electronics & Instrumentation
+                <h1 className="mx-auto max-w-5xl text-center text-4xl font-semibold tracking-tighter text-white sm:text-5xl lg:mx-0 lg:text-left xl:text-6xl/none __className_bb4e88">
+                  <span className="bg-gradient-to-r from-foreground/60 via-foreground to-foreground/60 bg-clip-text text-transparent dark:from-muted-foreground/55 dark:via-foreground dark:to-muted-foreground/55">
+                    Sourcing Excellence in Electrical, Electronics & Instrumentation
+                  </span>
                 </h1>
                 <p className="max-w-xl text-base leading-relaxed text-[#C0C3CE]">
                   50+ years of trusted expertise in cables, instrumentation, tanker earthing, safety systems, and precision piping.

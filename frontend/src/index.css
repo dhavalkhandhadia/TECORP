@@ -4,6 +4,8 @@
 @layer base {
   :root {
     color-scheme: dark;
+    --foreground: 248 250 252;
+    --muted-foreground: 122 130 152;
   }
 
   body {
