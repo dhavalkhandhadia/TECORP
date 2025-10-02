@@ -1,6 +1,6 @@
 import { Routes, Route, NavLink, Outlet, Link, useLocation } from 'react-router-dom'
 import { useEffect, useState } from 'react'
-import { motion } from 'framer-motion'
+import { AnimatePresence, motion } from 'framer-motion'
 import './index.css'
 import Home from './pages/Home.jsx'
 import Products from './pages/Products.jsx'
@@ -57,6 +57,9 @@ const navHighlightTransition = {
   damping: 34,
   mass: 0.7,
 }
+
+const mobileOverlayTransition = { duration: 0.35, ease: 'easeInOut' }
+const mobileSheetTransition = { duration: 0.35, ease: 'easeOut' }
 
 function Layout() {
   const location = useLocation()
@@ -138,41 +141,57 @@ function Layout() {
             </button>
           </div>
         </div>
-        <motion.div
-          className="sm:hidden"
-          initial={false}
-          animate={mobileOpen ? 'open' : 'closed'}
-          variants={{ open: { height: 'auto', opacity: 1 }, closed: { height: 0, opacity: 0 } }}
-          transition={{ duration: 0.25, ease: 'easeInOut' }}
-        >
-          <div className="mx-5 mb-4 overflow-hidden rounded-2xl border border-[#1F2130] bg-[rgba(11,12,18,0.94)] shadow-[0_24px_65px_rgba(0,0,0,0.5)]">
-            <nav className="flex flex-col divide-y divide-[#1F2130]/70 text-sm">
-              {navLinks.map((link) => (
-                <NavLink
-                  key={link.to}
-                  to={link.to}
-                  className={({ isActive }) =>
-                    `flex items-center justify-between px-5 py-4 uppercase tracking-[0.08em] transition-colors duration-200 ${
-                      isActive ? 'bg-[#FFC628]/10 text-[#FFC628]' : 'text-[#C7CBD9] hover:text-[#FFC628]'
-                    }`
-                  }
+      </header>
+
+      <AnimatePresence>
+        {mobileOpen ? (
+          <motion.div
+            key="mobile-nav"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={mobileOverlayTransition}
+            className="fixed inset-0 z-50 sm:hidden"
+          >
+            <div
+              className="absolute inset-0 bg-[rgba(7,8,12,0.62)] backdrop-blur-sm"
+              onClick={() => setMobileOpen(false)}
+            />
+            <motion.div
+              initial={{ y: -24, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              exit={{ y: -16, opacity: 0 }}
+              transition={mobileSheetTransition}
+              className="relative mx-5 mt-[88px] overflow-hidden rounded-2xl border border-[#1F2130] bg-[rgba(11,12,18,0.95)] shadow-[0_24px_65px_rgba(0,0,0,0.6)]"
+            >
+              <nav className="flex flex-col divide-y divide-[#1F2130]/70 text-sm">
+                {navLinks.map((link) => (
+                  <NavLink
+                    key={link.to}
+                    to={link.to}
+                    className={({ isActive }) =>
+                      `flex items-center justify-between px-5 py-4 uppercase tracking-[0.08em] transition-colors duration-200 ${
+                        isActive ? 'bg-[#FFC628]/10 text-[#FFC628]' : 'text-[#C7CBD9] hover:text-[#FFC628]'
+                      }`
+                    }
+                    onClick={handleMobileNavClick}
+                  >
+                    {link.label}
+                    <span className="text-xs">→</span>
+                  </NavLink>
+                ))}
+                <Link
+                  to="/quote"
+                  className="flex items-center justify-between px-5 py-4 uppercase tracking-[0.08em] text-[#FFC628] transition-colors duration-200 hover:text-white"
                   onClick={handleMobileNavClick}
                 >
-                  {link.label}
-                  <span className="text-xs">→</span>
-                </NavLink>
-              ))}
-              <Link
-                to="/quote"
-                className="flex items-center justify-between px-5 py-4 uppercase tracking-[0.08em] text-[#FFC628] transition-colors duration-200 hover:text-white"
-                onClick={handleMobileNavClick}
-              >
-                Request a Quote <span className="text-xs">→</span>
-              </Link>
-            </nav>
-          </div>
-        </motion.div>
-      </header>
+                  Request a Quote <span className="text-xs">→</span>
+                </Link>
+              </nav>
+            </motion.div>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
 
       <div className="flex-1">
         <Outlet />
