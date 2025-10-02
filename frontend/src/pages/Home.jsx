@@ -79,15 +79,6 @@ function Home() {
           <div className="grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
             <div className="flex flex-col items-center gap-8 text-center lg:items-start lg:text-left">
               <div className="space-y-6">
-                <div className="flex items-center justify-center gap-3 sm:justify-start">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full border border-dashed border-[#FFC628]/60 text-[0.65rem] uppercase tracking-[0.08em] text-[#FFC628]">
-                    Logo
-                  </span>
-                  <div className="text-left">
-                    <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#F5F6FA]">Company Name</p>
-                    <p className="text-[0.68rem] text-[#8A8FA1]">Location Placeholder</p>
-                  </div>
-                </div>
                 <h1 className="mx-auto max-w-[48rem] bg-gradient-to-br from-[#f8fafc] via-[#d7dbe7] to-[#7a8298] bg-clip-text text-[2.75rem] font-semibold leading-[1.08] text-transparent drop-shadow-[0_12px_35px_rgba(122,130,152,0.28)] sm:text-5xl lg:mx-0 lg:text-6xl">
                   Sourcing Excellence in Electrical, Electronics & Instrumentation
                 </h1>

@@ -11,7 +11,6 @@ import Quote from './pages/Quote.jsx'
 import Privacy from './pages/Privacy.jsx'
 import Terms from './pages/Terms.jsx'
 import Compliance from './pages/Compliance.jsx'
-import logoMark from './assets/logo-mark.svg'
 
 const navLinks = [
   { label: 'Home', to: '/' },
@@ -87,21 +86,33 @@ function Layout() {
 
   const handleMobileNavClick = () => setMobileOpen(false)
 
-  const headerClasses = `sticky top-0 z-40 border-b border-[#1C1E27] transition-[background-color,backdrop-filter,box-shadow] duration-500 ${
+  const headerClasses = `sticky top-0 z-40 border-b transition-[background-color,backdrop-filter,box-shadow,border-color] duration-500 ${
     scrolled
-      ? 'bg-[rgba(7,8,12,0.88)] backdrop-blur-xl shadow-[0_12px_45px_rgba(0,0,0,0.35)]'
-      : 'bg-[rgba(7,8,12,0.18)] backdrop-blur-lg shadow-none'
+      ? 'border-[#1C1E27] bg-[rgba(7,8,12,0.38)] backdrop-blur-xl shadow-[0_12px_45px_rgba(0,0,0,0.35)]'
+      : 'border-transparent bg-[rgba(7,8,12,0.05)] backdrop-blur-none shadow-none'
   }`
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#07080C] text-[#F5F6FA]">
+    <div className="flex min-h-screen flex-col  text-[#F5F6FA]">
       <header className={headerClasses}>
         <div className="mx-auto flex w-full max-w-[1152px] items-center justify-between gap-5 px-5 py-4 md:px-10 lg:px-12">
-          <Link to="/" className="flex items-center" aria-label="Thakkar Engineering Corporation">
-            <img src={logoMark} alt="TEC mark" className="h-10 w-10" />
+          <Link
+            to="/"
+            className="flex items-center gap-3"
+            aria-label="Thakkar Engineering Corporation"
+          >
+            <span className="flex h-10 w-10 items-center justify-center rounded-full border border-dashed border-[#FFC628]/60 text-[0.65rem] font-semibold uppercase tracking-[0.08em] text-[#FFC628]">
+              Logo
+            </span>
+            <div className="hidden sm:flex flex-col text-left leading-tight">
+              <span className="text-xs font-semibold uppercase tracking-[0.12em] text-[#F5F6FA]">
+                Company Name
+              </span>
+              <span className="text-[0.68rem] text-[#8A8FA1]">Location Placeholder</span>
+            </div>
           </Link>
 
-          <nav className="hidden items-center gap-1 rounded-full border border-[#1F2130]/70 bg-[rgba(13,15,21,0.72)] px-1.5 py-1 text-[0.72rem] font-medium uppercase text-[#A4A8B8] lg:flex">
+          <nav className="hidden items-center gap-1 rounded-full border border-[#1F2130]/70  px-1.5 py-1 text-[0.72rem] font-medium uppercase text-[#A4A8B8] lg:flex">
             {navLinks.map((link) => (
               <NavLink key={link.to} to={link.to} end={link.to === '/'} className="relative block rounded-full">
                 {({ isActive }) => (
