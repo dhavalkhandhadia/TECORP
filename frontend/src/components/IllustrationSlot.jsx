@@ -16,7 +16,7 @@ function IllustrationSlot({
 
   return (
     <div
-      className={`relative flex items-center justify-center bg-[rgba(11,12,18,0.55)] text-xs uppercase tracking-[0.08em] text-[#8A8FA1] ${className}`.trim()}
+      className={`relative flex items-center justify-center  text-xs uppercase tracking-[0.08em] text-[#8A8FA1] ${className}`.trim()}
     >
       {displaySrc ? (
         <img

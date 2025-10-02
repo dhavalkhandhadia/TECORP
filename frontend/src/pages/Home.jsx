@@ -119,7 +119,7 @@ function Home() {
                 fallbackSrc={heroFallback}
                 alt="TEC hero montage"
                 hint="Add hero artwork at public/media/home-hero.png"
-                className="mt-6 h-[320px] w-full max-w-[360px] rounded-[32px]  px-6 py-10 sm:max-w-[420px] lg:mt-0 lg:max-w-[460px]"
+                className="mt-6 h-[320px] w-full max-w-[360px] rounded-[32px] md:scale-[2.6] lg:scale-[4.0] md:realtive bottom-10 px-6 py-10 sm:max-w-[420px] lg:mt-0 lg:max-w-[460px]"
                 imgClassName="rounded-[20px] drop-shadow-[0_25px_60px_rgba(225,55,48,0.18)]"
               />
             </div>
