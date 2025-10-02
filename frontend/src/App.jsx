@@ -64,6 +64,7 @@ const mobileSheetTransition = { duration: 0.35, ease: 'easeOut' }
 function Layout() {
   const location = useLocation()
   const [mobileOpen, setMobileOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' })
@@ -73,11 +74,28 @@ function Layout() {
     setMobileOpen(false)
   }, [location.pathname])
 
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 32)
+    }
+
+    handleScroll()
+    window.addEventListener('scroll', handleScroll, { passive: true })
+
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
   const handleMobileNavClick = () => setMobileOpen(false)
+
+  const headerClasses = `sticky top-0 z-40 border-b border-[#1C1E27] transition-[background-color,backdrop-filter,box-shadow] duration-500 ${
+    scrolled
+      ? 'bg-[rgba(7,8,12,0.88)] backdrop-blur-xl shadow-[0_12px_45px_rgba(0,0,0,0.35)]'
+      : 'bg-[rgba(7,8,12,0.18)] backdrop-blur-lg shadow-none'
+  }`
 
   return (
     <div className="flex min-h-screen flex-col bg-[#07080C] text-[#F5F6FA]">
-      <header className="sticky top-0 z-40 border-b border-[#1C1E27] bg-[rgba(7,8,12,0.82)] backdrop-blur-xl">
+      <header className={headerClasses}>
         <div className="mx-auto flex w-full max-w-[1152px] items-center justify-between gap-5 px-5 py-4 md:px-10 lg:px-12">
           <Link to="/" className="flex items-center" aria-label="Thakkar Engineering Corporation">
             <img src={logoMark} alt="TEC mark" className="h-10 w-10" />

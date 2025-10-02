@@ -79,6 +79,15 @@ function Home() {
           <div className="grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
             <div className="flex flex-col items-center gap-8 text-center lg:items-start lg:text-left">
               <div className="space-y-6">
+                <div className="flex items-center justify-center gap-3 sm:justify-start">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full border border-dashed border-[#FFC628]/60 text-[0.65rem] uppercase tracking-[0.08em] text-[#FFC628]">
+                    Logo
+                  </span>
+                  <div className="text-left">
+                    <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#F5F6FA]">Company Name</p>
+                    <p className="text-[0.68rem] text-[#8A8FA1]">Location Placeholder</p>
+                  </div>
+                </div>
                 <h1 className="mx-auto max-w-[48rem] bg-gradient-to-br from-[#f8fafc] via-[#d7dbe7] to-[#7a8298] bg-clip-text text-[2.75rem] font-semibold leading-[1.08] text-transparent drop-shadow-[0_12px_35px_rgba(122,130,152,0.28)] sm:text-5xl lg:mx-0 lg:text-6xl">
                   Sourcing Excellence in Electrical, Electronics & Instrumentation
                 </h1>
@@ -117,7 +126,7 @@ function Home() {
                 alt="TEC hero montage"
                 hint="Add hero artwork at public/media/home-hero.png"
                 className="mt-6 h-[320px] w-full max-w-[360px] rounded-[32px] px-6 py-10 sm:max-w-[420px] lg:mt-0 lg:max-w-[460px]"
-                imgClassName="rounded-[20px] scale-[3.5] drop-shadow-[0_25px_60px_rgba(225,55,48,0.18)]"
+                imgClassName="rounded-[20px] scale-[1.5] lg:scale-[2.4] drop-shadow-[0_25px_60px_rgba(225,55,48,0.18)]"
               />
             </div>
           </div>
@@ -127,8 +136,8 @@ function Home() {
 
       <div className="bg-[#07080C]">
         <div className="mx-auto flex w-full max-w-[1152px] flex-col gap-24 px-5 pb-16 pt-12 md:px-10 lg:px-12">
-          <section className="grid gap-16 lg:grid-cols-[minmax(320px,0.42fr)_minmax(0,0.58fr)] lg:items-start lg:justify-items-center lg:gap-20">
-            <div className="order-2 space-y-12 lg:order-1 lg:sticky lg:top-28 lg:self-start lg:justify-self-end">
+          <section className="grid gap-16 lg:grid-cols-[minmax(320px,0.4fr)_minmax(0,0.6fr)] lg:items-start lg:justify-items-center lg:gap-20">
+            <div className="order-2 space-y-12 lg:order-1 lg:sticky lg:top-28 lg:self-start lg:justify-self-center">
               <div className="flex flex-col items-center gap-6 text-center">
                 <span className="text-[0.7rem] uppercase tracking-[0.06em] text-[#8A8FA1]">Circuitry Core Illustration</span>
                 <IllustrationSlot
@@ -166,7 +175,7 @@ function Home() {
               </div>
             </div>
 
-            <div className="order-1 w-full space-y-14 lg:order-2 lg:max-w-[640px] lg:justify-self-start">
+            <div className="order-1 w-full space-y-14 lg:order-2 lg:max-w-[640px] lg:justify-self-center">
               <div className="space-y-8">
                 <h2 className="text-2xl font-semibold text-[#F5F6FA]">Our Product Lines</h2>
                 <ul className="space-y-6 text-sm text-[#B7BAC5]">
