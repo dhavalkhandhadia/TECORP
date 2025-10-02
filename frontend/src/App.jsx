@@ -1,4 +1,8 @@
+import { useState } from 'react'
+import { motion } from 'framer-motion'
 import './index.css'
+
+const navItems = ['Overview', 'Product Lines', 'Industries', 'Contact']
 
 const stats = [
   { value: '750k+', label: 'Parts Supplied' },
@@ -63,18 +67,44 @@ const faqs = [
 ]
 
 function App() {
+  const [activeNav, setActiveNav] = useState(navItems[0])
+
   return (
     <main className="min-h-screen bg-[#07080C] text-[#F5F6FA]">
       <section className="relative overflow-hidden bg-[radial-gradient(circle_at_top_left,rgba(255,198,40,0.22),transparent_58%),radial-gradient(circle_at_70%_15%,rgba(225,55,48,0.25),transparent_65%),linear-gradient(160deg,#161820_0%,#090A0E_100%)]">
-        <div className="mx-auto flex w-full max-w-[1152px] flex-col gap-14 px-6 pb-16 pt-8 md:px-10 lg:px-12">
-          <header className="flex items-center justify-between gap-6">
+        <div className="mx-auto flex w-full max-w-[1152px] flex-col gap-14 px-6 pb-16 pt-6 md:px-10 lg:px-12">
+          <header className="flex items-center justify-between gap-6 py-3">
             <div className="flex items-center gap-3">
               <div className="h-10 w-32 rounded-md border border-dashed border-[#FFC628]/60" aria-hidden="true" />
-              <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#8A8FA1]">
+              <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#8A8FA1]">
                 Thakkar Engineering Corporation
               </span>
             </div>
-            <button className="cursor-pointer rounded-full border border-[#FFC628] px-6 py-2 text-xs font-semibold uppercase tracking-[0.32em] text-[#FFC628] transition-colors duration-200 hover:bg-[rgba(255,198,40,0.08)]">
+            <nav className="hidden items-center gap-2 rounded-full border border-[#1F2129] bg-[rgba(9,10,15,0.68)] p-1.5 shadow-[0_14px_30px_rgba(0,0,0,0.35)] md:flex">
+              {navItems.map((item) => {
+                const isActive = item === activeNav
+                return (
+                  <button
+                    key={item}
+                    type="button"
+                    onClick={() => setActiveNav(item)}
+                    className="relative rounded-full px-4 py-2 text-sm font-medium text-[#CED1DD] transition-colors duration-200 hover:text-white"
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="nav-highlight"
+                        className="absolute inset-0 rounded-full bg-[#FFC628]"
+                        transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                      />
+                    )}
+                    <span className="relative z-10 text-xs font-semibold uppercase tracking-[0.12em] text-inherit">
+                      {item}
+                    </span>
+                  </button>
+                )
+              })}
+            </nav>
+            <button className="cursor-pointer rounded-full border border-[#FFC628] px-6 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#FFC628] transition-colors duration-200 hover:bg-[rgba(255,198,40,0.08)]">
               Explore Products
             </button>
           </header>
@@ -82,7 +112,7 @@ function App() {
           <div className="grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
             <div className="flex flex-col gap-10">
               <div className="space-y-6">
-                <h1 className="text-balance text-4xl font-semibold leading-tight sm:text-5xl">
+                <h1 className="text-balance bg-gradient-to-r from-[#FFFFFF] via-[#D9DBE2] to-[#6B707C] bg-clip-text text-4xl font-semibold leading-tight text-transparent sm:text-5xl">
                   Sourcing Excellence in Electrical, Electronics & Instrumentation
                 </h1>
                 <p className="max-w-xl text-base leading-relaxed text-[#B7BAC5]">
@@ -90,10 +120,10 @@ function App() {
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-4">
-                <button className="cursor-pointer rounded-full bg-[#E13730] px-7 py-3 text-sm font-semibold uppercase tracking-[0.26em] text-white transition-colors duration-200 hover:bg-[#c72f2a]">
+                <button className="cursor-pointer rounded-full bg-[#E13730] px-7 py-3 text-sm font-semibold uppercase tracking-[0.12em] text-white transition-colors duration-200 hover:bg-[#c72f2a]">
                   Get a Quote
                 </button>
-                <button className="cursor-pointer rounded-full border border-[#FFC628] px-7 py-3 text-sm font-semibold uppercase tracking-[0.26em] text-[#FFC628] transition-colors duration-200 hover:bg-[rgba(255,198,40,0.08)]">
+                <button className="cursor-pointer rounded-full border border-[#FFC628] px-7 py-3 text-sm font-semibold uppercase tracking-[0.12em] text-[#FFC628] transition-colors duration-200 hover:bg-[rgba(255,198,40,0.08)]">
                   Explore Products
                 </button>
               </div>
@@ -101,7 +131,7 @@ function App() {
                 {stats.map((stat) => (
                   <div key={stat.value} className="space-y-1">
                     <p className="text-3xl font-semibold text-[#FFC628]">{stat.value}</p>
-                    <p className="text-sm uppercase tracking-wider text-[#B7BAC5]">{stat.label}</p>
+                    <p className="text-sm uppercase tracking-[0.08em] text-[#B7BAC5]">{stat.label}</p>
                   </div>
                 ))}
               </div>
@@ -111,7 +141,7 @@ function App() {
               <div className="relative flex w-full max-w-[380px] items-center justify-center">
                 <div className="absolute inset-0 rounded-[36px] bg-[radial-gradient(circle_at_top,rgba(255,198,40,0.28),transparent_68%)] blur-[70px]" aria-hidden="true" />
                 <div className="relative flex w-full flex-col items-center gap-4 rounded-[36px] border border-[#282B35] bg-[rgba(10,11,16,0.92)] px-8 py-12 text-center">
-                  <span className="text-xs uppercase tracking-wide text-[#8A8FA1]">
+                  <span className="text-xs uppercase tracking-[0.1em] text-[#8A8FA1]">
                     Hero Product Assembly Placeholder
                   </span>
                   <p className="text-sm text-[#B7BAC5]">
@@ -168,7 +198,7 @@ function App() {
 
             <div className="space-y-12">
               <div className="flex flex-col items-center gap-6 rounded-[36px] bg-[linear-gradient(160deg,#14161d_0%,#090a0f_100%)] px-8 py-10 text-center shadow-[0_30px_80px_rgba(0,0,0,0.45)]">
-                <span className="text-xs uppercase tracking-wide text-[#8A8FA1]">Circuitry Animation Placeholder</span>
+                <span className="text-xs uppercase tracking-[0.1em] text-[#8A8FA1]">Circuitry Animation Placeholder</span>
                 <div className="flex h-[260px] w-[260px] items-center justify-center rounded-full border border-[rgba(255,198,40,0.6)]">
                   <p className="w-44 text-sm text-[#B7BAC5]">
                     Embed `circuit-core-video.mp4` (MP4 · 1080×1080 · 1:1). Use glow lines orbiting a circuit icon.
@@ -192,7 +222,7 @@ function App() {
                   Build Smarter with the Partner Industries Trust
                 </h3>
                 <p className="text-sm text-[#3D3002]">Industrial sourcing simplified</p>
-                <button className="cursor-pointer w-full rounded-full bg-[#0B0C0F] px-8 py-3 text-sm font-semibold uppercase tracking-[0.26em] text-[#FFC628] transition-colors duration-200 hover:bg-[#14161d]">
+                <button className="cursor-pointer w-full rounded-full bg-[#0B0C0F] px-8 py-3 text-sm font-semibold uppercase tracking-[0.12em] text-[#FFC628] transition-colors duration-200 hover:bg-[#14161d]">
                   Request a Quote Now
                 </button>
               </div>
