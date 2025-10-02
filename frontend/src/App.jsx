@@ -92,8 +92,13 @@ function Layout() {
       : 'border-transparent bg-[rgba(7,8,12,0.05)] backdrop-blur-none shadow-none'
   }`
 
+  const pageBackground = {
+    background:
+      'radial-gradient(circle at top left, rgba(255,198,40,0.22), transparent 58%), radial-gradient(circle at 70% 15%, rgba(225,55,48,0.25), transparent 65%), linear-gradient(160deg, #161820 0%, #090A0E 100%)',
+  }
+
   return (
-    <div className="flex min-h-screen flex-col bg-[#07080C] text-[#F5F6FA]">
+    <div className="flex min-h-screen flex-col bg-[#07080C] text-[#F5F6FA]" style={pageBackground}>
       <header className={headerClasses}>
         <div className="mx-auto flex w-full max-w-[1152px] items-center justify-between gap-5 px-5 py-4 md:px-10 lg:px-12">
           <Link
