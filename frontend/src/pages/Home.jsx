@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useOutletContext } from 'react-router-dom'
 import IllustrationSlot from '../components/IllustrationSlot.jsx'
 import heroFallback from '../assets/hero-industrial-kit.png'
 
@@ -66,14 +66,16 @@ const faqs = [
 
 function Home() {
   const navigate = useNavigate()
+  const { fullGradient = false } = useOutletContext() || {}
 
   const heroBackground = {
     background:
       'radial-gradient(circle at top left, rgba(255,198,40,0.22), transparent 58%), radial-gradient(circle at 70% 15%, rgba(225,55,48,0.25), transparent 65%), linear-gradient(160deg, #161820 0%, #090A0E 100%)',
   }
+  const mainStyle = fullGradient ? heroBackground : undefined
 
   return (
-    <main className="min-h-screen bg-[#07080C] text-[#F5F6FA]">
+    <main className="min-h-screen bg-[#07080C] text-[#F5F6FA]" style={mainStyle}>
       <section className="relative overflow-hidden" style={heroBackground}>
         <div className="mx-auto flex w-full max-w-[1152px] flex-col gap-14 px-5 pb-16 pt-8 md:px-10 lg:px-12">
           <div className="grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
@@ -122,7 +124,11 @@ function Home() {
             </div>
           </div>
         </div>
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent via-[#08090d]/80 to-[#07080C]" />
+        <div
+          className={`pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-b from-transparent via-[#08090d]/90 to-[#07080C] ${
+            fullGradient ? 'h-[220vh]' : 'h-32'
+          }`}
+        />
       </section>
 
       <div className="bg-[#07080C]">
