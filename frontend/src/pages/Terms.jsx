@@ -1,3 +1,5 @@
+import IllustrationSlot from '../components/IllustrationSlot.jsx'
+
 const terms = [
   {
     title: 'Commercial Terms',
@@ -31,6 +33,12 @@ function Terms() {
           <p className="text-sm text-[#B7BAC5]">
             These standard terms form part of every quotation and purchase order issued by Thakkar Engineering Corporation unless superseded by a negotiated contract.
           </p>
+          <IllustrationSlot
+            src="/media/terms-illustration.png"
+            alt="Terms illustration"
+            hint="Add terms illustration at public/media/terms-illustration.png"
+            className="flex h-[220px] w-full items-center justify-center rounded-[24px] border border-dashed border-[#3B3E4B] px-6"
+          />
           <div className="grid gap-6">
             {terms.map((term) => (
               <div key={term.title} className="space-y-2 rounded-[24px] border border-[#14151E] bg-[rgba(11,12,17,0.9)] px-6 py-5 shadow-[0_24px_70px_rgba(0,0,0,0.4)]">

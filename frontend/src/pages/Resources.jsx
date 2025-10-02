@@ -1,3 +1,5 @@
+import IllustrationSlot from '../components/IllustrationSlot.jsx'
+
 const resources = {
   caseStudies: [
     {
@@ -38,6 +40,12 @@ function Resources() {
         <div className="mx-auto flex w-full max-w-[1152px] flex-col gap-10 px-5 pb-16 pt-14 md:px-10 lg:px-12">
           <p className="text-[0.7rem] font-semibold uppercase tracking-[0.06em] text-[#8A8FA1]">Resources</p>
           <h1 className="text-4xl font-semibold leading-tight text-[#F5F6FA] sm:text-5xl">Field-proven playbooks and documentation.</h1>
+          <IllustrationSlot
+            src="/media/resources-hero.png"
+            alt="Resources illustration"
+            hint="Add resources illustration at public/media/resources-hero.png"
+            className="flex items-center justify-center rounded-[32px] border border-dashed border-[#3B3E4B] px-6 py-12 text-sm"
+          />
           <div className="grid gap-8 md:grid-cols-2">
             {resources.caseStudies.map((study) => (
               <div key={study.title} className="space-y-3 rounded-[24px] border border-[#1F2130] bg-[rgba(14,15,23,0.9)] p-6 shadow-[0_30px_90px_rgba(0,0,0,0.5)]">

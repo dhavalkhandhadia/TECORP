@@ -1,3 +1,5 @@
+import IllustrationSlot from '../components/IllustrationSlot.jsx'
+
 const sections = [
   {
     title: 'Information We Collect',
@@ -27,6 +29,12 @@ function Privacy() {
           <p className="text-sm text-[#B7BAC5]">
             We handle sensitive industrial documentation daily. This notice explains how TEC collects, uses, and protects information shared with us.
           </p>
+          <IllustrationSlot
+            src="/media/privacy-illustration.png"
+            alt="Privacy illustration"
+            hint="Add privacy illustration at public/media/privacy-illustration.png"
+            className="flex h-[220px] w-full items-center justify-center rounded-[24px] border border-dashed border-[#3B3E4B] px-6"
+          />
           <div className="grid gap-6">
             {sections.map((section) => (
               <div key={section.title} className="space-y-2 rounded-[24px] border border-[#14151E] bg-[rgba(11,12,17,0.9)] px-6 py-5 shadow-[0_24px_70px_rgba(0,0,0,0.4)]">

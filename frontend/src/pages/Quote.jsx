@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import IllustrationSlot from '../components/IllustrationSlot.jsx'
 
 const initialForm = {
   name: '',
@@ -36,6 +37,17 @@ function Quote() {
               <p className="max-w-xl text-base leading-relaxed text-[#C0C3CE]">
                 Attach part numbers, certifications, delivery windows, and critical milestones. Our procurement desk validates every line-item for availability and alternates.
               </p>
+              <div className="flex h-[240px] w-full items-center justify-center rounded-[28px] border border-dashed border-[#3B3E4B] bg-[rgba(11,12,18,0.55)] px-6 text-sm text-[#8A8FA1]">
+                <p className="max-w-[260px] text-center text-xs uppercase tracking-[0.08em]">
+                  Placeholder for RFQ workflow illustration or compliance document imagery.
+                </p>
+              </div>
+              <IllustrationSlot
+                src="/media/quote-illustration.png"
+                alt="RFQ workflow illustration"
+                hint="Add RFQ illustration at public/media/quote-illustration.png"
+                className="flex h-[240px] w-full items-center justify-center rounded-[28px] border border-dashed border-[#3B3E4B] px-6"
+              />
               <div className="grid gap-4 rounded-[28px] border border-[#1F2130] bg-[rgba(14,15,23,0.88)] p-6 text-sm text-[#B7BAC5] shadow-[0_40px_120px_rgba(0,0,0,0.55)]">
                 <p className="text-[0.7rem] uppercase tracking-[0.06em] text-[#8A8FA1]">What to include</p>
                 <ul className="list-disc space-y-2 pl-5">

@@ -1,5 +1,5 @@
 import { Routes, Route, NavLink, Outlet, Link, useLocation } from 'react-router-dom'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import './index.css'
 import Home from './pages/Home.jsx'
@@ -60,9 +60,14 @@ const navHighlightTransition = {
 
 function Layout() {
   const location = useLocation()
+  const [mobileOpen, setMobileOpen] = useState(false)
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' })
+  }, [location.pathname])
+
+  useEffect(() => {
+    setMobileOpen(false)
   }, [location.pathname])
 
   return (
@@ -107,12 +112,62 @@ function Layout() {
             </Link>
             <Link
               to="/quote"
-              className="cursor-pointer rounded-full bg-[#E13730] px-5 py-2 text-[0.72rem] font-semibold uppercase tracking-[0.06em] text-white transition-colors duration-200 hover:bg-[#c72f2a]"
+              className="hidden cursor-pointer rounded-full bg-[#E13730] px-5 py-2 text-[0.72rem] font-semibold uppercase tracking-[0.06em] text-white transition-colors duration-200 hover:bg-[#c72f2a] sm:inline-flex"
             >
               Get a Quote
             </Link>
+            <button
+              type="button"
+              onClick={() => setMobileOpen((prev) => !prev)}
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#1F2130] bg-[rgba(13,15,21,0.72)] text-[#F5F6FA] transition-colors duration-200 hover:border-[#FFC628] hover:text-[#FFC628] sm:hidden"
+              aria-label="Toggle navigation"
+            >
+              <span className="relative block h-4 w-4">
+                <span
+                  className={`absolute left-0 h-[2px] w-full rounded-full bg-current transition-transform duration-200 ${mobileOpen ? 'translate-y-[6px] rotate-45' : '-translate-y-[5px]'}`}
+                />
+                <span
+                  className={`absolute left-0 h-[2px] w-full rounded-full bg-current transition-opacity duration-200 ${mobileOpen ? 'opacity-0' : 'opacity-100'}`}
+                />
+                <span
+                  className={`absolute left-0 h-[2px] w-full rounded-full bg-current transition-transform duration-200 ${mobileOpen ? '-translate-y-[6px] -rotate-45' : 'translate-y-[5px]'}`}
+                />
+              </span>
+            </button>
           </div>
         </div>
+        <motion.div
+          className="sm:hidden"
+          initial={false}
+          animate={mobileOpen ? 'open' : 'closed'}
+          variants={{ open: { height: 'auto', opacity: 1 }, closed: { height: 0, opacity: 0 } }}
+          transition={{ duration: 0.25, ease: 'easeInOut' }}
+        >
+          <div className="mx-5 mb-4 overflow-hidden rounded-2xl border border-[#1F2130] bg-[rgba(11,12,18,0.94)] shadow-[0_24px_65px_rgba(0,0,0,0.5)]">
+            <nav className="flex flex-col divide-y divide-[#1F2130]/70 text-sm">
+              {navLinks.map((link) => (
+                <NavLink
+                  key={link.to}
+                  to={link.to}
+                  className={({ isActive }) =>
+                    `flex items-center justify-between px-5 py-4 uppercase tracking-[0.08em] transition-colors duration-200 ${
+                      isActive ? 'bg-[#FFC628]/10 text-[#FFC628]' : 'text-[#C7CBD9] hover:text-[#FFC628]'
+                    }`
+                  }
+                >
+                  {link.label}
+                  <span className="text-xs">→</span>
+                </NavLink>
+              ))}
+              <Link
+                to="/quote"
+                className="flex items-center justify-between px-5 py-4 uppercase tracking-[0.08em] text-[#FFC628] transition-colors duration-200 hover:text-white"
+              >
+                Request a Quote <span className="text-xs">→</span>
+              </Link>
+            </nav>
+          </div>
+        </motion.div>
       </header>
 
       <div className="flex-1">

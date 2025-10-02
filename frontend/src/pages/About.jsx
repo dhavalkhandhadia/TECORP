@@ -1,3 +1,5 @@
+import IllustrationSlot from '../components/IllustrationSlot.jsx'
+
 const milestones = [
   {
     year: '1972',
@@ -57,6 +59,12 @@ function About() {
               </div>
             </div>
             <div className="space-y-8">
+              <IllustrationSlot
+                src="/media/about-hero.png"
+                alt="About TEC illustration"
+                hint="Add about-page illustration at public/media/about-hero.png"
+                className="flex h-[280px] w-full items-center justify-center rounded-[28px] border border-dashed border-[#3B3E4B] px-6 text-sm"
+              />
               <p className="text-sm text-[#B7BAC5]">
                 Today, TEC operates a global procurement desk with multilingual engineers, hazardous area application specialists, and logistics experts who understand project execution demands.
               </p>

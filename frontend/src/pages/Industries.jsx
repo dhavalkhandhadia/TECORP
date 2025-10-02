@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import IllustrationSlot from '../components/IllustrationSlot.jsx'
 
 const industries = [
   {
@@ -47,11 +48,19 @@ function Industries() {
                 <span className="rounded-full border border-[#1F2130] px-4 py-2">Certified suppliers</span>
               </div>
             </div>
-            <div className="space-y-5 rounded-[28px] border border-[#1F2130] bg-[rgba(14,15,23,0.9)] p-8 shadow-[0_40px_120px_rgba(0,0,0,0.55)]">
-              <p className="text-sm text-[#B7BAC5]">
-                "TEC is our go-to for emergency shutdown parts. Their documentation packs are audit-ready and their logistics team understands refinery criticality."
-              </p>
-              <p className="text-[0.7rem] uppercase tracking-[0.06em] text-[#8A8FA1]">Procurement Lead · Integrated Refinery</p>
+            <div className="space-y-5">
+              <IllustrationSlot
+                src="/media/industries-hero.png"
+                alt="Industries montage"
+                hint="Add industries illustration at public/media/industries-hero.png"
+                className="flex h-[260px] w-full items-center justify-center rounded-[28px] border border-dashed border-[#3B3E4B] px-6 text-sm"
+              />
+              <div className="space-y-5 rounded-[28px] border border-[#1F2130] bg-[rgba(14,15,23,0.9)] p-8 shadow-[0_40px_120px_rgba(0,0,0,0.55)]">
+                <p className="text-sm text-[#B7BAC5]">
+                  "TEC is our go-to for emergency shutdown parts. Their documentation packs are audit-ready and their logistics team understands refinery criticality."
+                </p>
+                <p className="text-[0.7rem] uppercase tracking-[0.06em] text-[#8A8FA1]">Procurement Lead · Integrated Refinery</p>
+              </div>
             </div>
           </div>
         </div>

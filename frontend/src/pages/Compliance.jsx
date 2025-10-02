@@ -1,3 +1,5 @@
+import IllustrationSlot from '../components/IllustrationSlot.jsx'
+
 const standards = [
   'IEC 60079 / IECEx for explosive atmospheres',
   'ATEX 2014/34/EU equipment and protective systems',
@@ -16,6 +18,12 @@ function Compliance() {
           <p className="text-sm text-[#B7BAC5]">
             TEC qualifies every manufacturer, documentation pack, and logistics partner to rigorous international frameworks so your audits pass seamlessly.
           </p>
+          <IllustrationSlot
+            src="/media/compliance-illustration.png"
+            alt="Compliance illustration"
+            hint="Add compliance illustration at public/media/compliance-illustration.png"
+            className="flex h-[220px] w-full items-center justify-center rounded-[24px] border border-dashed border-[#3B3E4B] px-6"
+          />
           <ul className="grid gap-4 text-sm text-[#B7BAC5]">
             {standards.map((item) => (
               <li key={item} className="rounded-[24px] border border-[#14151E] bg-[rgba(11,12,17,0.9)] px-6 py-5 shadow-[0_24px_70px_rgba(0,0,0,0.4)]">

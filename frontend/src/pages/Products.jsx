@@ -1,4 +1,7 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { motion, AnimatePresence } from 'framer-motion'
+import IllustrationSlot from '../components/IllustrationSlot.jsx'
 
 const productGroups = [
   {
@@ -32,37 +35,70 @@ const productGroups = [
 ]
 
 function Products() {
+  const [activeGroup, setActiveGroup] = useState(null)
+
+  const selectedGroup = productGroups.find((group) => group.id === activeGroup) ?? null
+
+  useEffect(() => {
+    if (selectedGroup) {
+      const previous = document.body.style.overflow
+      document.body.style.overflow = 'hidden'
+      return () => {
+        document.body.style.overflow = previous
+      }
+    }
+    document.body.style.overflow = ''
+    return undefined
+  }, [selectedGroup])
+
   return (
-    <main className="bg-[#07080C] text-[#F5F6FA]">
+    <main className="relative bg-[#07080C] text-[#F5F6FA]">
       <section className="border-b border-[#14151E] bg-[radial-gradient(circle_at_top_left,rgba(255,198,40,0.16),transparent_60%),radial-gradient(circle_at_75%_12%,rgba(225,55,48,0.16),transparent_55%),linear-gradient(165deg,#151722_0%,#08090f_100%)]">
-        <div className="mx-auto flex w-full max-w-[1152px] flex-col gap-12 px-5 pb-16 pt-14 md:px-10 lg:px-12">
-          <p className="text-[0.7rem] font-semibold uppercase tracking-[0.06em] text-[#8A8FA1]">Explore Products</p>
-          <div className="grid gap-10 lg:grid-cols-[1fr_0.8fr] lg:items-end lg:gap-16">
-            <div className="space-y-6">
-              <h1 className="text-4xl font-semibold leading-snug text-[#F5F6FA] sm:text-5xl">
-                Best-in-class inventory, compliance-ready documentation.
-              </h1>
-              <p className="max-w-xl text-base leading-relaxed text-[#C0C3CE]">
-                We consolidate niche electrical, instrumentation, and safety parts into single shipments with QA documentation aligned to refinery, petrochemical, and infrastructure requirements.
-              </p>
-              <div className="flex flex-wrap items-center gap-3 text-[0.7rem] uppercase tracking-[0.06em] text-[#A8ACBA]">
-                <span className="rounded-full border border-[#1F2130] px-4 py-2">Global OEM Network</span>
-                <span className="rounded-full border border-[#1F2130] px-4 py-2">SIL & ATEX Coverage</span>
-                <span className="rounded-full border border-[#1F2130] px-4 py-2">Shutdown Logistics</span>
-              </div>
+        <div className="mx-auto flex min-h-[78vh] w-full max-w-[1152px] flex-col justify-center gap-14 px-5 pb-20 pt-16 md:px-10 lg:flex-row lg:items-center lg:gap-20 lg:px-12">
+          <div className="space-y-6 lg:max-w-[520px]">
+            <p className="text-[0.7rem] font-semibold uppercase tracking-[0.06em] text-[#8A8FA1]">Explore Products</p>
+            <h1 className="text-4xl font-semibold leading-snug text-[#F5F6FA] sm:text-5xl">
+              Best-in-class inventory, compliance-ready documentation.
+            </h1>
+            <p className="text-base leading-relaxed text-[#C0C3CE]">
+              We consolidate niche electrical, instrumentation, and safety parts into single shipments with QA documentation aligned to refinery, petrochemical, and infrastructure requirements.
+            </p>
+            <div className="flex flex-wrap items-center gap-3 text-[0.7rem] uppercase tracking-[0.06em] text-[#A8ACBA]">
+              <span className="rounded-full border border-[#1F2130] px-4 py-2">Global OEM Network</span>
+              <span className="rounded-full border border-[#1F2130] px-4 py-2">SIL & ATEX Coverage</span>
+              <span className="rounded-full border border-[#1F2130] px-4 py-2">Shutdown Logistics</span>
             </div>
-            <div className="space-y-4 rounded-[28px] border border-[#1F2130] bg-[rgba(14,15,23,0.9)] p-8 shadow-[0_40px_120px_rgba(0,0,0,0.55)]">
-              <h2 className="text-xl font-semibold text-[#FFC628]">Need a consolidated product pack?</h2>
-              <p className="text-sm text-[#B7BAC5]">
-                Send us your bill of materials for a rapid availability check and region-specific compliance validations.
-              </p>
-              <Link
-                to="/quote"
-                className="inline-flex cursor-pointer items-center justify-center rounded-full bg-[#E13730] px-5 py-2 text-[0.72rem] font-semibold uppercase tracking-[0.06em] text-white transition-colors duration-200 hover:bg-[#c72f2a]"
-              >
-                Request Quote
-              </Link>
-            </div>
+          </div>
+          <div className="flex w-full justify-center lg:justify-end">
+            <IllustrationSlot
+              src="/media/products-hero.png"
+              alt="Products hero illustration"
+              hint="Add products hero illustration at public/media/products-hero.png"
+              className="h-[320px] w-full max-w-[420px] rounded-[32px] border border-dashed border-[#3B3E4B] px-6"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section className="border-b border-[#14151E] bg-[#07080C]">
+        <div className="mx-auto grid w-full max-w-[1152px] gap-8 px-5 py-16 md:px-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16 lg:px-12">
+          <IllustrationSlot
+            src="/media/products-secondary.png"
+            alt="Products secondary illustration"
+            hint="Add secondary product illustration at public/media/products-secondary.png"
+            className="flex h-full items-center justify-center rounded-[32px] border border-dashed border-[#3B3E4B] px-6 py-10 text-sm"
+          />
+          <div className="space-y-4 rounded-[28px] border border-[#1F2130] bg-[rgba(14,15,23,0.9)] p-8 shadow-[0_40px_120px_rgba(0,0,0,0.55)]">
+            <h2 className="text-xl font-semibold text-[#FFC628]">Need a consolidated product pack?</h2>
+            <p className="text-sm text-[#B7BAC5]">
+              Send us your bill of materials for a rapid availability check and region-specific compliance validations.
+            </p>
+            <Link
+              to="/quote"
+              className="inline-flex cursor-pointer items-center justify-center rounded-full bg-[#E13730] px-5 py-2 text-[0.72rem] font-semibold uppercase tracking-[0.06em] text-white transition-colors duration-200 hover:bg-[#c72f2a]"
+            >
+              Request Quote
+            </Link>
           </div>
         </div>
       </section>
@@ -70,23 +106,36 @@ function Products() {
       <section className="border-b border-[#14151E] bg-[#07080C]">
         <div className="mx-auto grid w-full max-w-[1152px] gap-10 px-5 py-16 md:px-10 lg:px-12">
           {productGroups.map((group) => (
-            <div
+            <motion.button
               key={group.id}
               id={group.id}
-              className="grid gap-6 rounded-[28px] border border-[#14151E] bg-[rgba(10,11,16,0.9)] px-8 py-10 shadow-[0_28px_90px_rgba(0,0,0,0.45)] md:grid-cols-[1.1fr_0.9fr] md:items-center"
+              type="button"
+              onClick={() => setActiveGroup(group.id)}
+              layoutId={`product-${group.id}`}
+              className="grid gap-6 rounded-[28px] border border-[#14151E] bg-[rgba(10,11,16,0.9)] px-8 py-10 text-left shadow-[0_28px_90px_rgba(0,0,0,0.45)] transition-transform duration-200 hover:-translate-y-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFC628] md:grid-cols-[1fr_auto] md:items-center"
             >
               <div className="space-y-3">
                 <h3 className="text-2xl font-semibold text-[#FFC628]">{group.title}</h3>
                 <p className="text-sm text-[#B7BAC5]">{group.description}</p>
               </div>
-              <div className="flex flex-wrap gap-3 text-[0.7rem] uppercase tracking-[0.06em] text-[#A8ACBA]">
-                {group.highlights.map((item) => (
-                  <span key={item} className="rounded-full border border-[#1F2130] px-4 py-2">
-                    {item}
-                  </span>
-                ))}
+              <div className="flex flex-col items-end gap-4 md:pl-10">
+                <div className="flex flex-wrap justify-end gap-3 text-[0.7rem] uppercase tracking-[0.06em] text-[#A8ACBA]">
+                  {group.highlights.map((item) => (
+                    <span key={item} className="rounded-full border border-[#1F2130] px-4 py-2">
+                      {item}
+                    </span>
+                  ))}
+                </div>
+                <motion.div layoutId={`product-${group.id}-avatar`} className="h-14 w-14">
+                  <IllustrationSlot
+                    src={`/media/products/${group.id}-avatar.png`}
+                    alt={`${group.title} avatar`}
+                    hint={`Add ${group.title} avatar at public/media/products/${group.id}-avatar.png`}
+                    className="h-full w-full rounded-full border border-dashed border-[#3B3E4B]"
+                  />
+                </motion.div>
               </div>
-            </div>
+            </motion.button>
           ))}
         </div>
       </section>
@@ -109,6 +158,77 @@ function Products() {
           </div>
         </div>
       </section>
+
+      <AnimatePresence>
+        {selectedGroup ? (
+          <motion.div
+            key={selectedGroup.id}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(5,6,11,0.78)] px-4 backdrop-blur-sm"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+          >
+            <motion.div
+              layoutId={`product-${selectedGroup.id}`}
+              className="relative w-full max-w-[720px] space-y-6 rounded-[32px] border border-[#1F2130] bg-[rgba(11,12,18,0.96)] px-8 py-10 text-left shadow-[0_40px_140px_rgba(0,0,0,0.6)]"
+              initial={{ scale: 0.92, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.95, opacity: 0 }}
+              transition={{ duration: 0.25, ease: 'easeOut' }}
+            >
+              <button
+                type="button"
+                onClick={() => setActiveGroup(null)}
+                className="absolute right-5 top-5 flex h-9 w-9 items-center justify-center rounded-full border border-[#2A2D38] text-[#8A8FA1] transition-colors duration-200 hover:border-[#FFC628] hover:text-[#FFC628]"
+                aria-label="Close product details"
+              >
+                ×
+              </button>
+              <div className="flex items-start justify-between gap-6 pr-6">
+                <div className="space-y-3">
+                  <p className="text-[0.7rem] uppercase tracking-[0.08em] text-[#8A8FA1]">Category Insight</p>
+                  <h3 className="text-3xl font-semibold text-[#FFC628]">{selectedGroup.title}</h3>
+                  <p className="text-sm text-[#B7BAC5]">{selectedGroup.description}</p>
+                </div>
+                <motion.div layoutId={`product-${selectedGroup.id}-avatar`} className="h-14 w-14 shrink-0">
+                  <IllustrationSlot
+                    src={`/media/products/${selectedGroup.id}-avatar.png`}
+                    alt={`${selectedGroup.title} avatar`}
+                    hint={`Add ${selectedGroup.title} avatar at public/media/products/${selectedGroup.id}-avatar.png`}
+                    className="h-full w-full rounded-full border border-dashed border-[#3B3E4B]"
+                  />
+                </motion.div>
+              </div>
+              <IllustrationSlot
+                src={`/media/products/${selectedGroup.id}-carousel.png`}
+                alt={`${selectedGroup.title} carousel preview`}
+                hint={`Add ${selectedGroup.title} carousel preview at public/media/products/${selectedGroup.id}-carousel.png`}
+                className="flex h-[220px] w-full items-center justify-center rounded-[24px] border border-dashed border-[#3B3E4B] px-6"
+                imgClassName="rounded-[24px]"
+              />
+              <div className="space-y-3">
+                <p className="text-[0.7rem] uppercase tracking-[0.06em] text-[#8A8FA1]">Highlights</p>
+                <ul className="flex flex-wrap gap-2 text-xs uppercase tracking-[0.08em] text-[#C7CBD9]">
+                  {selectedGroup.highlights.map((item) => (
+                    <li key={item} className="rounded-full border border-[#2A2D38] px-4 py-2">
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="flex flex-wrap items-center justify-between gap-4 text-sm text-[#B7BAC5]">
+                <p>Request tailored pricing, alternates, or compliance packs for this range.</p>
+                <Link
+                  to="/quote"
+                  className="inline-flex items-center justify-center rounded-full bg-[#E13730] px-5 py-2 text-[0.72rem] font-semibold uppercase tracking-[0.06em] text-white transition-colors duration-200 hover:bg-[#c72f2a]"
+                >
+                  Request Quote
+                </Link>
+              </div>
+            </motion.div>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
     </main>
   )
 }
