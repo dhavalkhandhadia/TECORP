@@ -170,7 +170,7 @@ function Home() {
                   fallbackSrc={heroFallback}
                   alt="Supporting product montage left"
                   hint="Add supporting hero image at public/media/home-hero-left.png"
-                  className="flex h-[140px] w-[120px] items-center justify-center sm:h-[180px] sm:w-[150px] md:h-[200px] md:w-[170px] lg:h-[240px] lg:w-[210px]"
+                  className="flex h-[140px] w-[220px] items-center justify-center sm:h-[190px] sm:w-[300px] md:h-[210px] md:w-[340px] lg:h-[240px] lg:w-[380px]"
                   imgClassName="rounded-[16px] object-cover opacity-90"
                 />
               </div>
@@ -192,7 +192,7 @@ function Home() {
                   fallbackSrc={heroFallback}
                   alt="Supporting product montage right"
                   hint="Add supporting hero image at public/media/home-hero-right.png"
-                  className="flex h-[140px] w-[120px] items-center justify-center sm:h-[180px] sm:w-[150px] md:h-[200px] md:w-[170px] lg:h-[240px] lg:w-[210px]"
+                  className="flex h-[140px] w-[220px] items-center justify-center sm:h-[190px] sm:w-[300px] md:h-[210px] md:w-[340px] lg:h-[240px] lg:w-[380px]"
                   imgClassName="rounded-[16px] object-cover opacity-90"
                 />
               </div>
