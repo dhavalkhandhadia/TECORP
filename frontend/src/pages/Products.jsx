@@ -89,7 +89,7 @@ function Products() {
             hint="Add secondary product illustration at public/media/products-secondary.png"
             className="flex h-full items-center justify-center rounded-[32px]  px-6 py-10 text-sm"
           />
-          <div className="space-y-4 rounded-[28px] border border-[#1F2130] bg-[rgba(14,15,23,0.9)] p-8 shadow-[0_40px_120px_rgba(0,0,0,0.55)]">
+          <div className="space-y-4 flex flex-col justify-center rounded-[28px]  p-8 ">
             <h2 className="text-xl font-semibold text-[#FFC628]">Need a consolidated product pack?</h2>
             <p className="text-sm text-[#B7BAC5]">
               Send us your bill of materials for a rapid availability check and region-specific compliance validations.
