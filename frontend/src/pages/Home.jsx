@@ -64,13 +64,49 @@ const faqs = [
   },
 ]
 
-const marqueeItems = [
-  'Hazardous Area Cabling',
-  'Field Instrumentation',
-  'Tanker Earthing Systems',
-  'Lockout Tagout Safety',
-  'Precision Electrical Piping',
-  'Rapid Global Sourcing',
+const marqueeImages = [
+  {
+    src: '/media/marquee-cables.png',
+    alt: 'Armoured cables bundle',
+    hint: 'Add marquee image at public/media/marquee-cables.png',
+    frameClassName: '',
+    imageClassName: '',
+  },
+  {
+    src: '/media/marquee-instrumentation.png',
+    alt: 'Instrumentation control panel',
+    hint: 'Add marquee image at public/media/marquee-instrumentation.png',
+    frameClassName: '',
+    imageClassName: '',
+  },
+  {
+    src: '/media/marquee-earthing1.png',
+    alt: 'Tanker earthing clamp setup',
+    hint: 'Add marquee image at public/media/marquee-earthing.png',
+    frameClassName: 'scale-[2]',
+    imageClassName: '',
+  },
+  {
+    src: '/media/marquee-safety.png',
+    alt: 'Lockout tagout safety devices',
+    hint: 'Add marquee image at public/media/marquee-safety.png',
+    frameClassName: '',
+    imageClassName: '',
+  },
+  {
+    src: '/media/marquee-piping.png',
+    alt: 'Precision electrical piping components',
+    hint: 'Add marquee image at public/media/marquee-piping.png',
+    frameClassName: '',
+    imageClassName: '',
+  },
+  {
+    src: '/media/marquee-sourcing.png',
+    alt: 'Global sourcing logistics collage',
+    hint: 'Add marquee image at public/media/marquee-sourcing.png',
+    frameClassName: '',
+    imageClassName: '',
+  },
 ]
 
 function Home() {
@@ -163,22 +199,29 @@ function Home() {
           </div>
 
           <div className="mt-12 w-full">
-            <div className="hero-marquee bg-gradient-to-r from-transparent via-[#10131F]/85 to-transparent py-3 backdrop-blur-sm">
-              <div className="hero-marquee__track flex items-center gap-12 whitespace-nowrap px-8 text-xs font-semibold uppercase tracking-[0.38em] text-white">
-                {[...marqueeItems, ...marqueeItems].map((item, index) => (
-                  <span
-                    key={`${item}-${index}`}
-                    className="hero-marquee__item group flex cursor-default items-center gap-4 transition-all duration-300 ease-out hover:-translate-y-[2px] hover:text-[#FFC628]"
+            <div className="hero-marquee py-4 backdrop-blur-sm">
+              <div className="hero-marquee__track flex items-center gap-12 whitespace-nowrap px-10">
+                {[...marqueeImages, ...marqueeImages].map((item, index) => (
+                  <div
+                    key={`${item.src}-${index}`}
+                    className={`hero-marquee__item group flex flex-shrink-0 items-center justify-center transition-transform duration-300 ease-out hover:-translate-y-[3px] ${item.frameClassName ?? ''}`}
                   >
-                    <span>{item}</span>
-                    <span className="hero-marquee__bullet text-[#5B5F73] transition-colors duration-300 group-hover:text-[#FFC628]/70">•</span>
-                  </span>
+                    <IllustrationSlot
+                      src={item.src}
+                      fallbackSrc={heroFallback}
+                      alt={item.alt}
+                      hint={item.hint}
+                      className="flex h-[80px] min-w-[220px] items-center justify-center overflow-hidden sm:h-[70px] sm:min-w-[200px]"
+                      imgClassName={`marquee-image scale-[1] object-contain ${item.imageClassName ?? ''}`}
+                      objectFit="contain"
+                    />
+                  </div>
                 ))}
               </div>
             </div>
           </div>
         </div>
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-gradient-to-b from-[#07080C]/10 via-[#08090d]/85 to-[#07080C]" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-b from-transparent via-[#08090d]/80 to-[#07080C]" />
       </section>
 
       <div className="bg-[#07080C]">
