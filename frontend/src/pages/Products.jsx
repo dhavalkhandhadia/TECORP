@@ -89,14 +89,14 @@ function Products() {
             hint="Add secondary product illustration at public/media/products-secondary.png"
             className="flex h-full items-center justify-center rounded-[32px]  px-6 py-10 text-sm"
           />
-          <div className="space-y-4 flex flex-col justify-center rounded-[28px]  p-8 ">
+          <div className="space-y-4 scale-[1.25] flex flex-col justify-center rounded-[28px]  p-8 ">
             <h2 className="text-xl font-semibold text-[#FFC628]">Need a consolidated product pack?</h2>
             <p className="text-sm text-[#B7BAC5]">
               Send us your bill of materials for a rapid availability check and region-specific compliance validations.
             </p>
             <Link
               to="/quote"
-              className="inline-flex cursor-pointer items-center justify-center rounded-full bg-[#E13730] px-5 py-2 text-[0.72rem] font-semibold uppercase tracking-[0.06em] text-white transition-colors duration-200 hover:bg-[#c72f2a]"
+              className="btn-quote-embossed inline-flex cursor-pointer items-center justify-center rounded-full bg-[#E13730] px-5 py-2 text-[0.72rem] font-semibold uppercase tracking-[0.06em] text-white transition-colors duration-200 hover:bg-[#d6322c]"
             >
               Request Quote
             </Link>
