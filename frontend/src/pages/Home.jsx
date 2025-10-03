@@ -57,17 +57,17 @@ const heroBadgeVariants = {
 
 const heroSupportingVariants = {
   hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { duration: 0.35, ease: 'easeOut' } },
+  visible: { opacity: 1, transition: { duration: 0.42, ease: 'easeOut' } },
 }
 
 const heroCtaVariants = {
   hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { duration: 0.38, ease: 'easeOut' } },
+  visible: { opacity: 1, transition: { duration: 0.48, ease: 'easeOut', delay: 0.08 } },
 }
 
 const heroStatsVariants = {
   hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { duration: 0.4, ease: 'easeOut' } },
+  visible: { opacity: 1, transition: { duration: 0.56, ease: 'easeOut' } },
 }
 
 const heroPrimaryImageVariants = {
@@ -219,7 +219,7 @@ function Home() {
   const [heroShouldAnimate, setHeroShouldAnimate] = useState(false)
 
   useEffect(() => {
-    if (heroShouldAnimate || revealStage < 3) return
+    if (heroShouldAnimate || revealStage < 4) return
 
     const delay = heroInView ? 140 : 0
     const timeoutId = setTimeout(() => {
@@ -296,7 +296,7 @@ function Home() {
               className="grid w-full max-w-4xl gap-6 text-center sm:grid-cols-2 lg:grid-cols-4"
               variants={heroStatsVariants}
               initial="hidden"
-              animate={revealStage >= 2 ? 'visible' : 'hidden'}
+              animate={revealStage >= 3 ? 'visible' : 'hidden'}
             >
               {stats.map((stat) => (
                 <div key={stat.value} className="space-y-1">
@@ -315,7 +315,7 @@ function Home() {
               <motion.div
                 variants={heroSideVariants.left}
                 initial="hidden"
-                animate={heroShouldAnimate && revealStage >= 4 && heroInView ? 'visible' : 'hidden'}
+                animate={heroShouldAnimate && revealStage >= 5 && heroInView ? 'visible' : 'hidden'}
                 className="absolute left-[65%] lg:left-1/10 flex -translate-x-1/2 transform-gpu origin-bottom -rotate-5 rounded-[18px] border border-[rgba(255,198,40,0.22)] bg-[#0C0D12]/80 px-3 py-5 shadow-[0_18px_60px_rgba(0,0,0,0.45)] sm:bottom-10 sm:-rotate-6 sm:px-4 sm:py-6 md:bottom-12 md:px-4 md:py-6 lg:shadow-[0_22px_70px_rgba(0,0,0,0.45)]"
                 style={{ zIndex: heroInView ? 12 : 6 }}
               >
@@ -333,7 +333,7 @@ function Home() {
                 className="relative z-30 mx-auto flex transform-gpu rounded-[24px] border border-[rgba(255,198,40,0.45)] bg-[#101117] px-5 py-6 shadow-[0_32px_120px_rgba(0,0,0,0.6)] sm:px-6 sm:py-7 lg:px-7 lg:py-8"
                 variants={heroPrimaryImageVariants}
                 initial="hidden"
-                animate={heroShouldAnimate ? 'visible' : 'hidden'}
+                animate={heroShouldAnimate && revealStage >= 4 ? 'visible' : 'hidden'}
               >
                 <IllustrationSlot
                   src="/media/home-hero.png"
@@ -348,7 +348,7 @@ function Home() {
               <motion.div
                 variants={heroSideVariants.right}
                 initial="hidden"
-                animate={heroShouldAnimate && revealStage >= 4 && heroInView ? 'visible' : 'hidden'}
+                animate={heroShouldAnimate && revealStage >= 5 && heroInView ? 'visible' : 'hidden'}
                 className="absolute bottom-4 left-1/30  lg:left-1/2 flex translate-x-1/10 transform-gpu origin-bottom rotate-5 rounded-[18px] border border-[rgba(255,198,40,0.22)] bg-[#0C0D12]/80 px-3 py-5 shadow-[0_18px_60px_rgba(0,0,0,0.45)] sm:bottom-10 sm:rotate-6 sm:px-4 sm:py-6 md:bottom-12 md:px-4 md:py-6 lg:shadow-[0_22px_70px_rgba(0,0,0,0.45)]"
                 style={{ zIndex: heroInView ? 12 : 6 }}
               >
@@ -368,7 +368,7 @@ function Home() {
             className="w-full"
             variants={heroMarqueeVariants}
             initial="hidden"
-            animate={revealStage >= 3 ? 'visible' : 'hidden'}
+            animate={revealStage >= 4 ? 'visible' : 'hidden'}
           >
             <Marquee className="hero-marquee mt-12 w-full py-4 backdrop-blur-sm">
               <MarqueeFade side="left" />

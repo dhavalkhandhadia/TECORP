@@ -5,22 +5,23 @@ let hasCompletedInitialReveal = false
 
 const defaultConfig = {
   initialDelay: 820, // ms before header + headline reveal
-  stageDurations: [520, 420, 460], // ms each stage animation roughly lasts (stages 1-3)
-  stagePauses: [240, 200, 180], // pause after each stage completes before the next begins
+  stageDurations: [560, 520, 480, 460], // ms each stage animation roughly lasts (stages 1-4)
+  stagePauses: [360, 240, 210, 180], // pause after each stage completes before the next begins
 }
 
 /**
  * Drives the staged initial reveal on the home page.
  * Stage 0: only background gradient visible
  * Stage 1: header + headline
- * Stage 2: supporting copy, CTAs, stats
- * Stage 3: center hero image + marquee
- * Stage 4: side hero imagery
- */
+ * Stage 2: supporting copy, CTAs
+ * Stage 3: stats tiles
+ * Stage 4: center hero image + marquee
+ * Stage 5: side hero imagery
+*/
 export default function useInitialHomeReveal(isActive = true, config = defaultConfig) {
   const mergedConfig = { ...defaultConfig, ...config }
   const { initialDelay, stageDurations, stagePauses } = mergedConfig
-  const finalStage = 4
+  const finalStage = 5
   const [stage, setStage] = useState(() => (!isActive || hasCompletedInitialReveal ? finalStage : 0))
   const timeoutsRef = useRef([])
   const hasScheduledRef = useRef(false)
