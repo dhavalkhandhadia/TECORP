@@ -1,7 +1,56 @@
+import { useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { motion, useInView } from 'framer-motion'
 import IllustrationSlot from '../components/IllustrationSlot.jsx'
 import { Marquee, MarqueeContent, MarqueeFade, MarqueeItem } from '../components/ui/marquee.jsx'
 import heroFallback from '../assets/hero-industrial-kit.png'
+
+const heroSideVariants = {
+  left: {
+    hidden: {
+      opacity: 0,
+      x: 0,
+      scale: 0.9,
+      filter: 'blur(12px)',
+    },
+    visible: {
+      opacity: 1,
+      x: -170,
+      scale: 1,
+      filter: 'blur(0px)',
+      transition: {
+        type: 'spring',
+        stiffness: 360,
+        damping: 20,
+        mass: 0.65,
+        bounce: 0.32,
+        delay: 0.08,
+      },
+    },
+  },
+  right: {
+    hidden: {
+      opacity: 0,
+      x: 0,
+      scale: 0.9,
+      filter: 'blur(12px)',
+    },
+    visible: {
+      opacity: 1,
+      x: 170,
+      scale: 1,
+      filter: 'blur(0px)',
+      transition: {
+        type: 'spring',
+        stiffness: 360,
+        damping: 20,
+        mass: 0.65,
+        bounce: 0.32,
+        delay: 0.14,
+      },
+    },
+  },
+}
 
 const stats = [
   { value: '750k+', label: 'Parts Supplied' },
@@ -123,6 +172,9 @@ function Home() {
       'linear-gradient(90deg, rgba(200,202,210,0.25) 0%, rgba(233,235,243,0.85) 50%, rgba(200,202,210,0.25) 100%)',
   }
 
+  const heroRef = useRef(null)
+  const heroInView = useInView(heroRef, { once: true, amount: 0.55 })
+
   return (
     <main className="min-h-screen bg-[#07080C] text-[#F5F6FA]">
       <section className="relative overflow-hidden" style={heroBackground}>
@@ -163,44 +215,55 @@ function Home() {
           </div>
 
           <div className="-mt-10 flex w-full items-end justify-center">
-           <div className="relative flex w-full max-w-[540px] items-center justify-center pt-20 md:max-w-[620px] md:pt-10">
-  {/* Left Image - shifted more inward */}
-  <div className="absolute bottom-8 left-1/4 flex transform-gpu origin-bottom -rotate-5 rounded-[18px] border border-[rgba(255,198,40,0.22)] bg-[#0C0D12]/80 px-3 py-5 shadow-[0_18px_60px_rgba(0,0,0,0.45)] sm:bottom-10 sm:left-1/5 sm:-rotate-6 sm:px-4 sm:py-6 md:static md:-mr-8 md:px-4 md:py-6 lg:-mr-10 lg:shadow-[0_22px_70px_rgba(0,0,0,0.45)] -z-10">
-    <IllustrationSlot
-      src="/media/home-hero-left.png"
-      fallbackSrc={heroFallback}
-      alt="Supporting product montage left"
-      hint="Add supporting hero image at public/media/home-hero-left.png"
-      className="flex h-[120px] w-[200px] items-center justify-center sm:h-[185px] sm:w-[290px] md:h-[210px] md:w-[340px] lg:h-[240px] lg:w-[380px]"
-      imgClassName="rounded-[16px] object-cover opacity-90"
-    />
-  </div>
+            <div
+              ref={heroRef}
+              className="relative flex w-full max-w-[540px] items-center justify-center pt-20 md:max-w-[620px] md:pt-10"
+            >
+              <motion.div
+                variants={heroSideVariants.left}
+                initial="hidden"
+                animate={heroInView ? 'visible' : 'hidden'}
+                className="absolute bottom-8 left-1/10 flex -translate-x-1/2 transform-gpu origin-bottom -rotate-5 rounded-[18px] border border-[rgba(255,198,40,0.22)] bg-[#0C0D12]/80 px-3 py-5 shadow-[0_18px_60px_rgba(0,0,0,0.45)] sm:bottom-10 sm:-rotate-6 sm:px-4 sm:py-6 md:bottom-12 md:px-4 md:py-6 lg:shadow-[0_22px_70px_rgba(0,0,0,0.45)]"
+                style={{ zIndex: heroInView ? 12 : 6 }}
+              >
+                <IllustrationSlot
+                  src="/media/home-hero-left.png"
+                  fallbackSrc={heroFallback}
+                  alt="Supporting product montage left"
+                  hint="Add supporting hero image at public/media/home-hero-left.png"
+                  className="flex h-[120px] w-[200px] items-center justify-center sm:h-[185px] sm:w-[290px] md:h-[210px] md:w-[340px] lg:h-[240px] lg:w-[380px]"
+                  imgClassName="rounded-[16px] object-cover opacity-90"
+                />
+              </motion.div>
 
-  {/* Center Hero */}
-  <div className="relative z-20 mx-auto flex transform-gpu rounded-[24px] border border-[rgba(255,198,40,0.45)] bg-[#101117] px-5 py-6 shadow-[0_32px_120px_rgba(0,0,0,0.6)] sm:px-6 sm:py-7 lg:px-7 lg:py-8">
-    <IllustrationSlot
-      src="/media/home-hero.png"
-      fallbackSrc={heroFallback}
-      alt="TEC hero montage"
-      hint="Add hero artwork at public/media/home-hero.png"
-      className="flex h-[240px] w-[280px] items-center justify-center sm:h-[280px] sm:w-[360px] md:h-[300px] md:w-[420px] lg:h-[340px] lg:w-[520px]"
-      imgClassName="rounded-[22px] object-cover"
-    />
-  </div>
+              <div className="relative z-30 mx-auto flex transform-gpu rounded-[24px] border border-[rgba(255,198,40,0.45)] bg-[#101117] px-5 py-6 shadow-[0_32px_120px_rgba(0,0,0,0.6)] sm:px-6 sm:py-7 lg:px-7 lg:py-8">
+                <IllustrationSlot
+                  src="/media/home-hero.png"
+                  fallbackSrc={heroFallback}
+                  alt="TEC hero montage"
+                  hint="Add hero artwork at public/media/home-hero.png"
+                  className="flex h-[240px] w-[280px] items-center justify-center sm:h-[280px] sm:w-[360px] md:h-[300px] md:w-[420px] lg:h-[340px] lg:w-[520px]"
+                  imgClassName="rounded-[22px] object-cover"
+                />
+              </div>
 
-  {/* Right Image - shifted more inward */}
-  <div className="absolute bottom-8 right-1/4 flex transform-gpu origin-bottom rotate-5 rounded-[18px] border border-[rgba(255,198,40,0.22)] bg-[#0C0D12]/80 px-3 py-5 shadow-[0_18px_60px_rgba(0,0,0,0.45)] sm:bottom-10 sm:right-1/5 sm:rotate-6 sm:px-4 sm:py-6 md:static md:-ml-8 md:px-4 md:py-6 lg:-ml-10 lg:shadow-[0_22px_70px_rgba(0,0,0,0.45)] -z-10">
-    <IllustrationSlot
-      src="/media/home-hero-right.png"
-      fallbackSrc={heroFallback}
-      alt="Supporting product montage right"
-      hint="Add supporting hero image at public/media/home-hero-right.png"
-      className="flex h-[120px] w-[200px] items-center justify-center sm:h-[185px] sm:w-[290px] md:h-[210px] md:w-[340px] lg:h-[240px] lg:w-[380px]"
-      imgClassName="rounded-[16px] object-cover opacity-90"
-    />
-  </div>
-</div>
-
+              <motion.div
+                variants={heroSideVariants.right}
+                initial="hidden"
+                animate={heroInView ? 'visible' : 'hidden'}
+                className="absolute bottom-8 left-1/2 flex translate-x-1/10 transform-gpu origin-bottom rotate-5 rounded-[18px] border border-[rgba(255,198,40,0.22)] bg-[#0C0D12]/80 px-3 py-5 shadow-[0_18px_60px_rgba(0,0,0,0.45)] sm:bottom-10 sm:rotate-6 sm:px-4 sm:py-6 md:bottom-12 md:px-4 md:py-6 lg:shadow-[0_22px_70px_rgba(0,0,0,0.45)]"
+                style={{ zIndex: heroInView ? 12 : 6 }}
+              >
+                <IllustrationSlot
+                  src="/media/home-hero-right.png"
+                  fallbackSrc={heroFallback}
+                  alt="Supporting product montage right"
+                  hint="Add supporting hero image at public/media/home-hero-right.png"
+                  className="flex h-[120px] w-[200px] items-center justify-center sm:h-[185px] sm:w-[290px] md:h-[210px] md:w-[340px] lg:h-[240px] lg:w-[380px]"
+                  imgClassName="rounded-[16px] object-cover opacity-90"
+                />
+              </motion.div>
+            </div>
           </div>
 
           <Marquee className="hero-marquee mt-12 w-full py-4 backdrop-blur-sm">
