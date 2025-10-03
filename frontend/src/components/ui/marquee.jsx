@@ -38,7 +38,7 @@ export const MarqueeFade = ({ className, side, ...props }) => (
 )
 
 export const MarqueeItem = ({ className, ...props }) => (
-  <div className={cn('mx-4 flex-shrink-0', className)} {...props} />
+  <div className={cn('mx-2 flex-shrink-0', className)} {...props} />
 )
 
 export default Marquee

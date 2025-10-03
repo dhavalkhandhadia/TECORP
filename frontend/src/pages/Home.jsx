@@ -78,14 +78,14 @@ const marqueeImages = [
     alt: 'Instrumentation control panel',
     hint: 'Add marquee image at public/media/marquee-instrumentation.png',
     frameClassName: '',
-    imageClassName:'scale-[1.5]',
+    imageClassName: 'scale-[2]',
   },
   {
     src: '/media/marquee-earthing1.png',
     alt: 'Tanker earthing clamp setup',
     hint: 'Add marquee image at public/media/marquee-earthing.png',
     frameClassName: '',
-    imageClassName:'scale-[1.5]',
+    imageClassName: 'scale-[2.25]',
   },
   {
     src: '/media/marquee-safety.png',
@@ -106,7 +106,7 @@ const marqueeImages = [
     alt: 'Global sourcing logistics collage',
     hint: 'Add marquee image at public/media/marquee-sourcing.png',
     frameClassName: '',
-    imageClassName:'scale-[1.5]',
+    imageClassName: 'scale-[2]',
   },
 ]
 
@@ -201,7 +201,7 @@ function Home() {
 
           <Marquee className="hero-marquee mt-12 w-full py-4 backdrop-blur-sm">
             <MarqueeFade side="left" className="from-[#07080C]" />
-            <MarqueeContent speed={24} gradient={false} className="flex items-center gap-12 px-10">
+            <MarqueeContent speed={24} gradient={false} className="flex items-center gap-6 px-6 sm:gap-8 sm:px-8">
               {marqueeImages.map((item) => (
                 <MarqueeItem
                   key={item.src}
@@ -212,9 +212,9 @@ function Home() {
                     fallbackSrc={heroFallback}
                     alt={item.alt}
                     hint={item.hint}
-                    className="flex h-[90px] min-w-[200px] items-center justify-center overflow-hidden sm:h-[80px] sm:min-w-[220px] lg:h-[80px] lg:min-w-[200px]"
+                    className="flex h-[90px] min-w-[220px] items-center justify-center overflow-hidden sm:h-[80px] sm:min-w-[220px] lg:h-[80px] lg:min-w-[200px]"
                     imgClassName={`marquee-image object-contain ${item.imageClassName ?? ''}`}
-                    objectFit=""
+                    objectFit="contain"
                   />
                 </MarqueeItem>
               ))}
