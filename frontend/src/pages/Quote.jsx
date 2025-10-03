@@ -42,9 +42,10 @@ function Quote() {
                 src="/media/quote-illustration.svg"
                 alt="RFQ workflow illustration"
                 hint="Add RFQ illustration at public/media/quote-illustration.png"
-                className="flex h-[240px] w-full items-center justify-center rounded-[28px]   px-6"
+                className="flex h-[260px] w-full items-center justify-center rounded-[28px] px-6"
+                imgClassName="scale-[1.5] "
               />
-              <div className="grid gap-4 rounded-[28px] border border-[#1F2130] bg-[rgba(14,15,23,0.88)] p-6 text-sm text-[#B7BAC5] shadow-[0_40px_120px_rgba(0,0,0,0.55)]">
+              <div className="mt-10 grid gap-4 rounded-[28px] border border-[#1F2130] bg-[rgba(14,15,23,0.88)] p-6 text-sm text-[#B7BAC5] shadow-[0_40px_120px_rgba(0,0,0,0.55)]">
                 <p className="text-[0.7rem] uppercase tracking-[0.06em] text-[#8A8FA1]">What to include</p>
                 <ul className="list-disc space-y-2 pl-5">
                   <li>Bill of materials or key components with target specs.</li>
