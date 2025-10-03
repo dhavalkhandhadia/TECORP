@@ -31,8 +31,8 @@ const industries = [
 function Industries() {
   return (
     <main className="bg-[#07080C] text-[#F5F6FA]">
-      <section className="border-b border-[#14151E] bg-[linear-gradient(170deg,#161922_0%,#07080e_100%)]">
-        <div className="mx-auto flex w-full max-w-[1152px] flex-col gap-10 px-5 pb-16 pt-14 md:px-10 lg:px-12">
+      <section className="relative -mt-[76px] overflow-hidden border-b border-[#14151E] bg-[linear-gradient(170deg,#161922_0%,#07080e_100%)] pt-[120px] sm:pt-[132px] lg:pt-[144px]">
+        <div className="mx-auto flex w-full max-w-[1152px] flex-col gap-10 px-5 pb-16 md:px-10 lg:px-12">
           <p className="text-[0.7rem] font-semibold uppercase tracking-[0.06em] text-[#8A8FA1]">Industries We Serve</p>
           <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
             <div className="space-y-6">

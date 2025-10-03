@@ -53,8 +53,8 @@ function Products() {
 
   return (
     <main className="relative bg-[#07080C] text-[#F5F6FA]">
-      <section className="border-b border-[#14151E] bg-[radial-gradient(circle_at_top_left,rgba(255,198,40,0.16),transparent_60%),radial-gradient(circle_at_75%_12%,rgba(225,55,48,0.16),transparent_55%),linear-gradient(165deg,#151722_0%,#08090f_100%)]">
-        <div className="mx-auto flex min-h-[78vh] w-full max-w-[1152px] flex-col justify-center gap-14 px-5 pb-20 pt-16 md:px-10 lg:flex-row lg:items-center lg:gap-20 lg:px-12">
+      <section className="relative -mt-[76px] overflow-hidden border-b border-[#14151E] bg-[radial-gradient(circle_at_top_left,rgba(255,198,40,0.16),transparent_60%),radial-gradient(circle_at_75%_12%,rgba(225,55,48,0.16),transparent_55%),linear-gradient(165deg,#151722_0%,#08090f_100%)] pt-[120px] sm:pt-[132px] lg:pt-[144px]">
+        <div className="mx-auto flex min-h-[78vh] w-full max-w-[1152px] flex-col justify-center gap-14 px-5 pb-20 md:px-10 lg:flex-row lg:items-center lg:gap-20 lg:px-12">
           <div className="space-y-6 lg:max-w-[520px]">
             <p className="text-[0.7rem] font-semibold uppercase tracking-[0.06em] text-[#8A8FA1]">Explore Products</p>
             <h1 className="text-4xl font-semibold leading-snug text-[#F5F6FA] sm:text-5xl">

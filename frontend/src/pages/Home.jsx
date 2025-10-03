@@ -163,10 +163,23 @@ function Home() {
       'radial-gradient(circle at 12% 18%, rgba(255,198,40,0.35), transparent 52%), radial-gradient(circle at 72% 12%, rgba(225,55,48,0.32), transparent 60%), linear-gradient(175deg, #0B0D16 0%, #04050B 100%)',
   }
 
-  const heroHeadingGradient = {
-    backgroundImage:
-      'linear-gradient(90deg, rgba(200,202,210,0.25) 0%, rgba(233,235,243,0.85) 50%, rgba(200,202,210,0.25) 100%)',
-  }
+  const heroHeadingLines = [
+    {
+      text: 'Sourcing Excellence',
+      gradient:
+        'linear-gradient(92deg, rgba(188,192,204,0.96) 0%, rgba(236,238,244,0.98) 48%, rgba(182,186,198,0.95) 100%)',
+    },
+    {
+      text: 'in Electrical, Electronics',
+      gradient:
+        'linear-gradient(92deg, rgba(194,198,210,0.96) 0%, rgba(240,242,248,0.98) 50%, rgba(188,192,204,0.95) 100%)',
+    },
+    {
+      text: '& Instrumentation',
+      gradient:
+        'linear-gradient(92deg, rgba(186,190,202,0.96) 0%, rgba(234,236,244,0.98) 49%, rgba(180,184,198,0.95) 100%)',
+    },
+  ]
 
   const heroRef = useRef(null)
   const heroInView = useInView(heroRef, { once: true, amount: 0.55 })
@@ -178,9 +191,15 @@ function Home() {
           <div className="flex flex-col items-center gap-8">
             <div className="space-y-6">
               <h1 className="mx-auto max-w-4xl text-center text-4xl font-semibold leading-[1.08] tracking-tight text-white sm:text-5xl xl:text-6xl/none __className_bb4e88">
-                <span className="bg-clip-text text-transparent" style={heroHeadingGradient}>
-                  Sourcing Excellence in Electrical, Electronics & Instrumentation
-                </span>
+                {heroHeadingLines.map((line) => (
+                  <span
+                    key={line.text}
+                    className="block bg-clip-text text-transparent"
+                    style={{ backgroundImage: line.gradient }}
+                  >
+                    {line.text}
+                  </span>
+                ))}
               </h1>
               <p className="mx-auto max-w-2xl text-base leading-relaxed text-[#C0C3CE]">
                 50+ years of trusted expertise in cables, instrumentation, tanker earthing, safety systems, and precision piping.
@@ -194,7 +213,7 @@ function Home() {
                 Get a Quote
               </button>
               <button
-                className="cursor-pointer rounded-full bg-[rgba(255,198,40,0.14)] px-7 py-3 text-sm font-semibold uppercase tracking-[0.06em] text-[#FFC628] transition-colors duration-200 hover:bg-[rgba(255,198,40,0.22)]"
+                className="cursor-pointer rounded-full px-7 py-3 text-sm font-semibold uppercase tracking-[0.06em] text-[#FFC628] transition-colors duration-200 hover:bg-white/5 hover:text-[#FFD65C]"
                 onClick={() => navigate('/products')}
               >
                 Explore Products
@@ -219,7 +238,7 @@ function Home() {
                 variants={heroSideVariants.left}
                 initial="hidden"
                 animate={heroInView ? 'visible' : 'hidden'}
-                className="absolute bottom-4 left-[64%] lg:left-1/10 flex -translate-x-1/2 transform-gpu origin-bottom -rotate-5 rounded-[18px] border border-[rgba(255,198,40,0.22)] bg-[#0C0D12]/80 px-3 py-5 shadow-[0_18px_60px_rgba(0,0,0,0.45)] sm:bottom-10 sm:-rotate-6 sm:px-4 sm:py-6 md:bottom-12 md:px-4 md:py-6 lg:shadow-[0_22px_70px_rgba(0,0,0,0.45)]"
+                className="absolute bottom-4 left-[65%] lg:left-1/10 flex -translate-x-1/2 transform-gpu origin-bottom -rotate-5 rounded-[18px] border border-[rgba(255,198,40,0.22)] bg-[#0C0D12]/80 px-3 py-5 shadow-[0_18px_60px_rgba(0,0,0,0.45)] sm:bottom-10 sm:-rotate-6 sm:px-4 sm:py-6 md:bottom-12 md:px-4 md:py-6 lg:shadow-[0_22px_70px_rgba(0,0,0,0.45)]"
                 style={{ zIndex: heroInView ? 12 : 6 }}
               >
                 <IllustrationSlot
@@ -247,7 +266,7 @@ function Home() {
                 variants={heroSideVariants.right}
                 initial="hidden"
                 animate={heroInView ? 'visible' : 'hidden'}
-                className="absolute bottom-4 left-1/25  lg:left-1/2 flex translate-x-1/10 transform-gpu origin-bottom rotate-5 rounded-[18px] border border-[rgba(255,198,40,0.22)] bg-[#0C0D12]/80 px-3 py-5 shadow-[0_18px_60px_rgba(0,0,0,0.45)] sm:bottom-10 sm:rotate-6 sm:px-4 sm:py-6 md:bottom-12 md:px-4 md:py-6 lg:shadow-[0_22px_70px_rgba(0,0,0,0.45)]"
+                className="absolute bottom-4 left-1/30  lg:left-1/2 flex translate-x-1/10 transform-gpu origin-bottom rotate-5 rounded-[18px] border border-[rgba(255,198,40,0.22)] bg-[#0C0D12]/80 px-3 py-5 shadow-[0_18px_60px_rgba(0,0,0,0.45)] sm:bottom-10 sm:rotate-6 sm:px-4 sm:py-6 md:bottom-12 md:px-4 md:py-6 lg:shadow-[0_22px_70px_rgba(0,0,0,0.45)]"
                 style={{ zIndex: heroInView ? 12 : 6 }}
               >
                 <IllustrationSlot
@@ -263,7 +282,7 @@ function Home() {
           </div>
 
           <Marquee className="hero-marquee mt-12 w-full py-4 backdrop-blur-sm">
-            <MarqueeFade side="left" className="from-[#07080C]" />
+            <MarqueeFade side="left" />
             <MarqueeContent speed={55} gradient={false} className="flex items-center gap-6 px-6 sm:gap-8 sm:px-8">
               {marqueeImages.map((item) => (
                 <MarqueeItem
@@ -282,7 +301,7 @@ function Home() {
                 </MarqueeItem>
               ))}
             </MarqueeContent>
-            <MarqueeFade side="right" className="from-[#07080C]" />
+            <MarqueeFade side="right" />
           </Marquee>
         </div>
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-b from-transparent via-[#08090d]/80 to-[#07080C]" />

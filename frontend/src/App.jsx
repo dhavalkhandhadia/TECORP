@@ -145,7 +145,7 @@ function Layout() {
           <div className="flex items-center gap-2">
             <Link
               to="/products"
-              className="hidden cursor-pointer rounded-full bg-[rgba(255,198,40,0.12)] px-5 py-2 text-[0.72rem] font-semibold uppercase tracking-[0.06em] text-[#FFC628] transition-colors duration-200 hover:bg-[rgba(255,198,40,0.22)] sm:inline-flex"
+              className="hidden cursor-pointer rounded-full px-5 py-2 text-[0.72rem] font-semibold uppercase tracking-[0.06em] text-[#FFC628] transition-colors duration-200 hover:bg-white/5 hover:text-[#FFD65C] sm:inline-flex"
             >
               Explore Products
             </Link>

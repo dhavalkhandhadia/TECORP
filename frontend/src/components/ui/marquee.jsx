@@ -26,11 +26,13 @@ export const MarqueeContent = ({
   />
 )
 
-export const MarqueeFade = ({ className, side, ...props }) => (
+export const MarqueeFade = ({ className, side = 'left', ...props }) => (
   <div
     className={cn(
-      'pointer-events-none absolute inset-y-0 z-10 h-full w-24 from-[#07080C] to-transparent',
-      side === 'left' ? 'left-0 bg-gradient-to-r' : 'right-0 bg-gradient-to-l',
+      'pointer-events-none absolute inset-y-0 z-10 h-full w-16',
+      side === 'left'
+        ? 'left-0 bg-[linear-gradient(to_right,rgba(7,8,12,0)_0%,rgba(7,8,12,0.08)_60%,rgba(7,8,12,0.9)_100%)]'
+        : 'right-0 bg-[linear-gradient(to_left,rgba(7,8,12,0)_0%,rgba(7,8,12,0.08)_60%,rgba(7,8,12,0.9)_100%)]',
       className
     )}
     {...props}
