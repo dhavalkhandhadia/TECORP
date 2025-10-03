@@ -77,6 +77,31 @@
 }
 
 @layer components {
+  .home-hero-background {
+    background:
+      radial-gradient(circle at 12% 18%, rgba(255, 198, 40, 0.32) 0%, rgba(255, 198, 40, 0) 54%),
+      radial-gradient(circle at 72% 12%, rgba(225, 55, 48, 0.28) 0%, rgba(225, 55, 48, 0) 62%),
+      linear-gradient(175deg, #0b0d16 0%, #04050b 100%);
+  }
+
+  @media (max-width: 1024px) {
+    .home-hero-background {
+      background:
+        radial-gradient(circle at 16% 24%, rgba(255, 198, 40, 0.22) 0%, rgba(255, 198, 40, 0) 60%),
+        radial-gradient(circle at 68% 18%, rgba(225, 55, 48, 0.18) 0%, rgba(225, 55, 48, 0) 66%),
+        linear-gradient(182deg, #090b12 0%, #04050b 100%);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .home-hero-background {
+      background:
+        radial-gradient(circle at 18% 28%, rgba(255, 198, 40, 0.18) 0%, rgba(255, 198, 40, 0) 64%),
+        radial-gradient(circle at 64% 20%, rgba(225, 55, 48, 0.14) 0%, rgba(225, 55, 48, 0) 68%),
+        linear-gradient(188deg, #060811 0%, #04050b 100%);
+    }
+  }
+
   .btn-quote-embossed {
     box-shadow: inset 0 1px 0 rgba(255, 226, 221, 0.55), inset 0 -4px 12px rgba(155, 36, 32, 0.42), 0 18px 42px rgba(225, 55, 48, 0.32);
     text-shadow: 0 1px 2px rgba(20, 0, 0, 0.45);

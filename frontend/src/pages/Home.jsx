@@ -20,14 +20,14 @@ const heroSideVariants = {
   left: {
     hidden: {
       opacity: 0,
-      x: 0,
+      x: 72,
       scale: 0.94,
       rotate: 0,
       zIndex: 4,
     },
     visible: {
       opacity: 1,
-      x: -120,
+      x: 0,
       scale: 1,
       rotate: -4,
       zIndex: 8,
@@ -37,14 +37,14 @@ const heroSideVariants = {
   right: {
     hidden: {
       opacity: 0,
-      x: 0,
+      x: -72,
       scale: 0.94,
       rotate: 0,
       zIndex: 4,
     },
     visible: {
       opacity: 1,
-      x: 120,
+      x: 0,
       scale: 1,
       rotate: 4,
       zIndex: 8,
@@ -201,11 +201,6 @@ function Home() {
   const navigate = useNavigate()
   const { stage: revealStage } = useInitialHomeReveal(true)
 
-  const heroBackground = {
-    background:
-      'radial-gradient(circle at 12% 18%, rgba(255,198,40,0.35), transparent 52%), radial-gradient(circle at 72% 12%, rgba(225,55,48,0.32), transparent 60%), linear-gradient(175deg, #0B0D16 0%, #04050B 100%)',
-  }
-
   const heroHeadingLines = [
     {
       text: 'Sourcing Excellence',
@@ -241,9 +236,9 @@ function Home() {
 
   return (
     <main className="min-h-screen bg-[#07080C] text-[#F5F6FA]">
-      <section className="relative -mt-[75px] overflow-hidden pt-[120px] sm:pt-[132px] lg:pt-[144px]" style={heroBackground}>
+      <section className="home-hero-background relative -mt-[75px] overflow-hidden pt-[120px] sm:pt-[132px] lg:pt-[144px]">
         <div className="mx-auto flex w-full max-w-[1152px] flex-col items-center gap-12 px-5 pb-16 text-center md:px-10 lg:px-12">
-          <div className="flex flex-col items-center gap-8">
+          <div className="flex -mb-6 md:-mb-0 flex-col items-center gap-8">
             <div className="flex flex-col items-center gap-5">
               <motion.button
                 type="button"
@@ -317,29 +312,29 @@ function Home() {
             </motion.div>
           </div>
 
-          <div className="-mt-10 flex w-full items-end justify-center">
+          <div className="-mt-8 md:-mt-3 flex w-full items-end justify-center">
             <div
               ref={heroRef}
-              className="relative flex w-full max-w-[540px] items-center justify-center pt-20 md:max-w-[620px] md:pt-10"
+              className="relative flex w-full max-w-[600px] items-end justify-center gap-2 pt-16 sm:gap-3 md:max-w-[680px] md:pt-10 lg:max-w-[760px] lg:gap-4"
             >
               <motion.div
                 variants={heroSideVariants.left}
                 initial="hidden"
                 animate={heroShouldAnimate && revealStage >= 5 && heroInView ? 'visible' : 'hidden'}
-                className="absolute bottom-6 left-1/2 flex -translate-x-1/2 transform-gpu origin-bottom rounded-[18px] border border-[rgba(255,198,40,0.22)] bg-[#0C0D12]/80 px-3 py-5 shadow-[0_18px_60px_rgba(0,0,0,0.45)] sm:bottom-10 sm:px-4 sm:py-6 md:bottom-12 md:px-4 md:py-6 lg:shadow-[0_22px_70px_rgba(0,0,0,0.45)]"
+                className="relative z-20 -mr-4 left-10 flex origin-bottom rounded-[18px] border border-[rgba(255,198,40,0.22)] bg-[#0C0D12]/80 px-3 py-5 shadow-[0_18px_60px_rgba(0,0,0,0.45)] sm:-mr-6 sm:px-4 sm:py-6 md:-mr-8 lg:-mr-10 lg:shadow-[0_22px_70px_rgba(0,0,0,0.45)]"
               >
                 <IllustrationSlot
                   src="/media/home-hero-left.png"
                   fallbackSrc={heroFallback}
                   alt="Supporting product montage left"
                   hint="Add supporting hero image at public/media/home-hero-left.png"
-                  className="flex h-[120px] w-[200px] items-center justify-center sm:h-[185px] sm:w-[290px] md:h-[210px] md:w-[340px] lg:h-[240px] lg:w-[380px]"
+                  className="flex h-[80px] w-[130px] items-center justify-center sm:h-[175px] sm:w-[270px] md:h-[200px] md:w-[320px] lg:h-[230px] lg:w-[360px]"
                   imgClassName="rounded-[16px] object-cover opacity-90"
                 />
               </motion.div>
 
               <motion.div
-                className="relative z-30 mx-auto flex transform-gpu rounded-[24px] border border-[rgba(255,198,40,0.45)] bg-[#101117] px-5 py-6 shadow-[0_32px_120px_rgba(0,0,0,0.6)] sm:px-6 sm:py-7 lg:px-7 lg:py-8"
+                className="relative z-30 mx-auto flex transform-gpu rounded-[24px] border border-[rgba(255,198,40,0.45)] bg-[#101117] px-4 py-5 shadow-[0_32px_120px_rgba(0,0,0,0.6)] sm:px-5 sm:py-7 lg:px-6 lg:py-8"
                 variants={heroPrimaryImageVariants}
                 initial="hidden"
                 animate={heroShouldAnimate && revealStage >= 4 ? 'visible' : 'hidden'}
@@ -349,8 +344,8 @@ function Home() {
                   fallbackSrc={heroFallback}
                   alt="TEC hero montage"
                   hint="Add hero artwork at public/media/home-hero.png"
-                  className="flex h-[140px] w-[200px] items-center justify-center sm:h-[280px] sm:w-[360px] md:h-[300px] md:w-[420px] lg:h-[340px] lg:w-[520px]"
-                  imgClassName="rounded-[22px] scale-[1.25] object-cover"
+                  className="flex h-[110px] w-[165px] items-center justify-center sm:h-[250px] sm:w-[320px] md:h-[280px] md:w-[360px] lg:h-[350px] lg:w-[490px]"
+                  imgClassName="rounded-[22px] scale-[1.3] md:scale-[1.2] object-cover"
                 />
               </motion.div>
 
@@ -358,14 +353,14 @@ function Home() {
                 variants={heroSideVariants.right}
                 initial="hidden"
                 animate={heroShouldAnimate && revealStage >= 5 && heroInView ? 'visible' : 'hidden'}
-                className="absolute bottom-6 left-1/2 flex -translate-x-1/2 transform-gpu origin-bottom rounded-[18px] border border-[rgba(255,198,40,0.22)] bg-[#0C0D12]/80 px-3 py-5 shadow-[0_18px_60px_rgba(0,0,0,0.45)] sm:bottom-10 sm:px-4 sm:py-6 md:bottom-12 md:px-4 md:py-6 lg:shadow-[0_22px_70px_rgba(0,0,0,0.45)]"
+                className="relative z-20 -ml-4 right-10 flex origin-bottom rounded-[18px] border border-[rgba(255,198,40,0.22)] bg-[#0C0D12]/80 px-3 py-5 shadow-[0_18px_60px_rgba(0,0,0,0.45)] sm:-ml-6 sm:px-4 sm:py-6 md:-ml-8 lg:-ml-10 lg:shadow-[0_22px_70px_rgba(0,0,0,0.45)]"
               >
                 <IllustrationSlot
                   src="/media/home-hero-right.png"
                   fallbackSrc={heroFallback}
                   alt="Supporting product montage right"
                   hint="Add supporting hero image at public/media/home-hero-right.png"
-                  className="flex h-[120px] w-[200px] items-center justify-center sm:h-[185px] sm:w-[290px] md:h-[210px] md:w-[340px] lg:h-[240px] lg:w-[380px]"
+                  className="flex h-[80px] w-[130px] items-center justify-center sm:h-[175px] sm:w-[270px] md:h-[200px] md:w-[320px] lg:h-[230px] lg:w-[360px]"
                   imgClassName="rounded-[16px] object-cover opacity-90"
                 />
               </motion.div>
@@ -380,7 +375,7 @@ function Home() {
           >
             <Marquee className="hero-marquee mt-12 w-full py-4 backdrop-blur-sm">
               <MarqueeFade side="left" />
-              <MarqueeContent speed={52} gradient={false} className="flex items-center gap-5 px-6 sm:gap-7 sm:px-8">
+              <MarqueeContent autoFill={false} speed={52} gradient={false} className="flex items-center gap-5 px-6 sm:gap-7 sm:px-8">
                 {marqueeSequence.map((item, index) => (
                   <MarqueeItem
                     key={`${item.src}-${index}`}
