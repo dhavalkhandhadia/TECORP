@@ -74,18 +74,6 @@
     );
   }
 
-  .hero-marquee__track {
-    display: flex;
-    width: max-content;
-    animation: hero-marquee 24s linear infinite;
-    animation-play-state: running;
-    will-change: transform;
-  }
-
-  .hero-marquee:hover .hero-marquee__track {
-    animation-play-state: paused;
-  }
-
   .hero-marquee__item {
     padding: 0;
   }
@@ -102,15 +90,5 @@
   .hero-marquee__item:hover .marquee-image {
     filter: none;
     opacity: 1;
-  }
-}
-
-@keyframes hero-marquee {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-
-  to {
-    transform: translate3d(-50%, 0, 0);
   }
 }
