@@ -115,18 +115,29 @@ function Products() {
               layoutId={`product-${group.id}`}
               className="grid gap-6 rounded-[28px] border border-[#14151E] bg-[rgba(10,11,16,0.9)] px-8 py-10 text-left shadow-[0_28px_90px_rgba(0,0,0,0.45)] transition-transform duration-200 hover:-translate-y-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFC628] md:grid-cols-[1fr_auto] md:items-center"
             >
-              <div className="space-y-3">
-                <h3 className="text-2xl font-semibold text-[#FFC628]">{group.title}</h3>
-                <p className="text-sm text-[#B7BAC5]">{group.description}</p>
-              </div>
+              <motion.div layoutId={`product-${group.id}-text`} className="space-y-3">
+                <motion.h3 layoutId={`product-${group.id}-title`} className="text-2xl font-semibold text-[#FFC628]">
+                  {group.title}
+                </motion.h3>
+                <motion.p layoutId={`product-${group.id}-description`} className="text-sm text-[#B7BAC5]">
+                  {group.description}
+                </motion.p>
+              </motion.div>
               <div className="flex flex-col items-end gap-4 md:pl-10">
-                <div className="flex flex-wrap justify-end gap-3 text-[0.7rem] uppercase tracking-[0.06em] text-[#A8ACBA]">
-                  {group.highlights.map((item) => (
-                    <span key={item} className="rounded-full border border-[#1F2130] px-4 py-2">
+                <motion.div
+                  layoutId={`product-${group.id}-badge-group`}
+                  className="flex flex-wrap justify-end gap-3 text-[0.7rem] uppercase tracking-[0.06em] text-[#A8ACBA]"
+                >
+                  {group.highlights.map((item, index) => (
+                    <motion.span
+                      key={item}
+                      layoutId={`product-${group.id}-highlight-${index}`}
+                      className="rounded-full border border-[#1F2130] px-4 py-2"
+                    >
                       {item}
-                    </span>
+                    </motion.span>
                   ))}
-                </div>
+                </motion.div>
                 <motion.div layoutId={`product-${group.id}-avatar`} className="h-14 w-14">
                   <IllustrationSlot
                     src={`/media/products/${group.id}-avatar.png`}
@@ -186,11 +197,15 @@ function Products() {
                 ×
               </button>
               <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between sm:pr-6">
-                <div className="space-y-3">
+                <motion.div layoutId={`product-${selectedGroup.id}-text`} className="space-y-3">
                   <p className="text-[0.7rem] uppercase tracking-[0.08em] text-[#8A8FA1]">Category Insight</p>
-                  <h3 className="text-3xl font-semibold text-[#FFC628]">{selectedGroup.title}</h3>
-                  <p className="text-sm text-[#B7BAC5]">{selectedGroup.description}</p>
-                </div>
+                  <motion.h3 layoutId={`product-${selectedGroup.id}-title`} className="text-3xl font-semibold text-[#FFC628]">
+                    {selectedGroup.title}
+                  </motion.h3>
+                  <motion.p layoutId={`product-${selectedGroup.id}-description`} className="text-sm text-[#B7BAC5]">
+                    {selectedGroup.description}
+                  </motion.p>
+                </motion.div>
                 <motion.div layoutId={`product-${selectedGroup.id}-avatar`} className="h-14 w-14 shrink-0">
                   <IllustrationSlot
                     src={`/media/products/${selectedGroup.id}-avatar.png`}
@@ -209,13 +224,20 @@ function Products() {
               />
               <div className="space-y-3">
                 <p className="text-[0.7rem] uppercase tracking-[0.06em] text-[#8A8FA1]">Highlights</p>
-                <ul className="flex flex-wrap gap-2 text-xs uppercase tracking-[0.08em] text-[#C7CBD9]">
-                  {selectedGroup.highlights.map((item) => (
-                    <li key={item} className="rounded-full border border-[#2A2D38] px-4 py-2">
+                <motion.ul
+                  layoutId={`product-${selectedGroup.id}-badge-group`}
+                  className="flex flex-wrap gap-2 text-xs uppercase tracking-[0.08em] text-[#C7CBD9]"
+                >
+                  {selectedGroup.highlights.map((item, index) => (
+                    <motion.li
+                      key={item}
+                      layoutId={`product-${selectedGroup.id}-highlight-${index}`}
+                      className="rounded-full border border-[#2A2D38] px-4 py-2"
+                    >
                       {item}
-                    </li>
+                    </motion.li>
                   ))}
-                </ul>
+                </motion.ul>
               </div>
               <div className="flex flex-wrap items-center justify-between gap-4 text-sm text-[#B7BAC5]">
                 <p>Request tailored pricing, alternates, or compliance packs for this range.</p>

@@ -219,7 +219,7 @@ function Home() {
                 variants={heroSideVariants.left}
                 initial="hidden"
                 animate={heroInView ? 'visible' : 'hidden'}
-                className="absolute bottom-8 left-1/9 flex -translate-x-1/2 transform-gpu origin-bottom -rotate-5 rounded-[18px] border border-[rgba(255,198,40,0.22)] bg-[#0C0D12]/80 px-3 py-5 shadow-[0_18px_60px_rgba(0,0,0,0.45)] sm:bottom-10 sm:-rotate-6 sm:px-4 sm:py-6 md:bottom-12 md:px-4 md:py-6 lg:shadow-[0_22px_70px_rgba(0,0,0,0.45)]"
+                className="absolute bottom-4 left-[64%] lg:left-1/10 flex -translate-x-1/2 transform-gpu origin-bottom -rotate-5 rounded-[18px] border border-[rgba(255,198,40,0.22)] bg-[#0C0D12]/80 px-3 py-5 shadow-[0_18px_60px_rgba(0,0,0,0.45)] sm:bottom-10 sm:-rotate-6 sm:px-4 sm:py-6 md:bottom-12 md:px-4 md:py-6 lg:shadow-[0_22px_70px_rgba(0,0,0,0.45)]"
                 style={{ zIndex: heroInView ? 12 : 6 }}
               >
                 <IllustrationSlot
@@ -238,8 +238,8 @@ function Home() {
                   fallbackSrc={heroFallback}
                   alt="TEC hero montage"
                   hint="Add hero artwork at public/media/home-hero.png"
-                  className="flex h-[240px] w-[280px] items-center justify-center sm:h-[280px] sm:w-[360px] md:h-[300px] md:w-[420px] lg:h-[340px] lg:w-[520px]"
-                  imgClassName="rounded-[22px] object-cover"
+                  className="flex h-[140px] w-[200px] items-center justify-center sm:h-[280px] sm:w-[360px] md:h-[300px] md:w-[420px] lg:h-[340px] lg:w-[520px]"
+                  imgClassName="rounded-[22px] scale-[1.25] object-cover"
                 />
               </div>
 
@@ -247,7 +247,7 @@ function Home() {
                 variants={heroSideVariants.right}
                 initial="hidden"
                 animate={heroInView ? 'visible' : 'hidden'}
-                className="absolute bottom-8 left-1/2 flex translate-x-1/10 transform-gpu origin-bottom rotate-5 rounded-[18px] border border-[rgba(255,198,40,0.22)] bg-[#0C0D12]/80 px-3 py-5 shadow-[0_18px_60px_rgba(0,0,0,0.45)] sm:bottom-10 sm:rotate-6 sm:px-4 sm:py-6 md:bottom-12 md:px-4 md:py-6 lg:shadow-[0_22px_70px_rgba(0,0,0,0.45)]"
+                className="absolute bottom-4 left-1/25  lg:left-1/2 flex translate-x-1/10 transform-gpu origin-bottom rotate-5 rounded-[18px] border border-[rgba(255,198,40,0.22)] bg-[#0C0D12]/80 px-3 py-5 shadow-[0_18px_60px_rgba(0,0,0,0.45)] sm:bottom-10 sm:rotate-6 sm:px-4 sm:py-6 md:bottom-12 md:px-4 md:py-6 lg:shadow-[0_22px_70px_rgba(0,0,0,0.45)]"
                 style={{ zIndex: heroInView ? 12 : 6 }}
               >
                 <IllustrationSlot
