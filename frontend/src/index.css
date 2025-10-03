@@ -79,6 +79,11 @@
     );
   }
 
+  .hero-marquee .rfm-marquee-container {
+    overflow-y: hidden;
+    overscroll-behavior: contain;
+  }
+
   .hero-marquee__item {
     padding: 0;
   }

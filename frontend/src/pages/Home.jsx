@@ -70,43 +70,43 @@ const marqueeImages = [
     src: '/media/marquee-cables.png',
     alt: 'Armoured cables bundle',
     hint: 'Add marquee image at public/media/marquee-cables.png',
-    frameClassName: '-ml-8',
-    imageClassName:'scale-[1.5]',
+    frameClassName: '-ml-5',
+    imageClassName:'',
   },
   {
     src: '/media/marquee-instrumentation.png',
     alt: 'Instrumentation control panel',
     hint: 'Add marquee image at public/media/marquee-instrumentation.png',
     frameClassName: '',
-    imageClassName: 'scale-[2]',
+    imageClassName: '',
   },
   {
     src: '/media/marquee-earthing1.png',
     alt: 'Tanker earthing clamp setup',
     hint: 'Add marquee image at public/media/marquee-earthing.png',
-    frameClassName: '',
-    imageClassName: 'scale-[2.25]',
+    frameClassName: 'scale-[1.75]',
+    imageClassName: '',
   },
   {
     src: '/media/marquee-safety.png',
     alt: 'Lockout tagout safety devices',
     hint: 'Add marquee image at public/media/marquee-safety.png',
-    frameClassName: '-ml-4',
-    imageClassName:'scale-[1.5]',
+    frameClassName: '',
+    imageClassName:'',
   },
   {
     src: '/media/marquee-piping.png',
     alt: 'Precision electrical piping components',
     hint: 'Add marquee image at public/media/marquee-piping.png',
     frameClassName: '',
-    imageClassName:'scale-[1.5]',
+    imageClassName:'',
   },
   {
     src: '/media/marquee-sourcing.png',
     alt: 'Global sourcing logistics collage',
     hint: 'Add marquee image at public/media/marquee-sourcing.png',
     frameClassName: '',
-    imageClassName: 'scale-[2]',
+    imageClassName: '',
   },
 ]
 
@@ -201,19 +201,19 @@ function Home() {
 
           <Marquee className="hero-marquee mt-12 w-full py-4 backdrop-blur-sm">
             <MarqueeFade side="left" className="from-[#07080C]" />
-            <MarqueeContent speed={24} gradient={false} className="flex items-center gap-6 px-6 sm:gap-8 sm:px-8">
+            <MarqueeContent speed={55} gradient={false} className="flex items-center gap-6 px-6 sm:gap-8 sm:px-8">
               {marqueeImages.map((item) => (
                 <MarqueeItem
                   key={item.src}
-                  className={`hero-marquee__item group flex flex-shrink-0 items-center justify-center transition-transform duration-300 ease-out hover:-translate-y-[3px] ${item.frameClassName ?? ''}`}
+                  className={`hero-marquee__item group flex flex-shrink-0 items-center justify-center ${item.frameClassName ?? ''}`}
                 >
                   <IllustrationSlot
                     src={item.src}
                     fallbackSrc={heroFallback}
                     alt={item.alt}
                     hint={item.hint}
-                    className="flex h-[90px] min-w-[220px] items-center justify-center overflow-hidden sm:h-[80px] sm:min-w-[220px] lg:h-[80px] lg:min-w-[200px]"
-                    imgClassName={`marquee-image object-contain ${item.imageClassName ?? ''}`}
+                    className="flex h-[90px]  min-w-[200px] items-center justify-center overflow-hidden sm:h-[80px] sm:min-w-[200px] lg:h-[50px] lg:min-w-[150px]"
+                    imgClassName={`marquee-image scale-[1.5] lg:scale-[1.75] object-contain ${item.imageClassName ?? ''}`}
                     objectFit="contain"
                   />
                 </MarqueeItem>
