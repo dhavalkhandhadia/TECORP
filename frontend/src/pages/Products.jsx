@@ -74,8 +74,8 @@ function Products() {
               src="/media/products-hero.svg"
               alt="Products hero illustration"
               hint="Add products hero illustration at public/media/products-hero.png"
-              className="h-[320px] w-full max-w-[430px] overflow-hidden rounded-[32px] px-6"
-              imgClassName="scale-110 lg:scale-[1.3]"
+              className="h-[320px] w-full max-w-[430px]  rounded-[32px] px-6"
+              imgClassName="scale-110 lg:scale-[1.8]"
             />
           </div>
         </div>

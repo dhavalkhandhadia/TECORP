@@ -64,6 +64,15 @@ const faqs = [
   },
 ]
 
+const marqueeItems = [
+  'Hazardous Area Cabling',
+  'Field Instrumentation',
+  'Tanker Earthing Systems',
+  'Lockout Tagout Safety',
+  'Precision Electrical Piping',
+  'Rapid Global Sourcing',
+]
+
 function Home() {
   const navigate = useNavigate()
 
@@ -72,59 +81,104 @@ function Home() {
       'radial-gradient(circle at top left, rgba(255,198,40,0.22), transparent 58%), radial-gradient(circle at 70% 15%, rgba(225,55,48,0.25), transparent 65%), linear-gradient(160deg, #161820 0%, #090A0E 100%)',
   }
 
+  const heroHeadingGradient = {
+    backgroundImage:
+      'linear-gradient(90deg, rgba(200,202,210,0.25) 0%, rgba(233,235,243,0.85) 50%, rgba(200,202,210,0.25) 100%)',
+  }
+
   return (
     <main className="min-h-screen bg-[#07080C] text-[#F5F6FA]">
       <section className="relative overflow-hidden" style={heroBackground}>
-        <div className="mx-auto flex w-full max-w-[1152px] flex-col gap-14 px-5 pb-16 pt-8 md:px-10 lg:px-12">
-          <div className="grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
-            <div className="flex flex-col items-center gap-8 text-center lg:items-start lg:text-left">
-              <div className="space-y-6">
-                <h1 className="mx-auto max-w-5xl text-center text-4xl font-semibold tracking-tighter text-white sm:text-5xl lg:mx-0 lg:text-left xl:text-6xl/none __className_bb4e88">
-                  <span className="bg-gradient-to-r from-[#FFC628] via-[#FF8351] to-[#FFC628] bg-clip-text text-transparent">
-                    Sourcing Excellence in Electrical, Electronics & Instrumentation
+        <div className="mx-auto flex w-full max-w-[1152px] flex-col items-center gap-12 px-5 pb-16 pt-8 text-center md:px-10 lg:px-12">
+          <div className="flex flex-col items-center gap-8">
+            <div className="space-y-6">
+              <h1 className="mx-auto max-w-4xl text-center text-4xl font-semibold leading-[1.08] tracking-tight text-white sm:text-5xl xl:text-6xl/none __className_bb4e88">
+                <span className="bg-clip-text text-transparent" style={heroHeadingGradient}>
+                  Sourcing Excellence in Electrical, Electronics & Instrumentation
+                </span>
+              </h1>
+              <p className="mx-auto max-w-2xl text-base leading-relaxed text-[#C0C3CE]">
+                50+ years of trusted expertise in cables, instrumentation, tanker earthing, safety systems, and precision piping.
+              </p>
+            </div>
+            <div className="flex w-full flex-wrap items-center justify-center gap-4">
+              <button
+                className="cursor-pointer rounded-full bg-[#E13730] px-7 py-3 text-sm font-semibold uppercase tracking-[0.06em] text-white transition-colors duration-200 hover:bg-[#c72f2a]"
+                onClick={() => navigate('/quote')}
+              >
+                Get a Quote
+              </button>
+              <button
+                className="cursor-pointer rounded-full border border-[#FFC628]/80 px-7 py-3 text-sm font-semibold uppercase tracking-[0.06em] text-[#FFC628] transition-colors duration-200 hover:bg-[rgba(255,198,40,0.12)]"
+                onClick={() => navigate('/products')}
+              >
+                Explore Products
+              </button>
+            </div>
+            <div className="grid w-full max-w-4xl gap-6 text-center sm:grid-cols-2 lg:grid-cols-4">
+              {stats.map((stat) => (
+                <div key={stat.value} className="space-y-1">
+                  <p className="text-3xl font-semibold text-[#FFC628]">{stat.value}</p>
+                  <p className="text-sm uppercase tracking-[0.05em] text-[#B7BAC5]">{stat.label}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="flex w-full items-end justify-center">
+            <div className="relative flex w-full max-w-[540px] items-center justify-center pt-20 md:max-w-[620px] md:pt-10">
+              <div className="absolute -left-12 bottom-10 flex transform-gpu origin-bottom -rotate-5 rounded-[18px] border border-[rgba(255,198,40,0.22)] bg-[#0C0D12]/80 px-3 py-5 shadow-[0_18px_60px_rgba(0,0,0,0.45)] sm:-left-16 sm:bottom-12 sm:-rotate-6 sm:px-4 sm:py-6 md:static md:-mr-6 md:px-4 md:py-6 lg:-mr-10 lg:shadow-[0_22px_70px_rgba(0,0,0,0.45)]">
+                <IllustrationSlot
+                  src="/media/home-hero-left.png"
+                  fallbackSrc={heroFallback}
+                  alt="Supporting product montage left"
+                  hint="Add supporting hero image at public/media/home-hero-left.png"
+                  className="flex h-[140px] w-[120px] items-center justify-center sm:h-[180px] sm:w-[150px] md:h-[200px] md:w-[170px] lg:h-[240px] lg:w-[210px]"
+                  imgClassName="rounded-[16px] object-cover opacity-90"
+                />
+              </div>
+
+              <div className="relative z-20 mx-auto flex transform-gpu rounded-[24px] border border-[rgba(255,198,40,0.45)] bg-[#101117] px-5 py-6 shadow-[0_32px_120px_rgba(0,0,0,0.6)] sm:px-6 sm:py-7 lg:px-7 lg:py-8">
+                <IllustrationSlot
+                  src="/media/home-hero.png"
+                  fallbackSrc={heroFallback}
+                  alt="TEC hero montage"
+                  hint="Add hero artwork at public/media/home-hero.png"
+                  className="flex h-[260px] w-[300px] items-center justify-center sm:h-[280px] sm:w-[360px] md:h-[300px] md:w-[420px] lg:h-[340px] lg:w-[520px]"
+                  imgClassName="rounded-[22px] object-cover"
+                />
+              </div>
+
+              <div className="absolute -right-12 bottom-10 flex transform-gpu origin-bottom rotate-5 rounded-[18px] border border-[rgba(255,198,40,0.22)] bg-[#0C0D12]/80 px-3 py-5 shadow-[0_18px_60px_rgba(0,0,0,0.45)] sm:-right-16 sm:bottom-12 sm:rotate-6 sm:px-4 sm:py-6 md:static md:-ml-6 md:px-4 md:py-6 lg:-ml-10 lg:shadow-[0_22px_70px_rgba(0,0,0,0.45)]">
+                <IllustrationSlot
+                  src="/media/home-hero-right.png"
+                  fallbackSrc={heroFallback}
+                  alt="Supporting product montage right"
+                  hint="Add supporting hero image at public/media/home-hero-right.png"
+                  className="flex h-[140px] w-[120px] items-center justify-center sm:h-[180px] sm:w-[150px] md:h-[200px] md:w-[170px] lg:h-[240px] lg:w-[210px]"
+                  imgClassName="rounded-[16px] object-cover opacity-90"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-12 w-full">
+            <div className="hero-marquee bg-gradient-to-r from-transparent via-[#10131F]/85 to-transparent py-3 backdrop-blur-sm">
+              <div className="hero-marquee__track flex items-center gap-12 whitespace-nowrap px-8 text-xs font-semibold uppercase tracking-[0.38em] text-white">
+                {[...marqueeItems, ...marqueeItems].map((item, index) => (
+                  <span
+                    key={`${item}-${index}`}
+                    className="hero-marquee__item group flex cursor-default items-center gap-4 transition-all duration-300 ease-out hover:-translate-y-[2px] hover:text-[#FFC628]"
+                  >
+                    <span>{item}</span>
+                    <span className="hero-marquee__bullet text-[#5B5F73] transition-colors duration-300 group-hover:text-[#FFC628]/70">•</span>
                   </span>
-                </h1>
-                <p className="max-w-xl text-base leading-relaxed text-[#C0C3CE]">
-                  50+ years of trusted expertise in cables, instrumentation, tanker earthing, safety systems, and precision piping.
-                </p>
-              </div>
-              <div className="flex w-full flex-wrap items-center justify-center gap-4 lg:justify-start">
-                <button
-                  className="cursor-pointer rounded-full bg-[#E13730] px-7 py-3 text-sm font-semibold uppercase tracking-[0.06em] text-white transition-colors duration-200 hover:bg-[#c72f2a]"
-                  onClick={() => navigate('/quote')}
-                >
-                  Get a Quote
-                </button>
-                <button
-                  className="cursor-pointer rounded-full border border-[#FFC628]/80 px-7 py-3 text-sm font-semibold uppercase tracking-[0.06em] text-[#FFC628] transition-colors duration-200 hover:bg-[rgba(255,198,40,0.12)]"
-                  onClick={() => navigate('/products')}
-                >
-                  Explore Products
-                </button>
-              </div>
-              <div className="grid gap-6 text-center sm:grid-cols-2 lg:grid-cols-4 lg:text-left">
-                {stats.map((stat) => (
-                  <div key={stat.value} className="space-y-1">
-                    <p className="text-3xl font-semibold text-[#FFC628]">{stat.value}</p>
-                    <p className="text-sm uppercase tracking-[0.05em] text-[#B7BAC5]">{stat.label}</p>
-                  </div>
                 ))}
               </div>
             </div>
-
-            <div className="flex items-center justify-center lg:justify-end">
-              <IllustrationSlot
-                src="/media/home-hero.png"
-                fallbackSrc={heroFallback}
-                alt="TEC hero montage"
-                hint="Add hero artwork at public/media/home-hero.png"
-                className=" h-[320px] w-full max-w-[360px]  px-6 py-10 sm:max-w-[420px] lg:mt-0 lg:max-w-[460px]"
-                imgClassName="rounded-[20px] scale-110 scale-[1.5] lg:scale-[2.2] drop-shadow-[0_25px_60px_rgba(225,55,48,0.18)]"
-              />
-            </div>
           </div>
         </div>
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent via-[#08090d]/90 to-[#07080C]" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-gradient-to-b from-[#07080C]/10 via-[#08090d]/85 to-[#07080C]" />
       </section>
 
       <div className="bg-[#07080C]">
