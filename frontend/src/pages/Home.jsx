@@ -70,7 +70,7 @@ const marqueeImages = [
     src: '/media/marquee-cables.png',
     alt: 'Armoured cables bundle',
     hint: 'Add marquee image at public/media/marquee-cables.png',
-    frameClassName: '',
+    frameClassName: '-ml-8',
     imageClassName:'scale-[1.5]',
   },
   {
@@ -91,7 +91,7 @@ const marqueeImages = [
     src: '/media/marquee-safety.png',
     alt: 'Lockout tagout safety devices',
     hint: 'Add marquee image at public/media/marquee-safety.png',
-    frameClassName: '',
+    frameClassName: '-ml-4',
     imageClassName:'scale-[1.5]',
   },
   {
