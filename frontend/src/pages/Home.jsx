@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion, useInView } from 'framer-motion'
 import IllustrationSlot from '../components/IllustrationSlot.jsx'
@@ -183,24 +183,34 @@ function Home() {
 
   const heroRef = useRef(null)
   const heroInView = useInView(heroRef, { once: true, amount: 0.55 })
+  const [heroShouldAnimate, setHeroShouldAnimate] = useState(false)
+
+  useEffect(() => {
+    if (!heroInView || heroShouldAnimate) return
+
+    const timeoutId = setTimeout(() => {
+      setHeroShouldAnimate(true)
+    }, 140)
+
+    return () => clearTimeout(timeoutId)
+  }, [heroInView, heroShouldAnimate])
 
   return (
     <main className="min-h-screen bg-[#07080C] text-[#F5F6FA]">
-      <section className="relative -mt-[76px] overflow-hidden pt-[120px] sm:pt-[132px] lg:pt-[144px]" style={heroBackground}>
+      <section className="relative -mt-[75px] overflow-hidden pt-[120px] sm:pt-[132px] lg:pt-[144px]" style={heroBackground}>
         <div className="mx-auto flex w-full max-w-[1152px] flex-col items-center gap-12 px-5 pb-16 text-center md:px-10 lg:px-12">
           <div className="flex flex-col items-center gap-8">
             <div className="flex flex-col items-center gap-5">
               <button
                 type="button"
                 onClick={() => navigate('/resources')}
-                className="group inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-medium text-white/80 shadow-[0_12px_40px_rgba(0,0,0,0.35)] transition-colors duration-200 hover:border-[#FFC628]/60 hover:bg-white/10 hover:text-white"
+                className="group scale-[0.9] flex -translate-y-6 -mb-3 hover:cursor-pointer  items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-medium text-white/80 shadow-[0_12px_40px_rgba(0,0,0,0.35)] transition-colors duration-200 hover:border-[#FFC628]/60 hover:bg-white/10 hover:text-white sm:-translate-y-3 lg:-translate-y-6"
               >
-                <span className="uppercase tracking-[0.18em] text-[0.65rem] text-[#FFC628]/80">Insights</span>
-                <span className="text-sm font-semibold text-white">Import compliance playbook</span>
-                <span className="text-base text-[#FFC628] transition-transform duration-200 group-hover:translate-x-0.5">→</span>
+                <span className="text-sm font-medium text-gray-200">Import compliance playbook</span>
+                <span className="text-base bottom-1 text-[#FFC628] transition-transform duration-200 group-hover:translate-x-0.5">→</span>
               </button>
               <div className="space-y-6 text-center">
-                <h1 className="mx-auto max-w-4xl text-center text-4xl font-semibold leading-[1.08] tracking-tight text-white sm:text-5xl xl:text-6xl/none __className_bb4e88">
+                <h1 className="mx-auto max-w-4xl text-center text-[2.05rem] font-semibold leading-[1.08] tracking-tight text-white sm:text-5xl xl:text-6xl/none __className_bb4e88">
                   {heroHeadingLines.map((line) => (
                     <span
                       key={line.text}
@@ -216,15 +226,15 @@ function Home() {
               </p>
               </div>
             </div>
-            <div className="flex w-full flex-wrap items-center justify-center gap-4">
+            <div className="flex w-full flex-nowrap items-center justify-center gap-3 sm:gap-4">
               <button
-                className="btn-quote-embossed cursor-pointer rounded-full bg-[#E13730] px-7 py-3 text-sm font-semibold uppercase tracking-[0.06em] text-white transition-colors duration-200 hover:bg-[#d6322c]"
+                className="btn-quote-embossed cursor-pointer rounded-full bg-[#E13730] px-5 py-3 text-[0.78rem] font-semibold uppercase tracking-[0.06em] text-white transition-colors duration-200 hover:bg-[#d6322c] sm:px-7 sm:text-sm"
                 onClick={() => navigate('/quote')}
               >
                 Get a Quote
               </button>
               <button
-                className="cursor-pointer rounded-full px-7 py-3 text-sm font-semibold uppercase tracking-[0.06em] text-[#FFC628] transition-colors duration-200 hover:bg-white/5 hover:text-[#FFD65C]"
+                className="cursor-pointer rounded-full px-5 py-3 text-[0.78rem] font-semibold uppercase tracking-[0.06em] text-[#FFC628] transition-colors duration-200 hover:bg-white/5 hover:text-[#FFD65C] sm:px-7 sm:text-sm"
                 onClick={() => navigate('/products')}
               >
                 Explore Products
@@ -248,7 +258,7 @@ function Home() {
               <motion.div
                 variants={heroSideVariants.left}
                 initial="hidden"
-                animate={heroInView ? 'visible' : 'hidden'}
+                animate={heroInView && heroShouldAnimate ? 'visible' : 'hidden'}
                 className="absolute left-[65%] lg:left-1/10 flex -translate-x-1/2 transform-gpu origin-bottom -rotate-5 rounded-[18px] border border-[rgba(255,198,40,0.22)] bg-[#0C0D12]/80 px-3 py-5 shadow-[0_18px_60px_rgba(0,0,0,0.45)] sm:bottom-10 sm:-rotate-6 sm:px-4 sm:py-6 md:bottom-12 md:px-4 md:py-6 lg:shadow-[0_22px_70px_rgba(0,0,0,0.45)]"
                 style={{ zIndex: heroInView ? 12 : 6 }}
               >
@@ -276,7 +286,7 @@ function Home() {
               <motion.div
                 variants={heroSideVariants.right}
                 initial="hidden"
-                animate={heroInView ? 'visible' : 'hidden'}
+                animate={heroInView && heroShouldAnimate ? 'visible' : 'hidden'}
                 className="absolute bottom-4 left-1/30  lg:left-1/2 flex translate-x-1/10 transform-gpu origin-bottom rotate-5 rounded-[18px] border border-[rgba(255,198,40,0.22)] bg-[#0C0D12]/80 px-3 py-5 shadow-[0_18px_60px_rgba(0,0,0,0.45)] sm:bottom-10 sm:rotate-6 sm:px-4 sm:py-6 md:bottom-12 md:px-4 md:py-6 lg:shadow-[0_22px_70px_rgba(0,0,0,0.45)]"
                 style={{ zIndex: heroInView ? 12 : 6 }}
               >
