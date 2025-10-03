@@ -8,38 +8,46 @@ import useInitialHomeReveal from '../hooks/useInitialHomeReveal.js'
 
 const heroSideTransition = {
   type: 'spring',
-  stiffness: 160,
-  damping: 24,
-  mass: 0.9,
-  bounce: 0.12,
+  stiffness: 130,
+  damping: 22,
+  mass: 0.92,
+  bounce: 0.14,
   restDelta: 0.001,
-  delay: 0.1,
+  delay: 0.08,
 }
 
 const heroSideVariants = {
   left: {
     hidden: {
       opacity: 0,
-      x: 64,
-      scale: 0.96,
+      x: 0,
+      scale: 0.94,
+      rotate: 0,
+      zIndex: 4,
     },
     visible: {
       opacity: 1,
-      x: -140,
+      x: -120,
       scale: 1,
+      rotate: -4,
+      zIndex: 8,
       transition: heroSideTransition,
     },
   },
   right: {
     hidden: {
       opacity: 0,
-      x: -64,
-      scale: 0.96,
+      x: 0,
+      scale: 0.94,
+      rotate: 0,
+      zIndex: 4,
     },
     visible: {
       opacity: 1,
-      x: 140,
+      x: 120,
       scale: 1,
+      rotate: 4,
+      zIndex: 8,
       transition: heroSideTransition,
     },
   },
@@ -187,6 +195,8 @@ const marqueeImages = [
   },
 ]
 
+const marqueeSequence = [...marqueeImages, ...marqueeImages]
+
 function Home() {
   const navigate = useNavigate()
   const { stage: revealStage } = useInitialHomeReveal(true)
@@ -316,8 +326,7 @@ function Home() {
                 variants={heroSideVariants.left}
                 initial="hidden"
                 animate={heroShouldAnimate && revealStage >= 5 && heroInView ? 'visible' : 'hidden'}
-                className="absolute left-[65%] lg:left-1/10 flex -translate-x-1/2 transform-gpu origin-bottom -rotate-5 rounded-[18px] border border-[rgba(255,198,40,0.22)] bg-[#0C0D12]/80 px-3 py-5 shadow-[0_18px_60px_rgba(0,0,0,0.45)] sm:bottom-10 sm:-rotate-6 sm:px-4 sm:py-6 md:bottom-12 md:px-4 md:py-6 lg:shadow-[0_22px_70px_rgba(0,0,0,0.45)]"
-                style={{ zIndex: heroInView ? 12 : 6 }}
+                className="absolute bottom-6 left-1/2 flex -translate-x-1/2 transform-gpu origin-bottom rounded-[18px] border border-[rgba(255,198,40,0.22)] bg-[#0C0D12]/80 px-3 py-5 shadow-[0_18px_60px_rgba(0,0,0,0.45)] sm:bottom-10 sm:px-4 sm:py-6 md:bottom-12 md:px-4 md:py-6 lg:shadow-[0_22px_70px_rgba(0,0,0,0.45)]"
               >
                 <IllustrationSlot
                   src="/media/home-hero-left.png"
@@ -349,8 +358,7 @@ function Home() {
                 variants={heroSideVariants.right}
                 initial="hidden"
                 animate={heroShouldAnimate && revealStage >= 5 && heroInView ? 'visible' : 'hidden'}
-                className="absolute bottom-4 left-1/30  lg:left-1/2 flex translate-x-1/10 transform-gpu origin-bottom rotate-5 rounded-[18px] border border-[rgba(255,198,40,0.22)] bg-[#0C0D12]/80 px-3 py-5 shadow-[0_18px_60px_rgba(0,0,0,0.45)] sm:bottom-10 sm:rotate-6 sm:px-4 sm:py-6 md:bottom-12 md:px-4 md:py-6 lg:shadow-[0_22px_70px_rgba(0,0,0,0.45)]"
-                style={{ zIndex: heroInView ? 12 : 6 }}
+                className="absolute bottom-6 left-1/2 flex -translate-x-1/2 transform-gpu origin-bottom rounded-[18px] border border-[rgba(255,198,40,0.22)] bg-[#0C0D12]/80 px-3 py-5 shadow-[0_18px_60px_rgba(0,0,0,0.45)] sm:bottom-10 sm:px-4 sm:py-6 md:bottom-12 md:px-4 md:py-6 lg:shadow-[0_22px_70px_rgba(0,0,0,0.45)]"
               >
                 <IllustrationSlot
                   src="/media/home-hero-right.png"
@@ -372,10 +380,10 @@ function Home() {
           >
             <Marquee className="hero-marquee mt-12 w-full py-4 backdrop-blur-sm">
               <MarqueeFade side="left" />
-              <MarqueeContent speed={55} gradient={false} className="flex items-center gap-6 px-6 sm:gap-8 sm:px-8">
-                {marqueeImages.map((item) => (
+              <MarqueeContent speed={52} gradient={false} className="flex items-center gap-5 px-6 sm:gap-7 sm:px-8">
+                {marqueeSequence.map((item, index) => (
                   <MarqueeItem
-                    key={item.src}
+                    key={`${item.src}-${index}`}
                     className={`hero-marquee__item group flex flex-shrink-0 items-center justify-center ${item.frameClassName ?? ''}`}
                   >
                     <IllustrationSlot
