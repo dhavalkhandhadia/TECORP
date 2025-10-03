@@ -35,9 +35,12 @@ const resources = {
 
 function Resources() {
   return (
-    <main className="bg-[#07080C] text-[#F5F6FA]">
-      <section className="border-b border-[#14151E] bg-[linear-gradient(165deg,#171a24_0%,#090a10_100%)]" id="case-studies">
-        <div className="mx-auto flex w-full max-w-[1152px] flex-col gap-10 px-5 pb-16 pt-14 md:px-10 lg:px-12">
+    <main className="min-h-screen bg-[#07080C] text-[#F5F6FA]">
+      <section
+        className="relative -mt-[76px] overflow-hidden border-b border-[#14151E] bg-[linear-gradient(165deg,#171a24_0%,#090a10_100%)] pt-[120px] sm:pt-[132px] lg:pt-[144px]"
+        id="case-studies"
+      >
+        <div className="mx-auto flex w-full max-w-[1152px] flex-col gap-10 px-5 pb-16 md:px-10 lg:px-12">
           <p className="text-[0.7rem] font-semibold uppercase tracking-[0.06em] text-[#8A8FA1]">Resources</p>
           <h1 className="text-4xl font-semibold leading-tight text-[#F5F6FA] sm:text-5xl">Field-proven playbooks and documentation.</h1>
           <IllustrationSlot

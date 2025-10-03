@@ -129,7 +129,7 @@ const marqueeImages = [
     src: '/media/marquee-earthing1.png',
     alt: 'Tanker earthing clamp setup',
     hint: 'Add marquee image at public/media/marquee-earthing.png',
-    frameClassName: 'scale-[1.75]',
+    frameClassName: 'scale-[2]',
     imageClassName: '',
   },
   {
