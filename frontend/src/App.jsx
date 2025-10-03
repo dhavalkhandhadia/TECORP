@@ -11,6 +11,7 @@ import Quote from './pages/Quote.jsx'
 import Privacy from './pages/Privacy.jsx'
 import Terms from './pages/Terms.jsx'
 import Compliance from './pages/Compliance.jsx'
+import useInitialHomeReveal from './hooks/useInitialHomeReveal.js'
 
 const navLinks = [
   { label: 'Home', to: '/' },
@@ -59,11 +60,17 @@ const navHighlightTransition = {
 
 const mobileOverlayTransition = { duration: 0.35, ease: 'easeInOut' }
 const mobileSheetTransition = { duration: 0.35, ease: 'easeOut' }
+const headerRevealVariants = {
+  hidden: { opacity: 0 },
+  visible: { opacity: 1, transition: { duration: 0.45, ease: 'easeOut' } },
+}
 
 function Layout() {
   const location = useLocation()
   const [mobileOpen, setMobileOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const isHomeRoute = location.pathname === '/'
+  const { stage: revealStage } = useInitialHomeReveal(isHomeRoute)
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' })
@@ -92,6 +99,8 @@ function Layout() {
       : 'border-b border-transparent bg-transparent backdrop-blur-none shadow-none'
   }`
 
+  const headerStyle = isHomeRoute && revealStage === 0 ? { pointerEvents: 'none' } : undefined
+
   const pageBackground = {
     background:
       'radial-gradient(circle at top left, rgba(255,198,40,0.22), transparent 58%), radial-gradient(circle at 70% 15%, rgba(225,55,48,0.25), transparent 65%), linear-gradient(160deg, #161820 0%, #090A0E 100%)',
@@ -99,7 +108,13 @@ function Layout() {
 
   return (
     <div className="flex min-h-screen flex-col bg-[#07080C] text-[#F5F6FA]" style={pageBackground}>
-      <header className={headerClasses}>
+      <motion.header
+        className={headerClasses}
+        variants={headerRevealVariants}
+        initial={isHomeRoute ? 'hidden' : 'visible'}
+        animate={revealStage >= 1 ? 'visible' : 'hidden'}
+        style={headerStyle}
+      >
         <div className="mx-auto flex w-full max-w-[1152px] items-center justify-between gap-5 px-5 py-4 md:px-10 lg:px-12">
           <Link
             to="/"
@@ -175,7 +190,7 @@ function Layout() {
             </button>
           </div>
         </div>
-      </header>
+      </motion.header>
 
       <AnimatePresence>
         {mobileOpen ? (
