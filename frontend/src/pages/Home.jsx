@@ -80,7 +80,7 @@ function Home() {
             <div className="flex flex-col items-center gap-8 text-center lg:items-start lg:text-left">
               <div className="space-y-6">
                 <h1 className="mx-auto max-w-5xl text-center text-4xl font-semibold tracking-tighter text-white sm:text-5xl lg:mx-0 lg:text-left xl:text-6xl/none __className_bb4e88">
-                  <span className="bg-gradient-to-r from-foreground/60 via-foreground to-foreground/60 bg-clip-text text-transparent dark:from-muted-foreground/55 dark:via-foreground dark:to-muted-foreground/55">
+                  <span className="bg-gradient-to-r from-[#FFC628] via-[#FF8351] to-[#FFC628] bg-clip-text text-transparent">
                     Sourcing Excellence in Electrical, Electronics & Instrumentation
                   </span>
                 </h1>
