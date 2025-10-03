@@ -173,8 +173,8 @@ function Home() {
 
   return (
     <main className="min-h-screen bg-[#07080C] text-[#F5F6FA]">
-      <section className="relative overflow-hidden" style={heroBackground}>
-        <div className="mx-auto flex w-full max-w-[1152px] flex-col items-center gap-12 px-5 pb-16 pt-8 text-center md:px-10 lg:px-12">
+      <section className="relative -mt-[76px] overflow-hidden pt-[120px] sm:pt-[132px] lg:pt-[144px]" style={heroBackground}>
+        <div className="mx-auto flex w-full max-w-[1152px] flex-col items-center gap-12 px-5 pb-16 text-center md:px-10 lg:px-12">
           <div className="flex flex-col items-center gap-8">
             <div className="space-y-6">
               <h1 className="mx-auto max-w-4xl text-center text-4xl font-semibold leading-[1.08] tracking-tight text-white sm:text-5xl xl:text-6xl/none __className_bb4e88">
