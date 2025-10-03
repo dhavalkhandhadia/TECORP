@@ -115,7 +115,7 @@ function Home() {
 
   const heroBackground = {
     background:
-      'radial-gradient(circle at top left, rgba(255,198,40,0.22), transparent 58%), radial-gradient(circle at 70% 15%, rgba(225,55,48,0.25), transparent 65%), linear-gradient(160deg, #161820 0%, #090A0E 100%)',
+      'radial-gradient(circle at 12% 18%, rgba(255,198,40,0.35), transparent 52%), radial-gradient(circle at 72% 12%, rgba(225,55,48,0.32), transparent 60%), linear-gradient(175deg, #0B0D16 0%, #04050B 100%)',
   }
 
   const heroHeadingGradient = {
@@ -163,40 +163,44 @@ function Home() {
           </div>
 
           <div className="-mt-10 flex w-full items-end justify-center">
-            <div className="relative flex w-full max-w-[540px] items-center justify-center pt-20 md:max-w-[620px] md:pt-10">
-              <div className="absolute left-8 bottom-8 flex transform-gpu origin-bottom -rotate-5 rounded-[18px] border border-[rgba(255,198,40,0.22)] bg-[#0C0D12]/80 px-3 py-5 shadow-[0_18px_60px_rgba(0,0,0,0.45)] sm:left-6 sm:bottom-10 sm:-rotate-6 sm:px-4 sm:py-6 md:static md:-mr-4 md:px-4 md:py-6 lg:-mr-6 lg:shadow-[0_22px_70px_rgba(0,0,0,0.45)]">
-                <IllustrationSlot
-                  src="/media/home-hero-left.png"
-                  fallbackSrc={heroFallback}
-                  alt="Supporting product montage left"
-                  hint="Add supporting hero image at public/media/home-hero-left.png"
-                  className="flex h-[120px] w-[200px] items-center justify-center sm:h-[185px] sm:w-[290px] md:h-[210px] md:w-[340px] lg:h-[240px] lg:w-[380px]"
-                  imgClassName="rounded-[16px] object-cover opacity-90"
-                />
-              </div>
+           <div className="relative flex w-full max-w-[540px] items-center justify-center pt-20 md:max-w-[620px] md:pt-10">
+  {/* Left Image - shifted more inward */}
+  <div className="absolute bottom-8 left-1/4 flex transform-gpu origin-bottom -rotate-5 rounded-[18px] border border-[rgba(255,198,40,0.22)] bg-[#0C0D12]/80 px-3 py-5 shadow-[0_18px_60px_rgba(0,0,0,0.45)] sm:bottom-10 sm:left-1/5 sm:-rotate-6 sm:px-4 sm:py-6 md:static md:-mr-8 md:px-4 md:py-6 lg:-mr-10 lg:shadow-[0_22px_70px_rgba(0,0,0,0.45)] -z-10">
+    <IllustrationSlot
+      src="/media/home-hero-left.png"
+      fallbackSrc={heroFallback}
+      alt="Supporting product montage left"
+      hint="Add supporting hero image at public/media/home-hero-left.png"
+      className="flex h-[120px] w-[200px] items-center justify-center sm:h-[185px] sm:w-[290px] md:h-[210px] md:w-[340px] lg:h-[240px] lg:w-[380px]"
+      imgClassName="rounded-[16px] object-cover opacity-90"
+    />
+  </div>
 
-              <div className="relative z-20 mx-auto flex transform-gpu rounded-[24px] border border-[rgba(255,198,40,0.45)] bg-[#101117] px-5 py-6 shadow-[0_32px_120px_rgba(0,0,0,0.6)] sm:px-6 sm:py-7 lg:px-7 lg:py-8">
-                <IllustrationSlot
-                  src="/media/home-hero.png"
-                  fallbackSrc={heroFallback}
-                  alt="TEC hero montage"
-                  hint="Add hero artwork at public/media/home-hero.png"
-                  className="flex h-[240px] w-[280px] items-center justify-center sm:h-[280px] sm:w-[360px] md:h-[300px] md:w-[420px] lg:h-[340px] lg:w-[520px]"
-                  imgClassName="rounded-[22px] object-cover"
-                />
-              </div>
+  {/* Center Hero */}
+  <div className="relative z-20 mx-auto flex transform-gpu rounded-[24px] border border-[rgba(255,198,40,0.45)] bg-[#101117] px-5 py-6 shadow-[0_32px_120px_rgba(0,0,0,0.6)] sm:px-6 sm:py-7 lg:px-7 lg:py-8">
+    <IllustrationSlot
+      src="/media/home-hero.png"
+      fallbackSrc={heroFallback}
+      alt="TEC hero montage"
+      hint="Add hero artwork at public/media/home-hero.png"
+      className="flex h-[240px] w-[280px] items-center justify-center sm:h-[280px] sm:w-[360px] md:h-[300px] md:w-[420px] lg:h-[340px] lg:w-[520px]"
+      imgClassName="rounded-[22px] object-cover"
+    />
+  </div>
 
-              <div className="absolute right-4 bottom-8 flex transform-gpu origin-bottom rotate-5 rounded-[18px] border border-[rgba(255,198,40,0.22)] bg-[#0C0D12]/80 px-3 py-5 shadow-[0_18px_60px_rgba(0,0,0,0.45)] sm:right-6 sm:bottom-10 sm:rotate-6 sm:px-4 sm:py-6 md:static md:-ml-4 md:px-4 md:py-6 lg:-ml-6 lg:shadow-[0_22px_70px_rgba(0,0,0,0.45)]">
-                <IllustrationSlot
-                  src="/media/home-hero-right.png"
-                  fallbackSrc={heroFallback}
-                  alt="Supporting product montage right"
-                  hint="Add supporting hero image at public/media/home-hero-right.png"
-                  className="flex h-[120px] w-[200px] items-center justify-center sm:h-[185px] sm:w-[290px] md:h-[210px] md:w-[340px] lg:h-[240px] lg:w-[380px]"
-                  imgClassName="rounded-[16px] object-cover opacity-90"
-                />
-              </div>
-            </div>
+  {/* Right Image - shifted more inward */}
+  <div className="absolute bottom-8 right-1/4 flex transform-gpu origin-bottom rotate-5 rounded-[18px] border border-[rgba(255,198,40,0.22)] bg-[#0C0D12]/80 px-3 py-5 shadow-[0_18px_60px_rgba(0,0,0,0.45)] sm:bottom-10 sm:right-1/5 sm:rotate-6 sm:px-4 sm:py-6 md:static md:-ml-8 md:px-4 md:py-6 lg:-ml-10 lg:shadow-[0_22px_70px_rgba(0,0,0,0.45)] -z-10">
+    <IllustrationSlot
+      src="/media/home-hero-right.png"
+      fallbackSrc={heroFallback}
+      alt="Supporting product montage right"
+      hint="Add supporting hero image at public/media/home-hero-right.png"
+      className="flex h-[120px] w-[200px] items-center justify-center sm:h-[185px] sm:w-[290px] md:h-[210px] md:w-[340px] lg:h-[240px] lg:w-[380px]"
+      imgClassName="rounded-[16px] object-cover opacity-90"
+    />
+  </div>
+</div>
+
           </div>
 
           <Marquee className="hero-marquee mt-12 w-full py-4 backdrop-blur-sm">
