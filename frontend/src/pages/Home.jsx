@@ -188,13 +188,13 @@ function Home() {
             </div>
             <div className="flex w-full flex-wrap items-center justify-center gap-4">
               <button
-                className="cursor-pointer rounded-full bg-[#E13730] px-7 py-3 text-sm font-semibold uppercase tracking-[0.06em] text-white transition-colors duration-200 hover:bg-[#c72f2a]"
+                className="btn-quote-embossed cursor-pointer rounded-full bg-[#E13730] px-7 py-3 text-sm font-semibold uppercase tracking-[0.06em] text-white transition-colors duration-200 hover:bg-[#d6322c]"
                 onClick={() => navigate('/quote')}
               >
                 Get a Quote
               </button>
               <button
-                className="cursor-pointer rounded-full border border-[#FFC628]/80 px-7 py-3 text-sm font-semibold uppercase tracking-[0.06em] text-[#FFC628] transition-colors duration-200 hover:bg-[rgba(255,198,40,0.12)]"
+                className="cursor-pointer rounded-full bg-[rgba(255,198,40,0.14)] px-7 py-3 text-sm font-semibold uppercase tracking-[0.06em] text-[#FFC628] transition-colors duration-200 hover:bg-[rgba(255,198,40,0.22)]"
                 onClick={() => navigate('/products')}
               >
                 Explore Products

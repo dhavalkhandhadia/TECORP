@@ -39,7 +39,7 @@ function Quote() {
               </p>
               
               <IllustrationSlot
-                src="/media/quote-illustration.png"
+                src="/media/quote-illustration.svg"
                 alt="RFQ workflow illustration"
                 hint="Add RFQ illustration at public/media/quote-illustration.png"
                 className="flex h-[240px] w-full items-center justify-center rounded-[28px]   px-6"

@@ -86,10 +86,10 @@ function Layout() {
 
   const handleMobileNavClick = () => setMobileOpen(false)
 
-  const headerClasses = `sticky top-0 z-40 border-b transition-[background-color,backdrop-filter,box-shadow,border-color] duration-500 ${
+  const headerClasses = `sticky top-0 z-50 transition-[background-color,backdrop-filter,box-shadow,border-color] duration-500 ${
     scrolled
-      ? 'border-[#1C1E27] bg-[#07080C] backdrop-blur-xl shadow-[0_12px_45px_rgba(0,0,0,0.35)]'
-      : 'border-[#1C1E27] bg-[#07080C] backdrop-blur-none shadow-none'
+      ? 'border-b border-white/10 bg-[rgba(10,12,20,0.72)] backdrop-blur-xl shadow-[0_18px_65px_rgba(0,0,0,0.45)]'
+      : 'border-b border-transparent bg-transparent backdrop-blur-none shadow-none'
   }`
 
   const pageBackground = {
@@ -117,7 +117,7 @@ function Layout() {
             </div>
           </Link>
 
-          <nav className="hidden items-center gap-1 rounded-full border border-[#1F2130]/70  px-1.5 py-1 text-[0.72rem] font-medium uppercase text-[#A4A8B8] lg:flex">
+          <nav className="hidden items-center gap-1 rounded-full border border-white/15 bg-[rgba(14,17,26,0.35)] px-2 py-1 text-[0.72rem] font-medium uppercase text-[#C7CBD9] shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-xl lg:flex">
             {navLinks.map((link) => (
               <NavLink key={link.to} to={link.to} end={link.to === '/'} className="relative block rounded-full">
                 {({ isActive }) => (
@@ -145,13 +145,13 @@ function Layout() {
           <div className="flex items-center gap-2">
             <Link
               to="/products"
-              className="hidden cursor-pointer rounded-full border border-[#FFC628]/80 px-5 py-2 text-[0.72rem] font-semibold uppercase tracking-[0.06em] text-[#FFC628] transition-colors duration-200 hover:bg-[rgba(255,198,40,0.14)] sm:inline-flex"
+              className="hidden cursor-pointer rounded-full bg-[rgba(255,198,40,0.12)] px-5 py-2 text-[0.72rem] font-semibold uppercase tracking-[0.06em] text-[#FFC628] transition-colors duration-200 hover:bg-[rgba(255,198,40,0.22)] sm:inline-flex"
             >
               Explore Products
             </Link>
             <Link
               to="/quote"
-              className="hidden cursor-pointer rounded-full bg-[#E13730] px-5 py-2 text-[0.72rem] font-semibold uppercase tracking-[0.06em] text-white transition-colors duration-200 hover:bg-[#c72f2a] sm:inline-flex"
+              className="btn-quote-embossed hidden cursor-pointer rounded-full bg-[#E13730] px-5 py-2 text-[0.72rem] font-semibold uppercase tracking-[0.06em] text-white transition-colors duration-200 hover:bg-[#d6322c] sm:inline-flex"
             >
               Get a Quote
             </Link>
