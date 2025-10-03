@@ -71,14 +71,14 @@ const marqueeImages = [
     alt: 'Armoured cables bundle',
     hint: 'Add marquee image at public/media/marquee-cables.png',
     frameClassName: '-ml-5',
-    imageClassName:'',
+    imageClassName:'scale-[1.5]',
   },
   {
     src: '/media/marquee-instrumentation.png',
     alt: 'Instrumentation control panel',
     hint: 'Add marquee image at public/media/marquee-instrumentation.png',
     frameClassName: '',
-    imageClassName: '',
+    imageClassName: 'scale-[1.5]',
   },
   {
     src: '/media/marquee-earthing1.png',
@@ -92,20 +92,20 @@ const marqueeImages = [
     alt: 'Lockout tagout safety devices',
     hint: 'Add marquee image at public/media/marquee-safety.png',
     frameClassName: '',
-    imageClassName:'',
+    imageClassName:'scale-[1.5]',
   },
   {
     src: '/media/marquee-piping.png',
     alt: 'Precision electrical piping components',
     hint: 'Add marquee image at public/media/marquee-piping.png',
     frameClassName: '',
-    imageClassName:'',
+    imageClassName:'scale-[1.5]',
   },
   {
     src: '/media/marquee-sourcing.png',
     alt: 'Global sourcing logistics collage',
     hint: 'Add marquee image at public/media/marquee-sourcing.png',
-    frameClassName: '',
+    frameClassName: 'scale-[1.5]',
     imageClassName: '',
   },
 ]
@@ -164,13 +164,13 @@ function Home() {
 
           <div className="-mt-10 flex w-full items-end justify-center">
             <div className="relative flex w-full max-w-[540px] items-center justify-center pt-20 md:max-w-[620px] md:pt-10">
-              <div className="absolute -left-12 bottom-10 flex transform-gpu origin-bottom -rotate-5 rounded-[18px] border border-[rgba(255,198,40,0.22)] bg-[#0C0D12]/80 px-3 py-5 shadow-[0_18px_60px_rgba(0,0,0,0.45)] sm:-left-16 sm:bottom-12 sm:-rotate-6 sm:px-4 sm:py-6 md:static md:-mr-6 md:px-4 md:py-6 lg:-mr-10 lg:shadow-[0_22px_70px_rgba(0,0,0,0.45)]">
+              <div className="absolute left-8 bottom-8 flex transform-gpu origin-bottom -rotate-5 rounded-[18px] border border-[rgba(255,198,40,0.22)] bg-[#0C0D12]/80 px-3 py-5 shadow-[0_18px_60px_rgba(0,0,0,0.45)] sm:left-6 sm:bottom-10 sm:-rotate-6 sm:px-4 sm:py-6 md:static md:-mr-4 md:px-4 md:py-6 lg:-mr-6 lg:shadow-[0_22px_70px_rgba(0,0,0,0.45)]">
                 <IllustrationSlot
                   src="/media/home-hero-left.png"
                   fallbackSrc={heroFallback}
                   alt="Supporting product montage left"
                   hint="Add supporting hero image at public/media/home-hero-left.png"
-                  className="flex h-[140px] w-[220px] items-center justify-center sm:h-[190px] sm:w-[300px] md:h-[210px] md:w-[340px] lg:h-[240px] lg:w-[380px]"
+                  className="flex h-[120px] w-[200px] items-center justify-center sm:h-[185px] sm:w-[290px] md:h-[210px] md:w-[340px] lg:h-[240px] lg:w-[380px]"
                   imgClassName="rounded-[16px] object-cover opacity-90"
                 />
               </div>
@@ -181,18 +181,18 @@ function Home() {
                   fallbackSrc={heroFallback}
                   alt="TEC hero montage"
                   hint="Add hero artwork at public/media/home-hero.png"
-                  className="flex h-[260px] w-[300px] items-center justify-center sm:h-[280px] sm:w-[360px] md:h-[300px] md:w-[420px] lg:h-[340px] lg:w-[520px]"
+                  className="flex h-[240px] w-[280px] items-center justify-center sm:h-[280px] sm:w-[360px] md:h-[300px] md:w-[420px] lg:h-[340px] lg:w-[520px]"
                   imgClassName="rounded-[22px] object-cover"
                 />
               </div>
 
-              <div className="absolute -right-12 bottom-10 flex transform-gpu origin-bottom rotate-5 rounded-[18px] border border-[rgba(255,198,40,0.22)] bg-[#0C0D12]/80 px-3 py-5 shadow-[0_18px_60px_rgba(0,0,0,0.45)] sm:-right-16 sm:bottom-12 sm:rotate-6 sm:px-4 sm:py-6 md:static md:-ml-6 md:px-4 md:py-6 lg:-ml-10 lg:shadow-[0_22px_70px_rgba(0,0,0,0.45)]">
+              <div className="absolute right-4 bottom-8 flex transform-gpu origin-bottom rotate-5 rounded-[18px] border border-[rgba(255,198,40,0.22)] bg-[#0C0D12]/80 px-3 py-5 shadow-[0_18px_60px_rgba(0,0,0,0.45)] sm:right-6 sm:bottom-10 sm:rotate-6 sm:px-4 sm:py-6 md:static md:-ml-4 md:px-4 md:py-6 lg:-ml-6 lg:shadow-[0_22px_70px_rgba(0,0,0,0.45)]">
                 <IllustrationSlot
                   src="/media/home-hero-right.png"
                   fallbackSrc={heroFallback}
                   alt="Supporting product montage right"
                   hint="Add supporting hero image at public/media/home-hero-right.png"
-                  className="flex h-[140px] w-[220px] items-center justify-center sm:h-[190px] sm:w-[300px] md:h-[210px] md:w-[340px] lg:h-[240px] lg:w-[380px]"
+                  className="flex h-[120px] w-[200px] items-center justify-center sm:h-[185px] sm:w-[290px] md:h-[210px] md:w-[340px] lg:h-[240px] lg:w-[380px]"
                   imgClassName="rounded-[16px] object-cover opacity-90"
                 />
               </div>
@@ -212,8 +212,8 @@ function Home() {
                     fallbackSrc={heroFallback}
                     alt={item.alt}
                     hint={item.hint}
-                    className="flex h-[90px]  min-w-[200px] items-center justify-center overflow-hidden sm:h-[80px] sm:min-w-[200px] lg:h-[50px] lg:min-w-[150px]"
-                    imgClassName={`marquee-image scale-[1.5] lg:scale-[1.75] object-contain ${item.imageClassName ?? ''}`}
+                    className="flex h-[90px]  min-w-[190px] items-center justify-center overflow-hidden sm:h-[80px] sm:min-w-[200px] lg:h-[80px] lg:min-w-[200px]"
+                    imgClassName={`marquee-image  object-contain ${item.imageClassName ?? ''}`}
                     objectFit="contain"
                   />
                 </MarqueeItem>
@@ -229,6 +229,15 @@ function Home() {
         <div className="mx-auto flex w-full max-w-[1152px] flex-col gap-24 px-5 pb-16 pt-8 md:px-10 lg:px-12">
           <section className="grid gap-16 lg:grid-cols-[minmax(320px,0.4fr)_minmax(0,0.6fr)] lg:items-start lg:justify-items-center lg:gap-20">
             <div className="order-2 space-y-12 lg:order-1 lg:sticky lg:top-28 lg:self-start lg:justify-self-center">
+              <div className="space-y-6 rounded-[32px] bg-[linear-gradient(150deg,#1d1f27_0%,#101117_100%)] px-10 py-8 shadow-[0_30px_80px_rgba(0,0,0,0.45)]">
+                <h3 className="text-xl font-semibold text-[#FFC628]">Reliable Components Across Every Industry</h3>
+                <p className="text-sm text-[#B7BAC5]">Why TEC?</p>
+                <ul className="list-disc space-y-2 pl-6 text-sm text-[#B7BAC5]">
+                  {whyItems.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
               <div className="flex flex-col items-center gap-6 text-center">
                 <span className="text-[0.7rem] uppercase tracking-[0.06em] text-[#8A8FA1]">Circuitry Core Illustration</span>
                 <IllustrationSlot
@@ -242,15 +251,6 @@ function Home() {
                 <p className="text-sm text-[#B7BAC5]">
                   Glow lines orbit the circuit core, spotlighting our instrumentation, tanker earthing, factory and grid support services.
                 </p>
-              </div>
-              <div className="space-y-6 rounded-[32px] bg-[linear-gradient(150deg,#1d1f27_0%,#101117_100%)] px-10 py-8 shadow-[0_30px_80px_rgba(0,0,0,0.45)]">
-                <h3 className="text-xl font-semibold text-[#FFC628]">Reliable Components Across Every Industry</h3>
-                <p className="text-sm text-[#B7BAC5]">Why TEC?</p>
-                <ul className="list-disc space-y-2 pl-6 text-sm text-[#B7BAC5]">
-                  {whyItems.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
               </div>
               <div className="space-y-6 rounded-[32px] bg-[#FFC628] px-8 py-10 text-left text-[#0B0C0F] shadow-[0_0_60px_rgba(255,198,40,0.45)]">
                 <h3 className="text-2xl font-semibold">
