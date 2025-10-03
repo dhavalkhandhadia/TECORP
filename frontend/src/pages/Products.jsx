@@ -87,7 +87,7 @@ function Products() {
             src="/media/products-secondary.png"
             alt="Products secondary illustration"
             hint="Add secondary product illustration at public/media/products-secondary.png"
-            className="flex h-full items-center justify-center rounded-[32px] border border-dashed border-[#3B3E4B] px-6 py-10 text-sm"
+            className="flex h-full items-center justify-center rounded-[32px]  px-6 py-10 text-sm"
           />
           <div className="space-y-4 rounded-[28px] border border-[#1F2130] bg-[rgba(14,15,23,0.9)] p-8 shadow-[0_40px_120px_rgba(0,0,0,0.55)]">
             <h2 className="text-xl font-semibold text-[#FFC628]">Need a consolidated product pack?</h2>

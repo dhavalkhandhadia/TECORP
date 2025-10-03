@@ -328,7 +328,7 @@ function Home() {
                   fallbackSrc={heroFallback}
                   alt="Supporting product montage left"
                   hint="Add supporting hero image at public/media/home-hero-left.png"
-                  className="flex h-[80px] w-[130px] items-center justify-center sm:h-[175px] sm:w-[270px] md:h-[200px] md:w-[320px] lg:h-[230px] lg:w-[360px]"
+                  className="flex h-[80px] w-[130px] items-center justify-center sm:h-[175px] sm:w-[270px] md:h-[200px] md:w-[320px] lg:h-[270px] lg:w-[400px]"
                   imgClassName="rounded-[16px] object-cover opacity-90"
                 />
               </motion.div>
@@ -344,7 +344,7 @@ function Home() {
                   fallbackSrc={heroFallback}
                   alt="TEC hero montage"
                   hint="Add hero artwork at public/media/home-hero.png"
-                  className="flex h-[110px] w-[165px] items-center justify-center sm:h-[250px] sm:w-[320px] md:h-[280px] md:w-[360px] lg:h-[350px] lg:w-[490px]"
+                  className="flex h-[90px] w-[135px] items-center justify-center sm:h-[250px] sm:w-[320px] md:h-[280px] md:w-[360px] lg:h-[350px] lg:w-[490px]"
                   imgClassName="rounded-[22px] scale-[1.3] md:scale-[1.2] object-cover"
                 />
               </motion.div>
@@ -360,7 +360,7 @@ function Home() {
                   fallbackSrc={heroFallback}
                   alt="Supporting product montage right"
                   hint="Add supporting hero image at public/media/home-hero-right.png"
-                  className="flex h-[80px] w-[130px] items-center justify-center sm:h-[175px] sm:w-[270px] md:h-[200px] md:w-[320px] lg:h-[230px] lg:w-[360px]"
+                  className="flex h-[80px] w-[130px] items-center justify-center sm:h-[175px] sm:w-[270px] md:h-[200px] md:w-[320px] lg:h-[270px] lg:w-[400px]"
                   imgClassName="rounded-[16px] object-cover opacity-90"
                 />
               </motion.div>

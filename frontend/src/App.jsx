@@ -115,7 +115,7 @@ function Layout() {
         animate={revealStage >= 1 ? 'visible' : 'hidden'}
         style={headerStyle}
       >
-        <div className="mx-auto flex w-full max-w-[1152px] items-center justify-between gap-5 px-5 py-4 md:px-10 lg:px-12">
+        <div className="relative mx-auto flex w-full max-w-[1152px] items-center gap-5 px-5 py-4 md:px-10 lg:px-12">
           <Link
             to="/"
             className="flex items-center gap-3"
@@ -132,7 +132,7 @@ function Layout() {
             </div>
           </Link>
 
-          <nav className="hidden items-center gap-1 rounded-full border border-white/15 bg-[rgba(14,17,26,0.35)] px-2 py-1 text-[0.72rem] font-medium uppercase text-[#C7CBD9] shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-xl lg:flex">
+          <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 rounded-full border border-white/15 bg-[rgba(14,17,26,0.35)] px-2 py-1 text-[0.72rem] font-medium uppercase text-[#C7CBD9] shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-xl lg:flex">
             {navLinks.map((link) => (
               <NavLink key={link.to} to={link.to} end={link.to === '/'} className="relative block rounded-full">
                 {({ isActive }) => (
@@ -157,7 +157,7 @@ function Layout() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="ml-auto flex items-center gap-2">
             <Link
               to="/products"
               className="hidden cursor-pointer rounded-full px-5 py-2 text-[0.72rem] font-semibold uppercase tracking-[0.06em] text-[#FFC628] transition-colors duration-200 hover:bg-white/5 hover:text-[#FFD65C] sm:inline-flex"
