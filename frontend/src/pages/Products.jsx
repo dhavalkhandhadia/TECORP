@@ -81,7 +81,7 @@ function Products() {
         </div>
       </section>
 
-      <section className="border-b -mt-20 border-[#14151E] bg-[#07080C]">
+      <section className="border-b border-[#14151E] bg-[#07080C]">
         <div className="mx-auto grid w-full max-w-[1152px] gap-8 px-5 py-16 md:px-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16 lg:px-12">
           <IllustrationSlot
             src="/media/products-secondary.png"
