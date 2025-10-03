@@ -5,49 +5,45 @@ import IllustrationSlot from '../components/IllustrationSlot.jsx'
 import { Marquee, MarqueeContent, MarqueeFade, MarqueeItem } from '../components/ui/marquee.jsx'
 import heroFallback from '../assets/hero-industrial-kit.png'
 
+const heroSideTransition = {
+  type: 'spring',
+  stiffness: 220,
+  damping: 28,
+  mass: 0.85,
+  bounce: 0.18,
+  restDelta: 0.001,
+  delay: 0.12,
+}
+
 const heroSideVariants = {
   left: {
     hidden: {
       opacity: 0,
-      x: 0,
+      x: 60,
       scale: 0.9,
-      filter: 'blur(12px)',
+      filter: 'blur(18px)',
     },
     visible: {
       opacity: 1,
       x: -170,
       scale: 1,
       filter: 'blur(0px)',
-      transition: {
-        type: 'spring',
-        stiffness: 360,
-        damping: 20,
-        mass: 0.65,
-        bounce: 0.32,
-        delay: 0.08,
-      },
+      transition: heroSideTransition,
     },
   },
   right: {
     hidden: {
       opacity: 0,
-      x: 0,
+      x: -60,
       scale: 0.9,
-      filter: 'blur(12px)',
+      filter: 'blur(18px)',
     },
     visible: {
       opacity: 1,
       x: 170,
       scale: 1,
       filter: 'blur(0px)',
-      transition: {
-        type: 'spring',
-        stiffness: 360,
-        damping: 20,
-        mass: 0.65,
-        bounce: 0.32,
-        delay: 0.14,
-      },
+      transition: heroSideTransition,
     },
   },
 }
