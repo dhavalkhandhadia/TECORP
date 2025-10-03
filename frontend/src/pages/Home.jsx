@@ -189,12 +189,22 @@ function Home() {
       <section className="relative -mt-[76px] overflow-hidden pt-[120px] sm:pt-[132px] lg:pt-[144px]" style={heroBackground}>
         <div className="mx-auto flex w-full max-w-[1152px] flex-col items-center gap-12 px-5 pb-16 text-center md:px-10 lg:px-12">
           <div className="flex flex-col items-center gap-8">
-            <div className="space-y-6">
-              <h1 className="mx-auto max-w-4xl text-center text-4xl font-semibold leading-[1.08] tracking-tight text-white sm:text-5xl xl:text-6xl/none __className_bb4e88">
-                {heroHeadingLines.map((line) => (
-                  <span
-                    key={line.text}
-                    className="block bg-clip-text text-transparent"
+            <div className="flex flex-col items-center gap-5">
+              <button
+                type="button"
+                onClick={() => navigate('/resources')}
+                className="group inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-medium text-white/80 shadow-[0_12px_40px_rgba(0,0,0,0.35)] transition-colors duration-200 hover:border-[#FFC628]/60 hover:bg-white/10 hover:text-white"
+              >
+                <span className="uppercase tracking-[0.18em] text-[0.65rem] text-[#FFC628]/80">Insights</span>
+                <span className="text-sm font-semibold text-white">Import compliance playbook</span>
+                <span className="text-base text-[#FFC628] transition-transform duration-200 group-hover:translate-x-0.5">→</span>
+              </button>
+              <div className="space-y-6 text-center">
+                <h1 className="mx-auto max-w-4xl text-center text-4xl font-semibold leading-[1.08] tracking-tight text-white sm:text-5xl xl:text-6xl/none __className_bb4e88">
+                  {heroHeadingLines.map((line) => (
+                    <span
+                      key={line.text}
+                      className="block bg-clip-text text-transparent"
                     style={{ backgroundImage: line.gradient }}
                   >
                     {line.text}
@@ -204,6 +214,7 @@ function Home() {
               <p className="mx-auto max-w-2xl text-base leading-relaxed text-[#C0C3CE]">
                 50+ years of trusted expertise in cables, instrumentation, tanker earthing, safety systems, and precision piping.
               </p>
+              </div>
             </div>
             <div className="flex w-full flex-wrap items-center justify-center gap-4">
               <button

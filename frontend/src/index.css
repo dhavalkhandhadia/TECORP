@@ -8,6 +8,10 @@
     --muted-foreground: 122 130 152;
   }
 
+  html {
+    zoom: 1.25;
+  }
+
   body {
     min-height: 100vh;
     background:
