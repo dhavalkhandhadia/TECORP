@@ -250,7 +250,7 @@ function Home() {
                 style={{ textShadow: '0 1px 4px rgba(0, 0, 0, 0.35)' }}
               >
                 <span className="text-sm font-medium text-gray-200">Import compliance playbook</span>
-                <span className="text-base bottom-1 text-[#FFC628] transition-transform duration-200 group-hover:translate-x-0.5">→</span>
+                <span className="text-base bottom-1 scale-[1.2] text-[#FFC628] transition-transform duration-200 group-hover:translate-x-0.5">→</span>
               </motion.button>
               <div className="space-y-6 text-center">
                 <motion.h1
@@ -428,6 +428,18 @@ function Home() {
                   Glow lines orbit the circuit core, spotlighting our instrumentation, tanker earthing, factory and grid support services.
                 </p>
               </div>
+              <div className="space-y-6 rounded-[32px] bg-[#FFC628] px-8 py-10 text-left text-[#0B0C0F] shadow-[0_0_60px_rgba(255,198,40,0.45)]">
+                <h3 className="text-2xl font-semibold">
+                  Build Smarter with the Partner Industries Trust
+                </h3>
+                <p className="text-sm text-[#3D3002]">Industrial sourcing simplified</p>
+                <button
+                  className="cursor-pointer w-full rounded-full bg-[#0B0C0F] px-8 py-3 text-sm font-semibold uppercase tracking-[0.06em] text-[#FFC628] transition-colors duration-200 hover:bg-[#14161d]"
+                  onClick={() => navigate('/quote')}
+                >
+                  Request a Quote Now
+                </button>
+              </div>
             </div>
 
             <div className="order-2 w-full space-y-12 lg:order-1 lg:max-w-[640px] lg:justify-self-center">
@@ -465,18 +477,6 @@ function Home() {
                     </div>
                   ))}
                 </div>
-              </div>
-              <div className="space-y-6 rounded-[32px] bg-[#FFC628] px-8 py-10 text-left text-[#0B0C0F] shadow-[0_0_60px_rgba(255,198,40,0.45)]">
-                <h3 className="text-2xl font-semibold">
-                  Build Smarter with the Partner Industries Trust
-                </h3>
-                <p className="text-sm text-[#3D3002]">Industrial sourcing simplified</p>
-                <button
-                  className="cursor-pointer w-full rounded-full bg-[#0B0C0F] px-8 py-3 text-sm font-semibold uppercase tracking-[0.06em] text-[#FFC628] transition-colors duration-200 hover:bg-[#14161d]"
-                  onClick={() => navigate('/quote')}
-                >
-                  Request a Quote Now
-                </button>
               </div>
             </div>
           </section>
