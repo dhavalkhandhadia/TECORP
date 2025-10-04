@@ -403,7 +403,7 @@ function Home() {
       <div className="bg-[#07080C]">
         <div className="mx-auto flex w-full max-w-[1152px] flex-col gap-24 px-5 pb-16 pt-8 md:px-10 lg:px-12">
           <section className="grid gap-16 lg:grid-cols-[minmax(320px,0.4fr)_minmax(0,0.6fr)] lg:items-start lg:justify-items-center lg:gap-20">
-            <div className="order-1 space-y-12 lg:order-2 lg:sticky lg:top-28 lg:self-start lg:justify-self-center">
+            <div className="order-1 space-y-10 lg:order-2 lg:sticky lg:top-28 lg:self-start lg:justify-self-center">
               <div className="space-y-6 rounded-[32px] bg-[linear-gradient(150deg,#1d1f27_0%,#101117_100%)] px-10 py-8 shadow-[0_30px_80px_rgba(0,0,0,0.45)]">
                 <h3 className="text-xl font-semibold text-[#FFC628]">Reliable Components Across Every Industry</h3>
                 <p className="text-sm text-[#B7BAC5]">Why TEC?</p>
@@ -427,21 +427,9 @@ function Home() {
                   Glow lines orbit the circuit core, spotlighting our instrumentation, tanker earthing, factory and grid support services.
                 </p>
               </div>
-              <div className="space-y-6 rounded-[32px] bg-[#FFC628] px-8 py-10 text-left text-[#0B0C0F] shadow-[0_0_60px_rgba(255,198,40,0.45)]">
-                <h3 className="text-2xl font-semibold">
-                  Build Smarter with the Partner Industries Trust
-                </h3>
-                <p className="text-sm text-[#3D3002]">Industrial sourcing simplified</p>
-                <button
-                  className="cursor-pointer w-full rounded-full bg-[#0B0C0F] px-8 py-3 text-sm font-semibold uppercase tracking-[0.06em] text-[#FFC628] transition-colors duration-200 hover:bg-[#14161d]"
-                  onClick={() => navigate('/quote')}
-                >
-                  Request a Quote Now
-                </button>
-              </div>
             </div>
 
-            <div className="order-2 w-full space-y-14 lg:order-1 lg:max-w-[640px] lg:justify-self-center">
+            <div className="order-2 w-full space-y-12 lg:order-1 lg:max-w-[640px] lg:justify-self-center">
               <div className="space-y-8">
                 <h2 className="text-2xl font-semibold text-[#F5F6FA]">Our Product Lines</h2>
                 <ul className="space-y-6 text-sm text-[#B7BAC5]">
@@ -476,6 +464,18 @@ function Home() {
                     </div>
                   ))}
                 </div>
+              </div>
+              <div className="space-y-6 rounded-[32px] bg-[#FFC628] px-8 py-10 text-left text-[#0B0C0F] shadow-[0_0_60px_rgba(255,198,40,0.45)]">
+                <h3 className="text-2xl font-semibold">
+                  Build Smarter with the Partner Industries Trust
+                </h3>
+                <p className="text-sm text-[#3D3002]">Industrial sourcing simplified</p>
+                <button
+                  className="cursor-pointer w-full rounded-full bg-[#0B0C0F] px-8 py-3 text-sm font-semibold uppercase tracking-[0.06em] text-[#FFC628] transition-colors duration-200 hover:bg-[#14161d]"
+                  onClick={() => navigate('/quote')}
+                >
+                  Request a Quote Now
+                </button>
               </div>
             </div>
           </section>
