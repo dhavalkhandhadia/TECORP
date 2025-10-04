@@ -53,9 +53,9 @@ function Industries() {
                 src="/media/industries-hero.png"
                 alt="Industries montage"
                 hint="Add industries illustration at public/media/industries-hero.png"
-                className="flex h-[260px] w-full items-center justify-center rounded-[28px] border border-dashed border-[#3B3E4B] px-6 text-sm"
+                className="flex h-[260px] w-full scale-[1.3] items-center justify-center rounded-[28px]  px-6 text-sm"
               />
-              <div className="space-y-5 rounded-[28px] border border-[#1F2130] bg-[rgba(14,15,23,0.9)] p-8 shadow-[0_40px_120px_rgba(0,0,0,0.55)]">
+              <div className="space-y-5 mt-10 rounded-[28px] border border-[#1F2130] bg-[rgba(14,15,23,0.9)] p-8 shadow-[0_40px_120px_rgba(0,0,0,0.55)]">
                 <p className="text-sm text-[#B7BAC5]">
                   "TEC is our go-to for emergency shutdown parts. Their documentation packs are audit-ready and their logistics team understands refinery criticality."
                 </p>
