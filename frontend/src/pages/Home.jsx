@@ -247,6 +247,7 @@ function Home() {
                 initial="hidden"
                 animate={revealStage >= 2 ? 'visible' : 'hidden'}
                 className="group scale-[0.9] flex -translate-y-6 -mb-3 hover:cursor-pointer  items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-medium text-white/80 shadow-[0_12px_40px_rgba(0,0,0,0.35)] transition-colors duration-200 hover:border-[#FFC628]/60 hover:bg-white/10 hover:text-white sm:-translate-y-3 lg:-translate-y-6"
+                style={{ textShadow: '0 1px 4px rgba(0, 0, 0, 0.35)' }}
               >
                 <span className="text-sm font-medium text-gray-200">Import compliance playbook</span>
                 <span className="text-base bottom-1 text-[#FFC628] transition-transform duration-200 group-hover:translate-x-0.5">→</span>
