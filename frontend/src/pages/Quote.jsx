@@ -27,9 +27,9 @@ function Quote() {
   return (
     <main className="bg-[#07080C] text-[#F5F6FA]">
       <section className="border-b border-[#14151E] bg-[linear-gradient(170deg,#161922_0%,#08090f_100%)]">
-        <div className="mx-auto flex w-full max-w-[1152px] flex-col gap-8 px-5 pb-16 pt-14 md:px-10 lg:px-12">
+        <div className="mx-auto flex  w-full max-w-[1152px] flex-col gap-8 px-5 pb-16 pt-14 md:px-10 lg:px-12">
           <p className="text-[0.7rem] font-semibold uppercase tracking-[0.06em] text-[#8A8FA1]">Request a Quote</p>
-          <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-start lg:gap-20">
+          <div className="grid gap-10 items-center lg:grid-cols-[1.05fr_0.95fr] lg:items-start lg:gap-20">
             <div className="space-y-6">
               <h1 className="text-4xl font-semibold leading-snug text-[#F5F6FA] sm:text-5xl">
                 Share your BOM. Receive a compliance-checked response in 24 hours.
@@ -45,7 +45,7 @@ function Quote() {
                 className="flex h-[260px] w-full items-center justify-center rounded-[28px] px-6"
                 imgClassName="scale-[1.5] "
               />
-              <div className="mt-10 grid gap-4 rounded-[28px] border border-[#1F2130] bg-[rgba(14,15,23,0.88)] p-6 text-sm text-[#B7BAC5] shadow-[0_40px_120px_rgba(0,0,0,0.55)]">
+              <div className="mt-10  grid items-center gap-4 rounded-[28px] border border-[#1F2130] bg-[rgba(14,15,23,0.88)] p-6 text-sm text-[#B7BAC5] shadow-[0_40px_120px_rgba(0,0,0,0.55)]">
                 <p className="text-[0.7rem] uppercase tracking-[0.06em] text-[#8A8FA1]">What to include</p>
                 <ul className="list-disc space-y-2 pl-5">
                   <li>Bill of materials or key components with target specs.</li>
