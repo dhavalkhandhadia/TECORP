@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion, useInView } from 'framer-motion'
 import IllustrationSlot from '../components/IllustrationSlot.jsx'
+import BentoCard from '../components/BentoCard.jsx'
+import AppleGlassStepperExact from '../components/AppleGlassStepperExact.jsx'
 import { Marquee, MarqueeContent, MarqueeFade, MarqueeItem } from '../components/ui/marquee.jsx'
 import heroFallback from '../assets/hero-industrial-kit.png'
 import useInitialHomeReveal from '../hooks/useInitialHomeReveal.js'
@@ -127,29 +129,6 @@ const whyItems = [
   'Which industries do you serve?',
 ]
 
-const faqs = [
-  {
-    question: 'What products do you specialize in?',
-    answer:
-      'TEC supplies cables, instrument earthing, tanker earthing, lockout tagout safety products, piping systems, and niche imported items.',
-  },
-  {
-    question: 'Can you supply imported niche components?',
-    answer:
-      'Yes. We handle compliance-heavy imports, hazardous area certifications, and emergency replenishment for mission-critical components.',
-  },
-  {
-    question: 'Which industries rely on TEC?',
-    answer:
-      'Oil & gas, petrochemicals, infrastructure, utilities, manufacturing, and process industries across global operations.',
-  },
-  {
-    question: 'How fast can you deliver?',
-    answer:
-      'Commercial responses within 24 hours, expedited shipping routes, and shutdown-ready logistics playbooks.',
-  },
-]
-
 const marqueeImages = [
   {
     src: '/media/marquee-cables.png',
@@ -196,6 +175,115 @@ const marqueeImages = [
 ]
 
 const marqueeSequence = [...marqueeImages, ...marqueeImages]
+
+const badgeBackgrounds = [
+  'linear-gradient(150deg,#9F1D18,#E13730)',
+  'linear-gradient(150deg,#C02B1C,#F04E2A)',
+  'linear-gradient(150deg,#D9481F,#F76C2F)',
+  'linear-gradient(150deg,#F79336,#FFC248)',
+  'linear-gradient(150deg,#FFD95A,#FFEFA1)',
+]
+
+const badgeIconBaseProps = {
+  width: 22,
+  height: 22,
+  viewBox: '0 0 24 24',
+  fill: 'none',
+  stroke: '#0B0C0F',
+  strokeWidth: 2.1,
+  strokeLinecap: 'round',
+  strokeLinejoin: 'round',
+}
+
+const productLineIcons = {
+  Cables: (props) => (
+    <svg {...badgeIconBaseProps} {...props}>
+      <path d="M5 7c3.2 0 3.2 10 6.4 10" />
+      <path d="M12 7c3.2 0 3.2 10 6.4 10" />
+      <path d="M4 5h3" />
+      <path d="M17 19h3" />
+      <circle cx="4" cy="5" r="1.4" fill="#0B0C0F" stroke="none" />
+      <circle cx="20" cy="19" r="1.4" fill="#0B0C0F" stroke="none" />
+    </svg>
+  ),
+  'Tanker Earthing Systems': (props) => (
+    <svg {...badgeIconBaseProps} {...props}>
+      <path d="M7 15h10" />
+      <path d="M12 9v6" />
+      <path d="M9 9l3-4 3 4" />
+      <path d="M6 17h12" />
+      <path d="M8 19h8" />
+    </svg>
+  ),
+  'Precision Electrical Piping': (props) => (
+    <svg {...badgeIconBaseProps} {...props}>
+      <rect x="5" y="6" width="14" height="4" rx="1.4" />
+      <rect x="5" y="14" width="14" height="4" rx="1.4" />
+      <path d="M7 10v4" />
+      <path d="M17 10v4" />
+    </svg>
+  ),
+  'Lockout Tecout Safety Products': (props) => (
+    <svg {...badgeIconBaseProps} {...props}>
+      <rect x="7" y="11" width="10" height="8" rx="2" />
+      <path d="M9 11V9a3 3 0 0 1 6 0v2" />
+      <path d="M12 14v2" />
+      <circle cx="12" cy="16" r="0.6" fill="#0B0C0F" stroke="none" />
+    </svg>
+  ),
+  'Instrumentation & Control': (props) => (
+    <svg {...badgeIconBaseProps} {...props}>
+      <circle cx="12" cy="13" r="6" />
+      <path d="M12 7V5" />
+      <path d="M9 4h6" />
+      <path d="M12 13l3-2" />
+      <circle cx="12" cy="13" r="0.6" fill="#0B0C0F" stroke="none" />
+    </svg>
+  ),
+  default: (props) => (
+    <svg {...badgeIconBaseProps} {...props}>
+      <circle cx="12" cy="12" r="6" />
+      <path d="M12 9v3l2 2" />
+    </svg>
+  ),
+}
+
+const planningTimeline = [
+  {
+    title: 'Specification Pack',
+    detail: 'Upload BOM, datasheets, hazardous ratings, and layout drawings.',
+    status: 'Stage 01',
+  },
+  {
+    title: 'Compliance Sweep',
+    detail: 'TEC engineers map ATEX / IECEx / SIL requirements and certifications.',
+    status: 'Stage 02',
+  },
+  {
+    title: 'Logistics Orchestration',
+    detail: 'Route design, QA checkpoints, customs paperwork, site handover.',
+    status: 'Stage 03',
+  },
+]
+
+const responseHighlights = [
+  { value: '12h', label: 'Commercial response SLA' },
+  { value: '48h', label: 'Critical spares mobilised' },
+  { value: '98%', label: 'QA documentation accuracy' },
+]
+
+const quickActionLinks = [
+  {
+    label: 'Compliance clinic',
+    accent: 'ATEX · IECEx · SIL support on demand',
+    to: '/quote',
+  },
+  {
+    label: 'Shutdown playbook',
+    accent: 'Expedited sparing templates in 48h',
+    to: '/products',
+  },
+]
 
 function Home() {
   const navigate = useNavigate()
@@ -365,6 +453,7 @@ function Home() {
                   imgClassName="rounded-[16px] object-cover opacity-90"
                 />
               </motion.div>
+              
             </div>
           </div>
 
@@ -402,80 +491,226 @@ function Home() {
       </section>
 
       <div className="bg-[#07080C]">
-        <div className="mx-auto flex w-full max-w-[1152px] flex-col gap-24 px-5 pb-16 pt-8 md:px-10 lg:px-12">
-          <section className="grid gap-16 lg:grid-cols-[minmax(320px,0.4fr)_minmax(0,0.6fr)] lg:items-start lg:justify-items-center lg:gap-20">
-            <div className="order-1 space-y-10 lg:order-2 lg:sticky lg:top-28 lg:self-start lg:justify-self-center">
-              <div className="space-y-6 rounded-[32px] bg-[linear-gradient(150deg,#1d1f27_0%,#101117_100%)] px-10 py-8 shadow-[0_30px_80px_rgba(0,0,0,0.45)]">
-                <h3 className="text-xl font-semibold text-[#FFC628]">Reliable Components Across Every Industry</h3>
-                <p className="text-sm text-[#B7BAC5]">Why TEC?</p>
-                <ul className="list-disc space-y-2 pl-6 text-sm text-[#B7BAC5]">
-                  {whyItems.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
+        <div className="mx-auto flex w-full max-w-[1152px] flex-col gap-12 px-5 pb-20 pt-12 md:px-10 lg:px-12">
+          <section className="grid auto-rows-[minmax(200px,auto)] gap-6 md:grid-cols-6">
+            <div className="col-span-6 md:col-span-4 rounded-[32px] border border-[#1F2130] bg-[linear-gradient(150deg,#101117_0%,#07080C_100%)] p-8 shadow-[0_24px_70px_rgba(0,0,0,0.45)]">
+              <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
+                <div className="text-left">
+                  <span className="text-[0.68rem] font-semibold uppercase tracking-[0.08em] text-[#7C7F8C]">Sourcing Playboard</span>
+                  <h3 className="mt-2 text-2xl font-semibold text-[#F5F6FA] md:text-3xl">Plan your next procurement sprint</h3>
+                  <p className="mt-3 max-w-xl text-sm text-[#9FA3B4]">
+                    Plug in specs, compliance docs, and logistics triggers. We line up suppliers, certifications, and deliveries in one synchronized lane.
+                  </p>
+                </div>
+                <div className="hidden items-center gap-3 rounded-full border border-[#2A2C38] bg-[#0D0F17] px-4 py-2 text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-[#FFC628] lg:inline-flex">
+                  <span className="inline-flex h-2 w-2 rounded-full bg-[#FFC628]" />
+                  Sprint ready
+                </div>
               </div>
-              <div className="flex flex-col items-center gap-6 text-center">
-                <span className="text-[0.7rem] uppercase tracking-[0.06em] text-[#8A8FA1]">Circuitry Core Illustration</span>
-                <IllustrationSlot
-                  src="/media/home-circuit.svg"
-                  alt="Circuit core illustration"
-                  hint="Add circuit illustration at public/media/home-circuit.svg"
-                  className="flex h-[300px] w-[300px] items-center justify-center rounded-full border border-[rgba(255,198,40,0.5)] bg-[radial-gradient(circle_at_50%_38%,rgba(255,198,40,0.16),rgba(7,8,12,0.92))] p-3 shadow-[0_28px_90px_rgba(0,0,0,0.55)]"
-                  imgClassName="rounded-full scale-[1.2]"
-                  objectFit="cover"
-                />
-                <p className="text-sm text-[#B7BAC5]">
-                  Glow lines orbit the circuit core, spotlighting our instrumentation, tanker earthing, factory and grid support services.
-                </p>
+              <div className="mt-8 space-y-4">
+                {planningTimeline.map((step, index) => (
+                  <div
+                    key={step.title}
+                    className="flex items-center gap-4 rounded-[28px] border border-[#1F2130] bg-[rgba(12,14,20,0.9)] px-5 py-4"
+                  >
+                    <span className="flex h-9 w-9 items-center justify-center rounded-2xl bg-[#12141C] text-[0.75rem] font-semibold text-[#FFC628]">
+                      {`0${index + 1}`}
+                    </span>
+                    <div className="flex flex-1 items-center justify-between gap-4">
+                      <div>
+                        <p className="text-sm font-semibold text-[#F5F6FA]">{step.title}</p>
+                        <p className="mt-1 text-xs text-[#9297A8]">{step.detail}</p>
+                      </div>
+                      <span className="rounded-full border border-[#2C2F3B] bg-[#12141B] px-3 py-1 text-[0.62rem] font-semibold uppercase tracking-[0.1em] text-[#FFC628]">
+                        {step.status}
+                      </span>
+                    </div>
+                  </div>
+                ))}
               </div>
-              <div className="space-y-6 rounded-[32px] bg-[#FFC628] px-8 py-10 text-left text-[#0B0C0F] shadow-[0_0_60px_rgba(255,198,40,0.45)]">
-                <h3 className="text-2xl font-semibold">
-                  Build Smarter with the Partner Industries Trust
-                </h3>
-                <p className="text-sm text-[#3D3002]">Industrial sourcing simplified</p>
-                <button
-                  className="cursor-pointer w-full rounded-full bg-[#0B0C0F] px-8 py-3 text-sm font-semibold uppercase tracking-[0.06em] text-[#FFC628] transition-colors duration-200 hover:bg-[#14161d]"
-                  onClick={() => navigate('/quote')}
-                >
-                  Request a Quote Now
-                </button>
+              <div className="mt-8 grid gap-3 sm:grid-cols-3">
+                <div className="rounded-2xl border border-[#1F2130] bg-[#0D0F16] px-4 py-3">
+                  <p className="text-[0.68rem] uppercase tracking-[0.1em] text-[#7C7F8C]">Docs in review</p>
+                  <div className="mt-3 h-2 rounded-full bg-white/5">
+                    <span className="block h-full w-[78%] rounded-full bg-[#FFC628]" />
+                  </div>
+                </div>
+                <div className="rounded-2xl border border-[#1F2130] bg-[#0D0F16] px-4 py-3">
+                  <p className="text-[0.68rem] uppercase tracking-[0.1em] text-[#7C7F8C]">Vetted suppliers</p>
+                  <div className="mt-4 flex h-7 items-center gap-2">
+                    <span className="h-1.5 w-full rounded-full bg-white/5">
+                      <span className="block h-full w-[92%] rounded-full bg-[#F79336]" />
+                    </span>
+                  </div>
+                </div>
+                <div className="rounded-2xl border border-[#1F2130] bg-[#0D0F16] px-4 py-3">
+                  <p className="text-[0.68rem] uppercase tracking-[0.1em] text-[#7C7F8C]">Logistics ready</p>
+                  <div className="mt-4 flex items-center gap-2">
+                    <span className="inline-flex h-2 w-2 rounded-full bg-[#FFC628]" />
+                    <span className="text-xs text-[#9297A8]">Route draft shared</span>
+                  </div>
+                </div>
               </div>
             </div>
-
-            <div className="order-2 w-full space-y-12 lg:order-1 lg:max-w-[640px] lg:justify-self-center">
-              <div className="space-y-8">
-                <h2 className="text-2xl font-semibold text-[#F5F6FA]">Our Product Lines</h2>
-                <ul className="space-y-6 text-sm text-[#B7BAC5]">
-                  {productLines.map((line) => (
-                    <li key={line.title} className="grid gap-2">
-                      <div className="flex items-center gap-3">
-                        <span className="flex h-7 w-7 items-center justify-center rounded-full border border-[#FFC628]/80 text-sm font-semibold text-[#FFC628]">
-                          C
-                        </span>
-                        <p className="text-base font-semibold text-[#F5F6FA]">{line.title}</p>
-                      </div>
-                      <p className="pl-10 text-sm leading-relaxed">{line.body}</p>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="rounded-[32px] bg-[linear-gradient(140deg,#15171e_0%,#0b0c11_100%)] px-10 py-8 shadow-[0_28px_70px_rgba(0,0,0,0.45)]">
-                <blockquote className="space-y-4">
-                  <p className="text-lg font-medium text-[#F5F6FA]">
-                    “TEC has consistently delivered hard-to-find imported components on-time, helping us avoid costly downtime.”
-                  </p>
-                  <p className="text-sm text-[#B7BAC5]">Rahul Patel · Plant Operations Manager</p>
-                </blockquote>
-              </div>
-              <div className="space-y-6">
-                <h2 className="text-2xl font-semibold text-[#F5F6FA]">Frequently Asked Questions</h2>
-                <div className="space-y-5">
-                  {faqs.map((faq) => (
-                    <div key={faq.question} className="rounded-[28px] bg-[linear-gradient(160deg,#161820_0%,#0c0e13_100%)] px-8 py-6 shadow-[0_20px_60px_rgba(0,0,0,0.28)]">
-                      <p className="text-sm font-semibold text-[#F5F6FA]">{faq.question}</p>
-                      <p className="mt-2 text-sm text-[#B7BAC5]">{faq.answer}</p>
+            <div className="col-span-6 md:col-span-2 flex h-full flex-col justify-between rounded-[32px] border border-white/10 bg-[rgba(11,12,18,0.92)] p-6 shadow-[0_24px_72px_rgba(0,0,0,0.5)]">
+              <div>
+                <span className="text-[0.68rem] font-semibold uppercase tracking-[0.08em] text-[#8A8FA1]">Ops Pulse</span>
+                <h4 className="mt-2 text-xl font-semibold text-[#F5F6FA]">Always-on response desk</h4>
+                <p className="mt-3 text-sm text-[#B7BAC5]">Monitor lead times and trigger escalation playbooks before downtime hits.</p>
+                <div className="mt-6 space-y-3">
+                  {responseHighlights.map((item) => (
+                    <div key={item.label} className="flex items-center justify-between rounded-2xl border border-white/10 bg-[rgba(15,16,24,0.92)] px-4 py-3">
+                      <span className="text-lg font-semibold text-[#FFC628]">{item.value}</span>
+                      <p className="max-w-[140px] text-right text-xs text-[#B7BAC5]">{item.label}</p>
                     </div>
                   ))}
+                </div>
+              </div>
+              <div className="mt-6 space-y-3">
+                {quickActionLinks.map((action) => (
+                  <button
+                    key={action.label}
+                    type="button"
+                    onClick={() => navigate(action.to)}
+                    className="group flex w-full items-center justify-between rounded-2xl border border-white/10 bg-[rgba(255,255,255,0.04)] px-4 py-3 text-left transition-colors duration-200 hover:border-[#FFC628]/50 hover:bg-[rgba(255,198,40,0.08)]"
+                  >
+                    <div>
+                      <p className="text-sm font-semibold text-[#F5F6FA]">{action.label}</p>
+                      <p className="text-xs text-[#B7BAC5]">{action.accent}</p>
+                    </div>
+                    <span className="text-lg text-[#FFC628] transition-transform duration-200 group-hover:translate-x-1">→</span>
+                  </button>
+                ))}
+              </div>
+              <ul className="mt-5 space-y-2 text-xs text-[#B7BAC5]">
+                {whyItems.slice(0, 3).map((item) => (
+                  <li key={item} className="flex items-center gap-2">
+                    <span className="inline-flex h-1.5 w-1.5 rounded-full bg-[#FFC628]" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="col-span-6 md:col-span-3 flex h-full flex-col rounded-[32px] border border-white/10 bg-[rgba(11,12,18,0.92)] p-7 shadow-[0_26px_78px_rgba(0,0,0,0.5)]">
+              <div className="flex items-center justify-between gap-4">
+                <div>
+                  <span className="text-[0.68rem] font-semibold uppercase tracking-[0.08em] text-[#8A8FA1]">Product Stacks</span>
+                  <h4 className="mt-2 text-xl font-semibold text-[#F5F6FA]">Build the kit you need</h4>
+                  <p className="mt-3 text-sm text-[#B7BAC5]">Mix cables, instrumentation, safety, and piping into one delivery.</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => navigate('/products')}
+                  className="hidden rounded-full border border-[#FFC628]/40 bg-[rgba(255,198,40,0.1)] px-4 py-2 text-[0.68rem] font-semibold uppercase tracking-[0.08em] text-[#FFDB7A] shadow-[0_10px_24px_rgba(255,198,40,0.18),inset_0_1px_2px_rgba(255,255,255,0.12)] transition-colors duration-200 hover:border-[#FFC628]/60 hover:bg-[rgba(255,198,40,0.16)] hover:text-[#FFE7A4] sm:inline-flex"
+                  style={{ textShadow: '0 1px 8px rgba(0, 0, 0, 0.45)' }}
+                >
+                  Catalog
+                </button>
+              </div>
+              <div className="mt-6 flex-1 space-y-4">
+                {productLines.map((line, index) => {
+                  const Icon = productLineIcons[line.title] ?? productLineIcons.default
+                  return (
+                    <div
+                      key={line.title}
+                      className="flex items-start gap-4 rounded-[26px] border border-white/10 bg-[rgba(14,15,22,0.9)] px-4 py-4 transition duration-200 hover:border-[#FFC628]/40 hover:bg-[rgba(20,21,30,0.92)]"
+                    >
+                      <span
+                        className="flex h-12 w-12 items-center justify-center rounded-full border border-white/10 shadow-[0_18px_42px_rgba(0,0,0,0.4)]"
+                        style={{ background: badgeBackgrounds[index % badgeBackgrounds.length] }}
+                      >
+                        <Icon />
+                      </span>
+                      <div className="space-y-1">
+                        <p className="text-sm font-semibold text-[#F5F6FA]">{line.title}</p>
+                        <p className="text-xs leading-relaxed text-[#B7BAC5]">{line.body}</p>
+                      </div>
+                    </div>
+                  )
+                })}
+              </div>
+              <button
+                type="button"
+                onClick={() => navigate('/quote')}
+                className="btn-quote-secondary mt-6 inline-flex w-full items-center justify-center rounded-full px-5 py-3 text-[0.72rem] font-semibold uppercase tracking-[0.08em] transition-colors duration-200"
+              >
+                Assemble a project brief
+              </button>
+            </div>
+            <div className="col-span-6 md:col-span-3 flex h-full flex-col gap-4">
+              <BentoCard
+                className="flex-1 basis-0"
+                imageRatio={0.35}
+                variant="standard"
+                title="Interactive Compliance Desk"
+                description="Plan shutdown playbooks, attach spec sheets, and preview compliance gaps before you release the RFQ."
+                imageUrl="/media/home-hero.png"
+                href="/industries"
+                onSettingsClick={() => navigate('/quote')}
+              />
+              <BentoCard
+                className="flex-1 basis-0"
+                imageRatio={0.68}
+                variant="sustainable"
+                title="Lifecycle Traceability"
+                description="Track vendor approvals, certificates, and site inspections with one tap handoffs to your QA team."
+                href="/quote"
+                onSettingsClick={() => navigate('/products')}
+              />
+              <div className="flex-1 basis-0">
+                <AppleGlassStepperExact className="w-full" />
+              </div>
+            </div>
+            <div className="col-span-6 overflow-hidden rounded-[36px] border border-white/10 bg-[linear-gradient(160deg,rgba(33,20,10,0.85),rgba(8,9,13,0.94))] p-8 shadow-[0_36px_110px_rgba(0,0,0,0.6)]">
+              <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+                <div className="text-left">
+                  <span className="text-[0.68rem] font-semibold uppercase tracking-[0.08em] text-[#8A8FA1]">Next Project</span>
+                  <h4 className="mt-2 text-3xl font-semibold text-[#F5F6FA]">Co-engineer your next expansion phase</h4>
+                  <p className="mt-4 max-w-xl text-sm text-[#B7BAC5]">
+                    Drop in your timelines and instrumentation wish-list. We align sourcing, certification, and last-mile delivery before your window closes.
+                  </p>
+                  <div className="mt-8 flex flex-wrap gap-3">
+                    <button
+                      type="button"
+                      onClick={() => navigate('/quote')}
+                      className="inline-flex items-center justify-center rounded-full bg-[#FFC628] px-6 py-3 text-[0.78rem] font-semibold uppercase tracking-[0.08em] text-[#0B0C0F] transition-colors duration-200 hover:bg-[#f1b717]"
+                    >
+                      Start a project brief
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => navigate('/products')}
+                      className="inline-flex items-center justify-center rounded-full border border-[#FFC628]/50 bg-[rgba(255,198,40,0.1)] px-6 py-3 text-[0.78rem] font-semibold uppercase tracking-[0.08em] text-[#FFDB7A] shadow-[0_12px_28px_rgba(255,198,40,0.2),inset_0_1px_2px_rgba(255,255,255,0.12)] transition-colors duration-200 hover:border-[#FFC628]/70 hover:bg-[rgba(255,198,40,0.16)] hover:text-[#FFE7A4]"
+                      style={{ textShadow: '0 1px 8px rgba(0, 0, 0, 0.45)' }}
+                    >
+                      Talk to a specialist
+                    </button>
+                  </div>
+                </div>
+                <div className="relative flex items-center justify-center">
+                  <div className="relative w-full max-w-[320px] rounded-[30px] border border-dashed border-[#FFC628]/40 bg-[rgba(10,11,16,0.65)] p-6 shadow-[0_24px_80px_rgba(0,0,0,0.5)]">
+                    <div className="space-y-4">
+                      <div className="h-4 w-3/5 rounded-full bg-[#FFC628]/40" />
+                      <div className="h-3 w-2/3 rounded-full bg-white/10" />
+                      <div className="space-y-3">
+                        <div className="h-3 rounded-full bg-white/10" />
+                        <div className="h-3 rounded-full bg-white/10" />
+                        <div className="h-3 rounded-full bg-white/10" />
+                      </div>
+                      <div className="mt-6 flex items-center gap-3">
+                        <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#FFC628]/50 bg-[#11131B] text-sm font-semibold text-[#FFC628]">TEC</span>
+                        <div className="flex-1 space-y-2">
+                          <div className="h-3 rounded-full bg-white/10" />
+                          <div className="h-3 w-1/2 rounded-full bg-white/10" />
+                        </div>
+                      </div>
+                      <div className="pt-4">
+                        <div className="h-24 rounded-2xl border border-white/10 bg-[rgba(255,255,255,0.02)]">
+                          <div className="h-full animate-pulse rounded-2xl bg-gradient-to-tr from-[#FFC628]/20 via-transparent to-transparent" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
