@@ -12,6 +12,7 @@ const ICON   = 26;
 const LOADER = 30;
 
 const FRAME_THICK = 2;
+const FRAME_OUTSET = 1; // keeps green frame flush with outer circle
 const INTRO_START_SCALE = 1.9;
 
 // Durations (ms)
@@ -20,6 +21,7 @@ const LAYOUT_HOP_MS    = 360;
 const LOAD_MS          = 1100;
 const GLOW_MS          = 240;
 const BURST_MS         = 900;
+const FRAME_HOLD_AFTER_DONE_MS = 220;
 const BURST_SCALE      = 1.55;
 const RESTART_DELAY_MS = 900;
 const RESTART_DELAY_MS_COARSE = 300;
@@ -237,6 +239,7 @@ export default function AppleGlassStepper_Final({ className = "" }) {
       setStepStatus(i, "done");
 
       if (i < STEPS.length - 1) {
+        await wait(FRAME_HOLD_AFTER_DONE_MS);
         setActiveIndex(i + 1);
         await wait(LAYOUT_HOP_MS);
       }
@@ -348,7 +351,7 @@ const GlassStep = forwardRef(function GlassStep(
       {frameVisible && isActive && (
         <motion.div
           layoutId="glass-frame"
-          className="pointer-events-none absolute inset-0 rounded-full"
+          className="pointer-events-none absolute rounded-full"
           initial={frameIntro ? { opacity: 0, scale: INTRO_START_SCALE } : { opacity: 0, scale: 1 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={
@@ -357,10 +360,16 @@ const GlassStep = forwardRef(function GlassStep(
               : { layout: { duration: LAYOUT_HOP_MS / 1000, ease: EASE_MOVE }, opacity: { duration: 0.18 } }
           }
           style={{
+            top: -FRAME_OUTSET,
+            right: -FRAME_OUTSET,
+            bottom: -FRAME_OUTSET,
+            left: -FRAME_OUTSET,
             border: `${FRAME_THICK}px solid rgba(34,197,94,0.95)`,
             boxShadow: "0 0 20px rgba(34,197,94,.28), 0 0 46px rgba(16,185,129,.28)",
             mixBlendMode: "screen",
             willChange: "transform, opacity",
+            boxSizing: "border-box",
+            zIndex: 30,
           }}
         />
       )}

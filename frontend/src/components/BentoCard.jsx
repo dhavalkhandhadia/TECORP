@@ -22,6 +22,12 @@ function BentoCard({
     0.15,
   )
 
+  const imageDropInfo = {
+    fileName: 'bento-hero.jpg',
+    location: 'frontend/public/images/bento-hero.jpg',
+    publicPath: '/images/bento-hero.jpg',
+  }
+
   const settingsVariants = isImmersive
     ? { rest: { rotate: 0 }, hover: { rotate: 32 }, tap: { rotate: 42 } }
     : { rest: { rotate: 0 }, hover: { rotate: 36 }, tap: { rotate: 48 } }
@@ -457,12 +463,16 @@ function BentoCard({
             className="relative w-full overflow-hidden"
             style={{ flexBasis: `${clampedRatio * 100}%` }}
           >
-            <img
-              src={imageUrl}
-              alt=""
-              className="absolute inset-0 h-full w-full object-cover"
-              loading="lazy"
-            />
+            {imageUrl ? (
+              <img
+                src={imageUrl}
+                alt=""
+                className="absolute inset-0 h-full w-full object-cover"
+                loading="lazy"
+              />
+            ) : (
+              <ImageDropPlaceholder info={imageDropInfo} />
+            )}
             <div
               aria-hidden="true"
               className="absolute inset-0 mix-blend-multiply"
@@ -493,12 +503,16 @@ function BentoCard({
             className="relative w-full overflow-hidden border-b border-[#1F2130]"
             style={{ flexBasis: `${clampedRatio * 100}%` }}
           >
-            <img
-              src={imageUrl}
-              alt=""
-              className="block h-full w-full object-cover"
-              loading="lazy"
-            />
+            {imageUrl ? (
+              <img
+                src={imageUrl}
+                alt=""
+                className="block h-full w-full object-cover"
+                loading="lazy"
+              />
+            ) : (
+              <ImageDropPlaceholder info={imageDropInfo} />
+            )}
             <div
               aria-hidden="true"
               className="absolute inset-0 mix-blend-multiply"
@@ -521,6 +535,26 @@ function BentoCard({
         </>
       )}
     </motion.article>
+  )
+}
+
+function ImageDropPlaceholder({ info }) {
+  return (
+    <div
+      className="absolute inset-0 flex flex-col items-center justify-center gap-2 rounded-[inherit] border-2 border-dashed border-[#6fb76a] bg-[#dff4d0]/55 px-6 text-center text-[#285d32]"
+      aria-hidden="true"
+    >
+      <span className="text-[11px] font-semibold tracking-[0.22em] uppercase text-[#2f6b38]">
+        Image Placeholder
+      </span>
+      <code className="rounded-full bg-[#c8eeba] px-3 py-1 text-[11px] font-semibold text-[#20502c]">
+        {info.fileName}
+      </code>
+      <p className="max-w-[220px] text-[11px] leading-relaxed text-[#35663b]">
+        Drop the asset at <span className="font-medium">{info.location}</span> and set
+        <span className="font-medium"> imageUrl=&quot;{info.publicPath}&quot;</span> when ready.
+      </p>
+    </div>
   )
 }
 
