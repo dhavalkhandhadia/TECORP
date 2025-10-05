@@ -1,36 +1,45 @@
-import React, { useMemo, useRef, useState, forwardRef } from "react";
-import { motion, useAnimate, LayoutGroup } from "framer-motion";
+import React, { useMemo, useRef, useState, useEffect, forwardRef } from "react";
+import { motion, useAnimate, LayoutGroup, useInView } from "framer-motion";
 
 /**
- * AppleGlassStepper_Final (layoutId version)
- * - Green frame is a shared element rendered inside the active circle (perfect fit).
- * - First circle: spawn from above (overscaled), then settle.
- * - Per step: idle icon -> spinning loader -> warm glow + white check -> dark check.
- * - Optional glass connector progress line (set SHOW_PROGRESS_LINE = true).
- * - Hover anywhere on the card to run; leaving resets to pristine initial state.
+ * AppleGlassStepper_Final
+ * - Intro: ring falls from outside (y:-80, rotateX:-28, perspective) and click-fits on first circle.
+ * - Travel: scale up AS it leaves, travel overscaled, click-fit ON arrival.
+ * - Outro: ring removed, then rings on ALL circles scale up & fade out; auto-restart if still hovered/in-view.
+ * - Mobile: uses in-view (coarse pointer) instead of hover.
+ * - Ring visuals: lighter green, glow-textured look.
  */
 
-const CIRCLE = 56;                 // inner disc (px)
-const BORDER = 1;                  // wrapper ring (px)
-const WRAP   = CIRCLE + BORDER*2;  // 58
+const CIRCLE = 56;
+const BORDER = 1;
+const WRAP   = CIRCLE + BORDER * 2; // 58 (for reference)
 const ICON   = 26;
 const LOADER = 30;
 
 const FRAME_THICK = 2;
-const FIRST_OVERSCALE = 1.22;      // spawn overshoot only for step 1
-const MOVE_OVERSCALE  = 1.08;      // arrive overshoot for subsequent steps
-const LOAD_MS = 1100;
-const GLOW_MS = 240;
-const PROGRESS_SLOW_FACTOR = 1.2;  // ease the line down a bit so fills feel calmer
+const FIRST_OVERSCALE = 1.20; // click-fit intermediate on first mount
+const MOVE_OVERSCALE  = 1.08; // travel overscale
+const POP_SCALE       = 1.36; // intro pop start scale
+
+const FALL_Y_START    = -80;  // intro starting y (off card, above)
+const FALL_TILT_DEG   = -28;  // intro tilt towards screen (falling in)
+
+const POP_IN_MS       = 560;  // intro fall+fit duration
+const LAYOUT_HOP_MS   = 380;  // travel between circles
+const LOAD_MS         = 1100; // per-step loading window
+const GLOW_MS         = 240;  // warm glow window
+const BURST_MS        = 900;  // outro rings scale+fade duration
+const BURST_SCALE     = 1.55; // outro max scale for rings
+const RESTART_DELAY_MS= 1000; // wait after outro before possible auto-restart
+
+const PROGRESS_SLOW_FACTOR = 1.2;
 const SHOW_PROGRESS_LINE = false;
 
 const EASE_MOVE   = [0.2, 0.8, 0.2, 1];
 const EASE_CLICK1 = [0.22, 0.8, 0.3, 1];
 const EASE_CLICK2 = [0.17, 0.84, 0.44, 1];
 
-const LAYOUT_HOP_MS = 380;         // layoutId travel duration (keep in sync with ring transition)
-
-/* ---------------- Softer, Apple‑ish icons (rounded joins/caps) ---------------- */
+/* ---------------- Softer, Apple‑ish icons ---------------- */
 function DocumentsIcon({ size = ICON, color = "currentColor" }) {
   return (
     <svg viewBox="0 0 24 24" width={size} height={size} fill="none"
@@ -104,21 +113,46 @@ const snap = (v) => {
 };
 
 export default function AppleGlassStepper_Final({ className = "" }) {
-  const [statuses, setStatuses] = useState(Array(STEPS.length).fill("idle")); // idle | loading | glow | done
-  const [activeIndex, setActiveIndex] = useState(-1); // which circle currently holds the green frame
-  const [firstRing, setFirstRing] = useState(true);   // controls the initial “pop from sky” only once per run
-  const ringRef = useRef(null);                       // for overshoot pulse on each hop
+  const [statuses, setStatuses]   = useState(Array(STEPS.length).fill("idle")); // idle | loading | glow | done
+  const [activeIndex, setActiveIndex] = useState(-1);                           // which circle currently holds the green frame
+  const [firstRing, setFirstRing] = useState(true);                              // intro only once per run
+  const [burst, setBurst]         = useState(false);                             // outro rings on all circles
+  const ringRef = useRef(null);                                                 // for departure/arrival scaling
 
-  const [scope, animate] = useAnimate();
+  const [scope, animate] = useAnimate(); // use as ref={scope}
+  const inView = useInView(scope, { amount: 0.6, margin: "0px", once: false });
 
   // Refs
-  const trackRef  = useRef(null);
-  const stepRefs  = useRef([]);
-  const progTrack = useRef(null); // grey glass baseline
-  const progFill  = useRef(null); // gradient fill overlay
+  const trackRef     = useRef(null);
+  const stepRefs     = useRef([]);
+  const progTrack    = useRef(null);
+  const progFill     = useRef(null);
 
-  const runningRef = useRef(false);
-  const timersRef  = useRef([]);
+  const runningRef   = useRef(false);
+  const timersRef    = useRef([]);
+  const hoveringRef  = useRef(false);
+  const inViewRef    = useRef(false);
+  const coarseRef    = useRef(false);
+
+  useEffect(() => { inViewRef.current = inView; }, [inView]);
+
+  // Detect coarse pointer (mobile/tablet)
+  useEffect(() => {
+    if (typeof window !== "undefined" && "matchMedia" in window) {
+      coarseRef.current = window.matchMedia("(pointer: coarse)").matches;
+    }
+  }, []);
+
+  // Auto-start / stop on mobile via inView
+  useEffect(() => {
+    if (!coarseRef.current) return;       // desktop uses hover
+    if (inView && !runningRef.current) {
+      run();                               // play when in view
+    } else if (!inView) {
+      reset();                             // stop/reset when out of view
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [inView]);
 
   // Theme
   const t = useMemo(() => ({
@@ -132,7 +166,7 @@ export default function AppleGlassStepper_Final({ className = "" }) {
 
   const addTimer = (id) => (timersRef.current.push(id), id);
 
-  // center + measured size (wrapper includes 1px border) — used for progress geometry only
+  // center + measured size (for progress geometry only)
   const centerFor = (i) => {
     const tr = trackRef.current.getBoundingClientRect();
     const sr = stepRefs.current[i].getBoundingClientRect();
@@ -142,13 +176,13 @@ export default function AppleGlassStepper_Final({ className = "" }) {
     return { cx, cy, size };
   };
 
-  // set up glass progress geometry: baseline from center of first to center of last
+  // progress baseline geometry
   function initProgressGeometry() {
     if (!SHOW_PROGRESS_LINE) return;
     const { cx: leftCx }  = centerFor(0);
     const { cx: rightCx } = centerFor(STEPS.length - 1);
     const width = snap(rightCx - leftCx);
-    const y     = snap(centerFor(0).cy); // same vertical line
+    const y     = snap(centerFor(0).cy);
     Object.assign(progTrack.current.style, {
       left:  `${leftCx}px`,
       width: `${width}px`,
@@ -178,56 +212,72 @@ export default function AppleGlassStepper_Final({ className = "" }) {
     );
   }
 
+  // Reset only the progress visuals
+  function resetProgressVisuals() {
+    if (progFill.current) {
+      progFill.current.style.transform = "scaleX(0)";
+      progFill.current.style.opacity = 0;
+    }
+    if (progTrack.current) {
+      progTrack.current.style.opacity = 0.6;
+    }
+  }
+
   async function run() {
     if (runningRef.current) return;
     runningRef.current = true;
     timersRef.current.forEach(clearTimeout);
     timersRef.current = [];
+    setBurst(false);
+    setStatuses(Array(STEPS.length).fill("idle"));
 
-    // Compute progress baseline geometry once at start
     initProgressGeometry();
 
-    // Spawn ring IN the first circle via layoutId + drop-in
+    // Intro: ring falls from outside (above & tilted), then click-fits on first circle
     setFirstRing(true);
     setActiveIndex(0);
-    // allow the ring to mount, then clear the first-mount flag
     addTimer(setTimeout(() => setFirstRing(false), 0));
-    // give the drop-in time to play before we start step work
-    await new Promise((r) => addTimer(setTimeout(r, 420)));
+    await new Promise((r) => addTimer(setTimeout(r, POP_IN_MS))); // let the fall+fit finish
 
-    // Process steps
+    // Steps
     for (let i = 0; i < STEPS.length; i++) {
       if (!runningRef.current) break;
 
-      // progress target for this step's loading window (to next center)
       const nextRatio = i === 0 ? 0 : i / (STEPS.length - 1);
-      await fillTo(nextRatio, 120); // quick snap to current center (crisp)
+      await fillTo(nextRatio, 120);
 
       // 1) loading
       setStepStatus(i, "loading");
-      await fillTo((i + 0.85) / (STEPS.length - 1), LOAD_MS); // slow fill during loading
-      await new Promise(r => addTimer(setTimeout(r, LOAD_MS * 0.05))); // tiny buffer
+      await fillTo((i + 0.85) / (STEPS.length - 1), LOAD_MS);
+      await new Promise(r => addTimer(setTimeout(r, LOAD_MS * 0.05)));
 
-      // 2) glow + white check on top
+      // 2) glow + white check
       setStepStatus(i, "glow");
-      await fillTo((i + 1) / (STEPS.length - 1), GLOW_MS);   // finish to the next center
+      await fillTo((i + 1) / (STEPS.length - 1), GLOW_MS);
       await new Promise(r => addTimer(setTimeout(r, GLOW_MS)));
 
-      // 3) settle to dark check
+      // 3) done (dark check)
       setStepStatus(i, "done");
 
-      // Move the frame to the NEXT step (if any), then add a pulse overshoot on arrival
+      // Travel: scale up AS IT LEAVES, travel overscaled, click-fit ON ARRIVAL
       if (i < STEPS.length - 1) {
-        setActiveIndex(i + 1); // layoutId animates travel/resize between circles
-        // wait roughly the layout transition time before pulsing
+        if (ringRef.current) {
+          // depart overscaled (fire-and-forget)
+          animate(
+            ringRef.current,
+            { scale: MOVE_OVERSCALE, filter: "brightness(1.06)" },
+            { duration: 0.12, ease: EASE_CLICK1 }
+          );
+        }
+
+        // start traveling immediately so the overscale happens during motion
+        setActiveIndex(i + 1);
+
+        // on arrival: click-fit down
         await new Promise(r => addTimer(setTimeout(r, LAYOUT_HOP_MS)));
         if (!runningRef.current) break;
+
         if (ringRef.current) {
-          await animate(
-            ringRef.current,
-            { scale: MOVE_OVERSCALE, filter: "brightness(1.05)" },
-            { duration: 0.18, ease: EASE_MOVE }
-          );
           await animate(
             ringRef.current,
             { scale: 1.0, filter: "brightness(1.0)" },
@@ -237,7 +287,29 @@ export default function AppleGlassStepper_Final({ className = "" }) {
       }
     }
 
+    // Remove the single ring before the outro burst
+    setActiveIndex(-1);
+    await new Promise(r => addTimer(setTimeout(r, 120)));
+
+    // Outro burst: rings on all circles, scale up & fade out (overlap)
+    if (runningRef.current) {
+      setBurst(true);
+      await new Promise(r => addTimer(setTimeout(r, BURST_MS)));
+      setBurst(false);
+    }
+
+    // Return to pristine: reset visuals
+    resetProgressVisuals();
+    setStatuses(Array(STEPS.length).fill("idle"));
+
+    // Auto-restart if still hovered (desktop) or still in-view on coarse (mobile)
+    await new Promise(r => addTimer(setTimeout(r, RESTART_DELAY_MS)));
+    const shouldLoop =
+      (hoveringRef.current && !coarseRef.current) ||
+      (coarseRef.current && inViewRef.current);
+
     runningRef.current = false;
+    if (shouldLoop) run();
   }
 
   function reset() {
@@ -247,15 +319,8 @@ export default function AppleGlassStepper_Final({ className = "" }) {
     setStatuses(Array(STEPS.length).fill("idle"));
     setActiveIndex(-1);
     setFirstRing(true);
-
-    // reset progress
-    if (progFill.current) {
-      progFill.current.style.transform = "scaleX(0)";
-      progFill.current.style.opacity = 0;
-    }
-    if (progTrack.current) {
-      progTrack.current.style.opacity = 0.6;
-    }
+    setBurst(false);
+    resetProgressVisuals();
   }
 
   return (
@@ -267,15 +332,27 @@ export default function AppleGlassStepper_Final({ className = "" }) {
         t.cardBg,
         className,
       ].join(" ")}
-      onMouseEnter={run}
-      onMouseLeave={reset}
+      onMouseEnter={() => {
+        if (coarseRef.current) return; // mobile uses in-view
+        hoveringRef.current = true;
+        run();
+      }}
+      onMouseLeave={() => {
+        if (coarseRef.current) return;
+        hoveringRef.current = false;
+        reset();
+      }}
       aria-label="Onboarding Pipeline Live"
     >
       {/* TOP HALF: animation zone */}
       <div className="relative px-6 pt-6 pb-4 border-b border-white/10">
         <div className="mx-auto w-full max-w-[640px]">
           <LayoutGroup id="onboard-steps">
-            <div ref={trackRef} className="relative grid grid-cols-5 items-center gap-6">
+            <div
+              ref={trackRef}
+              className="relative grid grid-cols-5 items-center gap-6"
+              style={{ perspective: "900px", transformStyle: "preserve-3d" }} // 3D context for intro fall
+            >
               {SHOW_PROGRESS_LINE && (
                 <>
                   {/* Glass baseline (progress track) */}
@@ -311,6 +388,7 @@ export default function AppleGlassStepper_Final({ className = "" }) {
                   showRing={activeIndex === i}
                   ringRef={ringRef}
                   firstMount={firstRing && activeIndex === 0}
+                  burstActive={burst}
                 >
                   <s.icon />
                 </GlassStep>
@@ -336,7 +414,7 @@ export default function AppleGlassStepper_Final({ className = "" }) {
 
 /* ---------------- Single Apple‑glass circle with internal glow + white check above ---------------- */
 const GlassStep = forwardRef(function GlassStep(
-  { status, children, showRing, ringRef, firstMount },
+  { status, children, showRing, ringRef, firstMount, burstActive },
   ref
 ) {
   return (
@@ -345,32 +423,82 @@ const GlassStep = forwardRef(function GlassStep(
       className="relative z-10 box-border mx-auto grid place-items-center w-[58px] h-[58px] border border-white/12 rounded-full"
       style={{ willChange: "transform, filter, opacity" }}
     >
-      {/* Shared green ring (layoutId) — renders only in the active circle; fits exactly via inset-0 */}
+      {/* Shared green ring (layoutId) — fits exactly via inset-0 */}
       {showRing && (
         <motion.div
           ref={ringRef}
           layoutId="green-ring"
           className="absolute inset-0 pointer-events-none rounded-full"
-          initial={firstMount ? { y: -36, scale: FIRST_OVERSCALE, opacity: 0 } : false}
-          animate={{ y: 0, scale: 1, opacity: 1, filter: "brightness(1)" }}
+          initial={firstMount ? { y: FALL_Y_START, scale: POP_SCALE, opacity: 0, rotateX: FALL_TILT_DEG, transformPerspective: 900, filter: "blur(0.6px) brightness(1.04)" } : false}
+          animate={
+            firstMount
+              ? {
+                  // fall & click-fit on the first target
+                  y: 0,
+                  rotateX: [FALL_TILT_DEG, -10, 0],
+                  scale: [POP_SCALE, FIRST_OVERSCALE, 1],
+                  opacity: [0, 1, 1],
+                  transformPerspective: 900,
+                  filter: ["blur(0.6px) brightness(1.04)", "blur(0.2px) brightness(0.98)", "blur(0px) brightness(1.0)"],
+                }
+              : { y: 0, scale: 1, opacity: 1, rotateX: 0, transformPerspective: 900, filter: "blur(0px) brightness(1)" }
+          }
           transition={{
-            // This controls the automatic layout travel between circles
+            // travel between circles (layoutId)
             layout: { duration: LAYOUT_HOP_MS / 1000, ease: EASE_MOVE },
-            // This controls the first drop-in only
-            duration: firstMount ? 0.42 : 0,
-            ease: firstMount ? EASE_CLICK1 : undefined,
+            // first fall only
+            y: firstMount ? { duration: POP_IN_MS / 1000, ease: EASE_CLICK1 } : undefined,
+            rotateX: firstMount ? { duration: POP_IN_MS / 1000, times: [0, 0.7, 1], ease: EASE_CLICK1 } : undefined,
+            scale: firstMount ? { duration: POP_IN_MS / 1000, times: [0, 0.58, 1], ease: EASE_CLICK1 } : undefined,
+            opacity: firstMount ? { duration: POP_IN_MS / 1000, times: [0, 0.2, 1] } : undefined,
+            filter: firstMount ? { duration: POP_IN_MS / 1000, times: [0, 0.6, 1] } : undefined,
           }}
           style={{
+            /* Lighter, glow‑textured ring */
             "--thick": `${FRAME_THICK}px`,
-            background: "conic-gradient(from 0deg, #22c55e, #a3e635, #fbbf24, #22c55e)",
+            background: [
+              // subtle inner glow
+              "radial-gradient(120% 120% at 30% 30%, rgba(74,222,128,0.26), rgba(74,222,128,0) 60%)",
+              // conic highlight sweep
+              "conic-gradient(from 210deg, rgba(255,255,255,0) 0deg, rgba(255,255,255,0.12) 140deg, rgba(255,255,255,0) 240deg, rgba(255,255,255,0) 360deg)",
+              // lighter emerald base
+              "linear-gradient(180deg, #22c55e 0%, #16a34a 100%)",
+            ].join(", "),
             WebkitMask:
               "radial-gradient(closest-side, transparent calc(100% - var(--thick)), #000 calc(100% - var(--thick)))",
             mask:
               "radial-gradient(closest-side, transparent calc(100% - var(--thick)), #000 calc(100% - var(--thick)))",
             boxShadow:
-              "0 0 0 1px rgba(34,197,94,.6), 0 0 28px rgba(34,197,94,.45), 0 0 18px rgba(251,191,36,.28)",
+              "0 0 0 1px rgba(34,197,94,.9), 0 0 26px rgba(34,197,94,.42), 0 0 46px rgba(16,185,129,.34)",
             transformOrigin: "50% 50%",
-            zIndex: 30,
+            zIndex: 40,
+            willChange: "transform, filter, opacity, box-shadow",
+          }}
+        />
+      )}
+
+      {/* Outro burst ring — appears on ALL circles, scales up + fades out */}
+      {burstActive && (
+        <motion.div
+          className="absolute inset-0 pointer-events-none rounded-full"
+          initial={{ opacity: 0, scale: 0.96 }}
+          animate={{ opacity: [0, 1, 0], scale: [0.96, 1.08, BURST_SCALE] }}
+          transition={{ duration: BURST_MS / 1000, times: [0, 0.18, 1], ease: EASE_CLICK2 }}
+          style={{
+            "--thick": `${FRAME_THICK}px`,
+            background: [
+              "radial-gradient(120% 120% at 30% 30%, rgba(74,222,128,0.26), rgba(74,222,128,0) 60%)",
+              "conic-gradient(from 210deg, rgba(255,255,255,0) 0deg, rgba(255,255,255,0.12) 140deg, rgba(255,255,255,0) 240deg, rgba(255,255,255,0) 360deg)",
+              "linear-gradient(180deg, #22c55e 0%, #16a34a 100%)",
+            ].join(", "),
+            WebkitMask:
+              "radial-gradient(closest-side, transparent calc(100% - var(--thick)), #000 calc(100% - var(--thick)))",
+            mask:
+              "radial-gradient(closest-side, transparent calc(100% - var(--thick)), #000 calc(100% - var(--thick)))",
+            boxShadow:
+              "0 0 0 1px rgba(34,197,94,.9), 0 0 26px rgba(34,197,94,.42), 0 0 46px rgba(16,185,129,.34)",
+            transformOrigin: "50% 50%",
+            zIndex: 32,
           }}
         />
       )}
@@ -383,7 +511,7 @@ const GlassStep = forwardRef(function GlassStep(
           "shadow-[inset_0_1px_0_rgba(255,255,255,.20),inset_0_-10px_20px_rgba(0,0,0,.22),0_10px_24px_rgba(0,0,0,.32)]",
         ].join(" ")}
       >
-        {/* Internal warm glow (subtle, high contrast, lives in SAME circle) */}
+        {/* Internal warm glow */}
         <motion.div
           initial={false}
           animate={{ opacity: status === "glow" ? 1 : 0 }}
@@ -396,7 +524,7 @@ const GlassStep = forwardRef(function GlassStep(
           }}
         />
 
-        {/* Idle icon (soft corners; centered) */}
+        {/* Idle icon */}
         <motion.div
           initial={false}
           animate={{ opacity: status === "idle" ? 1 : 0, scale: status === "idle" ? 1 : 0.92 }}
@@ -406,7 +534,7 @@ const GlassStep = forwardRef(function GlassStep(
           {React.cloneElement(children, { className: "block", size: ICON })}
         </motion.div>
 
-        {/* Spinning quantized loader */}
+        {/* Spinner */}
         <motion.svg
           viewBox="0 0 40 40"
           width={LOADER}
@@ -441,7 +569,7 @@ const GlassStep = forwardRef(function GlassStep(
           ))}
         </motion.svg>
 
-        {/* White check ABOVE glow while glowing */}
+        {/* White check ABOVE glow */}
         <motion.div
           initial={false}
           animate={{ opacity: status === "glow" ? 1 : 0, scale: status === "glow" ? 1 : 0.98 }}
@@ -451,7 +579,7 @@ const GlassStep = forwardRef(function GlassStep(
           <CheckIcon color="#ffffff" size={ICON} />
         </motion.div>
 
-        {/* Final: dark grey check only */}
+        {/* Final: dark grey check */}
         <motion.div
           initial={false}
           animate={{ opacity: status === "done" ? 1 : 0, scale: status === "done" ? 1 : 0.92 }}
