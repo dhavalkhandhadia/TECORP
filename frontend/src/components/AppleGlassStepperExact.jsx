@@ -2,16 +2,14 @@ import React, { useMemo, useRef, useState, useEffect, forwardRef } from "react";
 import { motion, useAnimate, LayoutGroup, useInView } from "framer-motion";
 
 /**
- * AppleGlassStepper_Final — Stable JSX version
+ * AppleGlassStepper_Final — Fixes & polish
+ * - Fixes layoutId ring "left nudge" by removing fractional grid math (use intrinsic column sizes)
+ * - Centers the 5-step track on mobile and makes it fit (responsive step & gap via CSS vars)
  * - Keeps your original structure (layoutId ring INSIDE each step)
- * - Smooth, concentric intro (no fall), no depart/arrival scale (just clean motion)
- * - Fixes first-run intro skip with a forced remount + two RAFs
+ * - Smooth concentric intro (no fall), no depart/arrival scale (clean motion)
  * - Mobile: autoplay while in view; Desktop: hover to play
  */
 
-const CIRCLE = 56;
-const BORDER = 1;
-const WRAP   = CIRCLE + BORDER * 2; // 58
 const ICON   = 26;
 const LOADER = 30;
 
@@ -31,7 +29,6 @@ const RESTART_DELAY_MS_COARSE = 300; // tighter loop on mobile while in view
 const PROGRESS_SLOW_FACTOR = 1.2;
 const SHOW_PROGRESS_LINE = false;
 
-const EASE_MOVE   = [0.2, 0.8, 0.2, 1];
 const EASE_CLICK1 = [0.22, 0.8, 0.3, 1];
 
 /* ---------------- Icons ---------------- */
@@ -100,13 +97,6 @@ const STEPS = [
   { key: "delivery",  label: "Delivery",  icon: DeliveryIcon },
 ];
 
-// snap to device pixel ratio to avoid 1px artifacts
-const snap = (v) => {
-  if (typeof window === "undefined") return Math.round(v);
-  const dpr = window.devicePixelRatio || 1;
-  return Math.round(v * dpr) / dpr;
-};
-
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const nextFrame = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
 
@@ -164,31 +154,22 @@ export default function AppleGlassStepper_Final({ className = "" }) {
 
   const addTimer = (id) => (timersRef.current.push(id), id);
 
-  // center + measured size (for progress geometry only)
-  const centerFor = (i) => {
-    const tr = trackRef.current.getBoundingClientRect();
-    const sr = stepRefs.current[i].getBoundingClientRect();
-    const size = snap(sr.width);
-    const cx = snap(sr.left - tr.left + size / 2);
-    const cy = snap(sr.top  - tr.top  + size / 2);
-    return { cx, cy, size };
-  };
-
-  // progress baseline geometry
+  // progress baseline geometry (kept for completeness though hidden by default)
   function initProgressGeometry() {
     if (!SHOW_PROGRESS_LINE) return;
-    const { cx: leftCx }  = centerFor(0);
-    const { cx: rightCx } = centerFor(STEPS.length - 1);
-    const width = snap(rightCx - leftCx);
-    const y     = snap(centerFor(0).cy);
+    const tr = trackRef.current.getBoundingClientRect();
+    const left = stepRefs.current[0].getBoundingClientRect();
+    const right = stepRefs.current[STEPS.length - 1].getBoundingClientRect();
+    const width = Math.round((right.left + right.width / 2) - (left.left + left.width / 2));
+    const y     = Math.round(left.top - tr.top + left.height / 2);
     Object.assign(progTrack.current.style, {
-      left:  `${leftCx}px`,
+      left:  `${Math.round(left.left - tr.left + left.width / 2)}px`,
       width: `${width}px`,
       top:   `${y - 1.5}px`,
       opacity: 1,
     });
     Object.assign(progFill.current.style, {
-      left:  `${leftCx}px`,
+      left:  `${Math.round(left.left - tr.left + left.width / 2)}px`,
       width: `${width}px`,
       top:   `${y - 1.5}px`,
       opacity: 1,
@@ -306,7 +287,8 @@ export default function AppleGlassStepper_Final({ className = "" }) {
     <article
       ref={scope}
       className={[
-        "w-full max-w-[760px] rounded-[22px] overflow-hidden",
+        // Responsive container stays centered and full-width on mobile
+        "w-full max-w-[760px] mx-auto rounded-[22px] overflow-hidden",
         "shadow-[inset_0_1px_0_rgba(255,255,255,.06),0_20px_80px_rgba(0,0,0,.55)]",
         t.cardBg,
         className,
@@ -327,9 +309,14 @@ export default function AppleGlassStepper_Final({ className = "" }) {
       <div className="relative px-6 pt-6 pb-4 border-b border-white/10">
         <div className="mx-auto w-full max-w-[640px]">
           <LayoutGroup id="onboard-steps">
+            {/*
+              Grid fix:
+              - Use intrinsic column width equal to the circle's wrap size to avoid fractional fr units
+              - Drive sizes with CSS variables for responsive fit (mobile vs. >=sm)
+            */}
             <div
               ref={trackRef}
-              className="relative grid grid-cols-5 items-center gap-6"
+              className="relative grid grid-flow-col auto-cols-[var(--wrap)] items-center justify-center gap-[var(--gap)] [--step:52px] sm:[--step:58px] [--wrap:var(--step)] [--inner:calc(var(--wrap)-2px)] [--gap:12px] sm:[--gap:24px]"
               style={{ perspective: "900px", transformStyle: "preserve-3d" }}
             >
               {/* Circles */}
@@ -371,9 +358,11 @@ const GlassStep = forwardRef(function GlassStep(
   ref
 ) {
   return (
-    <div
+    // Mark the wrapper as a layout participant so Framer reads stable boxes
+    <motion.div
       ref={ref}
-      className="relative z-10 box-border mx-auto grid place-items-center w-[58px] h-[58px] border border-white/12 rounded-full"
+      layout="position"
+      className="relative z-10 box-border mx-auto grid place-items-center w-[var(--wrap)] h-[var(--wrap)] border border-white/12 rounded-full"
       style={{ willChange: "transform, filter, opacity" }}
     >
       {/* Shared green ring (layoutId) — fits exactly via inset-0 */}
@@ -381,13 +370,14 @@ const GlassStep = forwardRef(function GlassStep(
         <motion.div
           key={`ring-${introKey}`}
           layoutId="green-ring"
+          layout // opt-in layout ensures Framer uses element box, avoids 1f mismatch
           className="absolute inset-0 pointer-events-none rounded-full"
           initial={firstMount ? { scale: INTRO_START_SCALE, opacity: 0 } : false}
           animate={firstMount ? { scale: 1, opacity: 1 } : {}}
           transition={{
             layout: firstMount ? undefined : { type: "spring", stiffness: 360, damping: 40 },
             scale: firstMount ? { duration: POP_IN_MS / 1000, ease: EASE_CLICK1 } : undefined,
-            opacity: firstMount ? { duration: POP_IN_MS / 1000 * 0.8 } : undefined,
+            opacity: firstMount ? { duration: (POP_IN_MS / 1000) * 0.8 } : undefined,
           }}
           style={{
             "--thick": `${FRAME_THICK}px`,
@@ -437,7 +427,7 @@ const GlassStep = forwardRef(function GlassStep(
 
       <div
         className={[
-          "relative box-border grid place-items-center w-[56px] h-[56px] rounded-full overflow-hidden",
+          "relative box-border grid place-items-center w-[var(--inner)] h-[var(--inner)] rounded-full overflow-hidden",
           "bg-[linear-gradient(180deg,rgba(255,255,255,.12)_0%,rgba(255,255,255,.06)_60%,rgba(255,255,255,.04)_100%)]",
           "backdrop-blur-xl",
           "shadow-[inset_0_1px_0_rgba(255,255,255,.20),inset_0_-10px_20px_rgba(0,0,0,.22),0_10px_24px_rgba(0,0,0,.32)]",
@@ -521,6 +511,6 @@ const GlassStep = forwardRef(function GlassStep(
           <CheckIcon color="#a1a1aa" size={ICON} />
         </motion.div>
       </div>
-    </div>
+    </motion.div>
   );
 });
