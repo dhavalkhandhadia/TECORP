@@ -1,29 +1,39 @@
 import { useEffect, useState } from 'react'
 
+const assetCache = new Map()
+
 export function useAssetCheck(path) {
-  const [exists, setExists] = useState(false)
+  const normalized = path ? (path.startsWith('/') ? path : `/${path}`) : null
+  const [exists, setExists] = useState(() => (normalized ? assetCache.get(normalized) ?? false : false))
 
   useEffect(() => {
-    if (!path) {
+    if (!normalized) {
       setExists(false)
       return undefined
     }
 
-    let cancelled = false
-    const normalized = path.startsWith('/') ? path : `/${path}`
+    if (assetCache.has(normalized)) {
+      setExists(assetCache.get(normalized))
+      return undefined
+    }
 
-    fetch(normalized, { method: 'HEAD', cache: 'no-store' })
+    const controller = new AbortController()
+
+    fetch(normalized, { method: 'HEAD', cache: 'force-cache', signal: controller.signal })
       .then((response) => {
-        if (!cancelled) setExists(response.ok)
+        const isOk = response.ok
+        assetCache.set(normalized, isOk)
+        if (!controller.signal.aborted) setExists(isOk)
       })
       .catch(() => {
-        if (!cancelled) setExists(false)
+        if (!controller.signal.aborted) {
+          assetCache.set(normalized, false)
+          setExists(false)
+        }
       })
 
-    return () => {
-      cancelled = true
-    }
-  }, [path])
+    return () => controller.abort()
+  }, [normalized])
 
   return exists
 }

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion, AnimatePresence, LayoutGroup } from 'framer-motion'
 import IllustrationSlot from '../components/IllustrationSlot.jsx'
 
 const productGroups = [
@@ -104,53 +104,58 @@ function Products() {
         </div>
       </section>
 
-      <section className="border-b border-[#14151E] bg-[#07080C]">
-        <div className="mx-auto grid w-full max-w-[1152px] gap-10 px-5 py-16 md:px-10 lg:px-12">
-          {productGroups.map((group) => (
-            <motion.button
-              key={group.id}
-              id={group.id}
-              type="button"
-              onClick={() => setActiveGroup(group.id)}
-              layoutId={`product-${group.id}`}
-              className="grid gap-6 rounded-[28px] border border-[#14151E] bg-[rgba(10,11,16,0.9)] px-8 py-10 text-left shadow-[0_28px_90px_rgba(0,0,0,0.45)] transition-transform duration-200 hover:-translate-y-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFC628] md:grid-cols-[1fr_auto] md:items-center"
-            >
-              <motion.div layoutId={`product-${group.id}-text`} className="space-y-3">
-                <motion.h3 layoutId={`product-${group.id}-title`} className="text-2xl font-semibold text-[#FFC628]">
-                  {group.title}
-                </motion.h3>
-                <motion.p layoutId={`product-${group.id}-description`} className="text-sm text-[#B7BAC5]">
-                  {group.description}
-                </motion.p>
-              </motion.div>
-              <div className="flex flex-col items-end gap-4 md:pl-10">
-                <motion.div
-                  layoutId={`product-${group.id}-badge-group`}
-                  className="flex flex-wrap justify-end gap-3 text-[0.7rem] uppercase tracking-[0.06em] text-[#A8ACBA]"
-                >
-                  {group.highlights.map((item, index) => (
-                    <motion.span
-                      key={item}
-                      layoutId={`product-${group.id}-highlight-${index}`}
-                      className="rounded-full border border-[#1F2130] px-4 py-2"
-                    >
-                      {item}
-                    </motion.span>
-                  ))}
+      <LayoutGroup>
+        <section className="border-b border-[#14151E] bg-[#07080C]">
+          <div className="mx-auto grid w-full max-w-[1152px] gap-10 px-5 py-16 md:px-10 lg:px-12">
+            {productGroups.map((group) => (
+              <motion.button
+                key={group.id}
+                id={group.id}
+                type="button"
+                onClick={() => setActiveGroup(group.id)}
+                layoutId={`product-${group.id}`}
+                className="grid gap-6 rounded-[28px] border border-[#14151E] bg-[rgba(10,11,16,0.9)] px-8 py-10 text-left shadow-[0_28px_90px_rgba(0,0,0,0.45)] transition-transform duration-200 hover:-translate-y-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFC628] md:grid-cols-[1fr_auto] md:items-center"
+              >
+                <motion.div layoutId={`product-${group.id}-text`} className="space-y-3">
+                  <motion.h3 layoutId={`product-${group.id}-title`} className="text-2xl font-semibold text-[#FFC628]">
+                    {group.title}
+                  </motion.h3>
+                  <motion.p layoutId={`product-${group.id}-description`} className="text-sm text-[#B7BAC5]">
+                    {group.description}
+                  </motion.p>
                 </motion.div>
-                <motion.div layoutId={`product-${group.id}-avatar`} className="h-14 w-14">
-                  <IllustrationSlot
-                    src={`/media/products/${group.id}-avatar.png`}
-                    alt={`${group.title} avatar`}
-                    hint={`Add ${group.title} avatar at public/media/products/${group.id}-avatar.png`}
-                    className="h-full w-full rounded-full border border-dashed border-[#3B3E4B]"
-                  />
-                </motion.div>
-              </div>
-            </motion.button>
-          ))}
-        </div>
-      </section>
+                <div className="flex flex-col items-end gap-4 md:pl-10">
+                  <motion.div
+                    layoutId={`product-${group.id}-badge-group`}
+                    className="flex flex-wrap justify-end gap-3 text-[0.7rem] uppercase tracking-[0.06em] text-[#A8ACBA]"
+                  >
+                    {group.highlights.map((item, index) => (
+                      <motion.span
+                        key={item}
+                        layoutId={`product-${group.id}-highlight-${index}`}
+                        className="rounded-full border border-[#1F2130] px-4 py-2"
+                      >
+                        {item}
+                      </motion.span>
+                    ))}
+                  </motion.div>
+                  <motion.div
+                    layoutId={`product-${group.id}-media`}
+                    className="h-14 w-14 overflow-hidden rounded-full border border-dashed border-[#3B3E4B]"
+                  >
+                    <IllustrationSlot
+                      src={`/media/products/${group.id}-avatar.png`}
+                      alt={`${group.title} avatar`}
+                      hint={`Add ${group.title} avatar at public/media/products/${group.id}-avatar.png`}
+                      className="h-full w-full"
+                      imgClassName="h-full w-full object-cover"
+                    />
+                  </motion.div>
+                </div>
+              </motion.button>
+            ))}
+          </div>
+        </section>
 
       <section className="bg-[linear-gradient(165deg,#151722_0%,#08090f_100%)]">
         <div className="mx-auto flex w-full max-w-[1152px] flex-col gap-6 px-5 py-14 md:px-10 lg:px-12">
@@ -171,87 +176,83 @@ function Products() {
         </div>
       </section>
 
-      <AnimatePresence>
-        {selectedGroup ? (
-          <motion.div
-            key={selectedGroup.id}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(5,6,11,0.78)] px-4 backdrop-blur-sm"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-          >
+        <AnimatePresence initial={false} mode="wait">
+          {selectedGroup ? (
             <motion.div
-              layoutId={`product-${selectedGroup.id}`}
-              className="relative w-full max-w-[720px] space-y-6 rounded-[32px] border border-[#1F2130] bg-[rgba(11,12,18,0.96)] px-8 py-10 text-left shadow-[0_40px_140px_rgba(0,0,0,0.6)]"
-              initial={{ scale: 0.92, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.95, opacity: 0 }}
-              transition={{ duration: 0.25, ease: 'easeOut' }}
+              key={selectedGroup.id}
+              className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(5,6,11,0.78)] px-4 backdrop-blur-sm"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
             >
-              <button
-                type="button"
-                onClick={() => setActiveGroup(null)}
-                className="absolute right-5 top-5 flex h-10 w-10 items-center justify-center rounded-full border border-[#2A2D38] text-lg text-[#8A8FA1] transition-colors duration-200 hover:border-[#FFC628] hover:text-[#FFC628] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFC628]/70"
-                aria-label="Close product details"
+              <motion.div
+                layoutId={`product-${selectedGroup.id}`}
+                className="relative w-full max-w-[720px] space-y-6 rounded-[32px] border border-[#1F2130] bg-[rgba(11,12,18,0.96)] px-8 py-10 text-left shadow-[0_40px_140px_rgba(0,0,0,0.6)]"
+                layout
+                transition={{ type: 'spring', duration: 0.48, bounce: 0.14 }}
               >
-                ×
-              </button>
-              <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between sm:pr-6">
-                <motion.div layoutId={`product-${selectedGroup.id}-text`} className="space-y-3">
-                  <p className="text-[0.7rem] uppercase tracking-[0.08em] text-[#8A8FA1]">Category Insight</p>
-                  <motion.h3 layoutId={`product-${selectedGroup.id}-title`} className="text-3xl font-semibold text-[#FFC628]">
-                    {selectedGroup.title}
-                  </motion.h3>
-                  <motion.p layoutId={`product-${selectedGroup.id}-description`} className="text-sm text-[#B7BAC5]">
-                    {selectedGroup.description}
-                  </motion.p>
-                </motion.div>
-                <motion.div layoutId={`product-${selectedGroup.id}-avatar`} className="h-14 w-14 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setActiveGroup(null)}
+                  className="absolute right-5 top-5 flex h-10 w-10 items-center justify-center rounded-full border border-[#2A2D38] text-lg text-[#8A8FA1] transition-colors duration-200 hover:border-[#FFC628] hover:text-[#FFC628] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFC628]/70"
+                  aria-label="Close product details"
+                >
+                  ×
+                </button>
+                <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between sm:pr-6">
+                  <motion.div layoutId={`product-${selectedGroup.id}-text`} className="space-y-3">
+                    <p className="text-[0.7rem] uppercase tracking-[0.08em] text-[#8A8FA1]">Category Insight</p>
+                    <motion.h3 layoutId={`product-${selectedGroup.id}-title`} className="text-3xl font-semibold text-[#FFC628]">
+                      {selectedGroup.title}
+                    </motion.h3>
+                    <motion.p layoutId={`product-${selectedGroup.id}-description`} className="text-sm text-[#B7BAC5]">
+                      {selectedGroup.description}
+                    </motion.p>
+                  </motion.div>
+                </div>
+                <motion.div
+                  layoutId={`product-${selectedGroup.id}-media`}
+                  className="flex h-[260px] w-full items-center justify-center overflow-hidden rounded-[24px] border border-dashed border-[#3B3E4B] bg-[#0E0F16]"
+                >
                   <IllustrationSlot
-                    src={`/media/products/${selectedGroup.id}-avatar.png`}
-                    alt={`${selectedGroup.title} avatar`}
-                    hint={`Add ${selectedGroup.title} avatar at public/media/products/${selectedGroup.id}-avatar.png`}
-                    className="h-full w-full rounded-full border border-dashed border-[#3B3E4B]"
+                    src={`/media/products/${selectedGroup.id}-carousel.png`}
+                    alt={`${selectedGroup.title} carousel preview`}
+                    hint={`Add ${selectedGroup.title} carousel preview at public/media/products/${selectedGroup.id}-carousel.png`}
+                    className="h-full w-full"
+                    imgClassName="h-full w-full object-cover"
                   />
                 </motion.div>
-              </div>
-              <IllustrationSlot
-                src={`/media/products/${selectedGroup.id}-carousel.png`}
-                alt={`${selectedGroup.title} carousel preview`}
-                hint={`Add ${selectedGroup.title} carousel preview at public/media/products/${selectedGroup.id}-carousel.png`}
-                className="flex h-[220px] w-full items-center justify-center rounded-[24px] border border-dashed border-[#3B3E4B] px-6"
-                imgClassName="rounded-[24px]"
-              />
-              <div className="space-y-3">
-                <p className="text-[0.7rem] uppercase tracking-[0.06em] text-[#8A8FA1]">Highlights</p>
-                <motion.ul
-                  layoutId={`product-${selectedGroup.id}-badge-group`}
-                  className="flex flex-wrap gap-2 text-xs uppercase tracking-[0.08em] text-[#C7CBD9]"
-                >
-                  {selectedGroup.highlights.map((item, index) => (
-                    <motion.li
-                      key={item}
-                      layoutId={`product-${selectedGroup.id}-highlight-${index}`}
-                      className="rounded-full border border-[#2A2D38] px-4 py-2"
-                    >
-                      {item}
-                    </motion.li>
-                  ))}
-                </motion.ul>
-              </div>
-              <div className="flex flex-wrap items-center justify-between gap-4 text-sm text-[#B7BAC5]">
-                <p>Request tailored pricing, alternates, or compliance packs for this range.</p>
-                <Link
-                  to="/quote"
-                  className="inline-flex items-center justify-center rounded-full bg-[#E13730] px-5 py-2 text-[0.72rem] font-semibold uppercase tracking-[0.06em] text-white transition-colors duration-200 hover:bg-[#c72f2a]"
-                >
-                  Request Quote
-                </Link>
-              </div>
+                <div className="space-y-3">
+                  <p className="text-[0.7rem] uppercase tracking-[0.06em] text-[#8A8FA1]">Highlights</p>
+                  <motion.ul
+                    layoutId={`product-${selectedGroup.id}-badge-group`}
+                    className="flex flex-wrap gap-2 text-xs uppercase tracking-[0.08em] text-[#C7CBD9]"
+                  >
+                    {selectedGroup.highlights.map((item, index) => (
+                      <motion.li
+                        key={item}
+                        layoutId={`product-${selectedGroup.id}-highlight-${index}`}
+                        className="rounded-full border border-[#2A2D38] px-4 py-2"
+                      >
+                        {item}
+                      </motion.li>
+                    ))}
+                  </motion.ul>
+                </div>
+                <div className="flex flex-wrap items-center justify-between gap-4 text-sm text-[#B7BAC5]">
+                  <p>Request tailored pricing, alternates, or compliance packs for this range.</p>
+                  <Link
+                    to="/quote"
+                    className="inline-flex items-center justify-center rounded-full bg-[#E13730] px-5 py-2 text-[0.72rem] font-semibold uppercase tracking-[0.06em] text-white transition-colors duration-200 hover:bg-[#c72f2a]"
+                  >
+                    Request Quote
+                  </Link>
+                </div>
+              </motion.div>
             </motion.div>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
+          ) : null}
+        </AnimatePresence>
+      </LayoutGroup>
     </main>
   )
 }

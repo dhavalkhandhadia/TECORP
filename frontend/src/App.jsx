@@ -1,18 +1,19 @@
 import { Routes, Route, NavLink, Outlet, Link, useLocation } from 'react-router-dom'
-import { useEffect, useState } from 'react'
+import { useEffect, useState, lazy, Suspense } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import './index.css'
-import Home from './pages/Home.jsx'
-import Products from './pages/Products.jsx'
-import Industries from './pages/Industries.jsx'
-import About from './pages/About.jsx'
-import Resources from './pages/Resources.jsx'
-import Quote from './pages/Quote.jsx'
-import Privacy from './pages/Privacy.jsx'
-import Terms from './pages/Terms.jsx'
-import Compliance from './pages/Compliance.jsx'
 import useInitialHomeReveal from './hooks/useInitialHomeReveal.js'
+import { preloadAssetsSequentially, preloadList } from './config/preloadAssets.js'
 
+const Home = lazy(() => import('./pages/Home.jsx'))
+const Products = lazy(() => import('./pages/Products.jsx'))
+const Industries = lazy(() => import('./pages/Industries.jsx'))
+const About = lazy(() => import('./pages/About.jsx'))
+const Resources = lazy(() => import('./pages/Resources.jsx'))
+const Quote = lazy(() => import('./pages/Quote.jsx'))
+const Privacy = lazy(() => import('./pages/Privacy.jsx'))
+const Terms = lazy(() => import('./pages/Terms.jsx'))
+const Compliance = lazy(() => import('./pages/Compliance.jsx'))
 const navLinks = [
   { label: 'Home', to: '/' },
   { label: 'Products', to: '/products' },
@@ -65,6 +66,9 @@ const headerRevealVariants = {
   visible: { opacity: 1, transition: { duration: 0.45, ease: 'easeOut' } },
 }
 
+const appBackgroundGradient =
+  'radial-gradient(circle at top left, rgba(255,198,40,0.22), transparent 58%), radial-gradient(circle at 70% 15%, rgba(225,55,48,0.25), transparent 65%), linear-gradient(160deg, #161820 0%, #090A0E 100%)'
+
 function Layout() {
   const location = useLocation()
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -101,10 +105,7 @@ function Layout() {
 
   const headerStyle = isHomeRoute && revealStage === 0 ? { pointerEvents: 'none' } : undefined
 
-  const pageBackground = {
-    background:
-      'radial-gradient(circle at top left, rgba(255,198,40,0.22), transparent 58%), radial-gradient(circle at 70% 15%, rgba(225,55,48,0.25), transparent 65%), linear-gradient(160deg, #161820 0%, #090A0E 100%)',
-  }
+  const pageBackground = { background: appBackgroundGradient }
 
   return (
     <div className="flex min-h-screen flex-col bg-[#07080C] text-[#F5F6FA]" style={pageBackground}>
@@ -326,6 +327,18 @@ function Layout() {
 }
 
 function App() {
+  useEffect(() => {
+    preloadAssetsSequentially(preloadList)
+  }, [])
+
+  return (
+    <Suspense fallback={null}>
+      <AppRoutes />
+    </Suspense>
+  )
+}
+
+function AppRoutes() {
   return (
     <Routes>
       <Route element={<Layout />}>

@@ -7,6 +7,7 @@ const defaultConfig = {
   initialDelay: 820, // ms before header + headline reveal
   stageDurations: [560, 520, 480, 460], // ms each stage animation roughly lasts (stages 1-4)
   stagePauses: [360, 240, 210, 180], // pause after each stage completes before the next begins
+  deferUntilActive: false, // when true, do not advance until isActive flips to true
 }
 
 /**
@@ -20,9 +21,9 @@ const defaultConfig = {
 */
 export default function useInitialHomeReveal(isActive = true, config = defaultConfig) {
   const mergedConfig = { ...defaultConfig, ...config }
-  const { initialDelay, stageDurations, stagePauses } = mergedConfig
+  const { initialDelay, stageDurations, stagePauses, deferUntilActive } = mergedConfig
   const finalStage = 5
-  const [stage, setStage] = useState(() => (!isActive || hasCompletedInitialReveal ? finalStage : 0))
+  const [stage, setStage] = useState(() => (hasCompletedInitialReveal ? finalStage : 0))
   const timeoutsRef = useRef([])
   const hasScheduledRef = useRef(false)
 
@@ -34,10 +35,12 @@ export default function useInitialHomeReveal(isActive = true, config = defaultCo
 
   useEffect(() => {
     if (!isActive) {
-      timeoutsRef.current.forEach(clearTimeout)
-      timeoutsRef.current = []
-      hasScheduledRef.current = false
-      setStage(finalStage)
+      if (!deferUntilActive) {
+        timeoutsRef.current.forEach(clearTimeout)
+        timeoutsRef.current = []
+        hasScheduledRef.current = false
+        setStage(finalStage)
+      }
       return
     }
 
@@ -83,7 +86,7 @@ export default function useInitialHomeReveal(isActive = true, config = defaultCo
       timeoutsRef.current = []
       hasScheduledRef.current = false
     }
-  }, [isActive, initialDelay, stageDurations, stagePauses])
+  }, [isActive, initialDelay, stageDurations, stagePauses, deferUntilActive])
 
   return {
     stage,
