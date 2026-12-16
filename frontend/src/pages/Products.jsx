@@ -1,9 +1,17 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence, LayoutGroup } from 'framer-motion'
 import IllustrationSlot from '../components/IllustrationSlot.jsx'
 
+import { productLines } from '../config/products'
+
 const productGroups = [
+  {
+    id: 'piping',
+    title: 'Electrical piping',
+    description: 'Conduits, fittings and supports for industrial cable runs. Share the diameter, material and site requirements for your installation.',
+    highlights: ['Conduits', 'Fittings', 'Supports'],
+  },
   {
     id: 'cables',
     title: 'Cables & Wiring Assemblies',
@@ -36,6 +44,12 @@ const productGroups = [
 
 function Products() {
   const [activeGroup, setActiveGroup] = useState(null)
+
+  const { hash } = useLocation()
+  useEffect(() => {
+    const group = productGroups.find(({ id }) => hash === '#' + id)
+    if (group) document.getElementById(group.id)?.scrollIntoView()
+  }, [hash])
 
   const selectedGroup = productGroups.find((group) => group.id === activeGroup) ?? null
 
@@ -73,7 +87,6 @@ function Products() {
             <IllustrationSlot
               src="/media/products-hero1.png"
               alt="Products hero illustration"
-              hint="Add products hero illustration at public/media/products-hero.png"
               className="h-[320px] w-full max-w-[430px]  rounded-[32px] px-6"
               imgClassName="scale-110 lg:scale-[1.8]"
             />
@@ -86,10 +99,9 @@ function Products() {
           <IllustrationSlot
             src="/media/products-secondary.png"
             alt="Products secondary illustration"
-            hint="Add secondary product illustration at public/media/products-secondary.png"
             className="flex h-full items-center justify-center rounded-[32px]  px-6 py-10 text-sm"
           />
-          <div className="space-y-4 scale-[1.25] flex flex-col justify-center rounded-[28px]  p-8 ">
+          <div className="space-y-4 flex flex-col justify-center rounded-[28px]  p-8 ">
             <h2 className="text-xl font-semibold text-[#FFC628]">Need a consolidated product pack?</h2>
             <p className="text-sm text-[#B7BAC5]">
               Send us your bill of materials for a rapid availability check and region-specific compliance validations.
@@ -114,7 +126,7 @@ function Products() {
                 type="button"
                 onClick={() => setActiveGroup(group.id)}
                 layoutId={`product-${group.id}`}
-                className="grid gap-6 rounded-[28px] border border-[#14151E] bg-[rgba(10,11,16,0.9)] px-8 py-10 text-left shadow-[0_28px_90px_rgba(0,0,0,0.45)] transition-transform duration-200 hover:-translate-y-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFC628] md:grid-cols-[1fr_auto] md:items-center"
+                className="grid scroll-mt-24 target:border-[#ffc628] gap-6 rounded-[28px] border border-[#14151E] bg-[rgba(10,11,16,0.9)] px-8 py-10 text-left shadow-[0_28px_90px_rgba(0,0,0,0.45)] transition-transform duration-200 hover:-translate-y-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFC628] md:grid-cols-[1fr_auto] md:items-center"
               >
                 <motion.div layoutId={`product-${group.id}-text`} className="space-y-3">
                   <motion.h3 layoutId={`product-${group.id}-title`} className="text-2xl font-semibold text-[#FFC628]">
@@ -141,14 +153,13 @@ function Products() {
                   </motion.div>
                   <motion.div
                     layoutId={`product-${group.id}-media`}
-                    className="h-14 w-14 overflow-hidden rounded-full border border-dashed border-[#3B3E4B]"
+                    className="h-14 w-14 overflow-hidden rounded-full border border-white/10"
                   >
                     <IllustrationSlot
-                      src={`/media/products/${group.id}-avatar.png`}
+                      src={`/media/${productLines.find(line => line.id === group.id).image}.webp`}
                       alt={`${group.title} avatar`}
-                      hint={`Add ${group.title} avatar at public/media/products/${group.id}-avatar.png`}
-                      className="h-full w-full"
-                      imgClassName="h-full w-full object-cover"
+                      className="h-full w-full p-2"
+                      imgClassName="h-full w-full object-contain"
                     />
                   </motion.div>
                 </div>
@@ -212,14 +223,13 @@ function Products() {
                 </div>
                 <motion.div
                   layoutId={`product-${selectedGroup.id}-media`}
-                  className="flex h-[260px] w-full items-center justify-center overflow-hidden rounded-[24px] border border-dashed border-[#3B3E4B] bg-[#0E0F16]"
+                  className="flex h-[260px] w-full items-center justify-center overflow-hidden rounded-[24px] border border-white/10 bg-[#0E0F16]"
                 >
                   <IllustrationSlot
-                    src={`/media/products/${selectedGroup.id}-carousel.png`}
+                    src={`/media/${productLines.find(line => line.id === selectedGroup.id).image}.webp`}
                     alt={`${selectedGroup.title} carousel preview`}
-                    hint={`Add ${selectedGroup.title} carousel preview at public/media/products/${selectedGroup.id}-carousel.png`}
-                    className="h-full w-full"
-                    imgClassName="h-full w-full object-cover"
+                    className="h-full w-full p-2"
+                    imgClassName="h-full w-full object-contain"
                   />
                 </motion.div>
                 <div className="space-y-3">

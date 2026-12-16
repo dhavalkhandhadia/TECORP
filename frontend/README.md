@@ -14,3 +14,7 @@ The React Compiler is not enabled on this template because of its impact on dev 
 ## Expanding the ESLint configuration
 
 If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+
+## Sourcing globe imagery
+
+The globe uses [Blue Marble topography](https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography/), [Blue Marble cloud imagery](https://science.nasa.gov/blogs/earth-matters/2011/10/06/crafting-the-blue-marble/) and [Black Marble night lights](https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/) from NASA. The land mask uses [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) data. The routes and lighting are illustrative.

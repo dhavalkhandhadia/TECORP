@@ -1,0 +1,325 @@
+.lifecycle {
+  --glow: #0e635a;
+}
+.sourcing .reel,
+.sourcing .inspection {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 224px;
+  isolation: isolate;
+  user-select: none;
+}
+.reel-scene {
+  position: relative;
+  width: min(98%, 340px);
+  aspect-ratio: 340/226;
+  container-type: inline-size;
+  pointer-events: none;
+  transition: transform 0.52s var(--ease);
+}
+.reel-scene:before {
+  content: '';
+  position: absolute;
+  left: 5%;
+  bottom: 4%;
+  width: 77%;
+  height: 8%;
+  background: #000a;
+  filter: blur(9px);
+  border-radius: 50%;
+}
+.reel-scene img {
+  position: absolute;
+  width: 67%;
+  left: 2.5%;
+  top: 3%;
+  filter: drop-shadow(1px 6px 3px #0006);
+}
+.twine {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  filter: drop-shadow(0 2px 2px #10362540);
+}
+.tag-shadow {
+  display: block;
+  position: absolute;
+  left: 53%;
+  top: 15%;
+  width: 40%;
+  filter: drop-shadow(-2px 10px 7px #0006);
+  transform-origin: 13.25% 11.9%;
+}
+.batch-tag {
+  display: block;
+  background: linear-gradient(125deg, #fffef5, #f9f7e9);
+  border-radius: 3.4cqw;
+  overflow: hidden;
+  text-align: left;
+  color: #163c31;
+  box-shadow: inset 0 0 0 1px #fff8;
+}
+.tag-head {
+  display: flex;
+  align-items: center;
+  gap: 2cqw;
+  padding: 3cqw 3cqw;
+  font:
+    800 4.6cqw 'Geist',
+    sans-serif;
+  color: white;
+  background: linear-gradient(110deg, #068273, #00514d);
+}
+.tag-head i {
+  width: 4.6cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #15463e;
+  box-shadow: inset 0 1px 3px #131e1d;
+  border: 0.86cqw solid #ffcc63;
+}
+.tag-head small {
+  margin-left: auto;
+  opacity: 0.94;
+  font-size: 2.9cqw;
+  font-weight: 550;
+}
+.ticket-body {
+  display: block;
+  padding: 3.2cqw 3.6cqw 4cqw;
+  animation: print-label 0.52s var(--ease);
+}
+@keyframes print-label {
+  from {
+    opacity: 0;
+    translate: 0 -12%;
+  }
+}
+.ticket-body small {
+  display: block;
+  font:
+    550 3.3cqw/1.25 'DM Sans',
+    sans-serif;
+}
+.ticket-body strong {
+  display: block;
+  font:
+    700 6.45cqw/1.4 'Geist',
+    sans-serif;
+  letter-spacing: -0.04em;
+}
+.barcode {
+  display: block;
+  height: 8cqw;
+  margin: 1.3cqw 0 3cqw;
+  background: repeating-linear-gradient(
+    90deg,
+    #2f574e 0 0.5cqw,
+    transparent 0.5cqw 1cqw,
+    #2f574e 1cqw 2cqw,
+    transparent 2cqw 2.5cqw,
+    #2f574e 2.5cqw 2.8cqw,
+    transparent 2.8cqw 3.7cqw,
+    #2f574e 3.7cqw 4.1cqw,
+    transparent 4.1cqw 4.6cqw
+  );
+  position: relative;
+}
+.barcode span {
+  position: absolute;
+  inset: -12% -6% auto;
+  height: 2px;
+  background: #30ffa2;
+  box-shadow: 0 0 8px 2px #13f284;
+  animation: scan-tag 4.8s ease-in-out infinite;
+  opacity: 0;
+}
+@keyframes scan-tag {
+  0% {
+    top: -20%;
+    opacity: 0;
+  }
+  10%,
+  30% {
+    opacity: 1;
+  }
+  37% {
+    top: 110%;
+    opacity: 0;
+  }
+  100% {
+    top: 110%;
+    opacity: 0;
+  }
+}
+.tag-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding-top: 2.6cqw;
+  border-top: 1px dashed #85978a;
+  font:
+    600 3.15cqw 'Geist',
+    sans-serif;
+}
+.sourcing .reel {
+  touch-action: pan-y;
+  cursor: grab;
+}
+.sourcing .reel:active {
+  cursor: grabbing;
+}
+.reel:hover .reel-scene {
+  transform: scale(1.018) translateY(-3px);
+}
+.twine {
+  z-index: 1;
+}
+.record-track {
+  position: relative;
+  display: flex;
+  isolation: isolate;
+  justify-content: space-between;
+  margin: 0 var(--pad) var(--pad);
+  height: 48px;
+  touch-action: pan-y;
+  user-select: none;
+}
+.record-track:before,
+.record-track:after {
+  content: '';
+  height: 2px;
+  position: absolute;
+  left: 16.667%;
+  width: 66.66%;
+  background: #55555a;
+  top: 14px;
+  z-index: -1;
+}
+.record-track:after {
+  background: var(--amber);
+  box-shadow: 0 0 6px #ffad285c;
+  scale: calc(var(--scrub, var(--choice)) * 0.5) 1;
+  transform-origin: left;
+  transition: scale 0.55s var(--ease);
+}
+.record-track button {
+  flex: 1;
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+  font:
+    600 12px 'DM Sans',
+    sans-serif;
+  color: #d1d0d8;
+}
+.record-track button span {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  background: var(--key-face);
+  border-radius: 50%;
+  box-shadow:
+    var(--key-shadow),
+    0 0 0 2px #101012;
+  transition:
+    color 0.2s,
+    scale 0.33s var(--ease),
+    box-shadow 0.3s;
+}
+.record-track button[data-past='true'] span {
+  background: linear-gradient(#ffda67, var(--amber));
+  color: #251700;
+}
+.record-track button[aria-pressed='true'] span {
+  box-shadow:
+    var(--key-shadow),
+    0 0 0 2px #101012,
+    0 0 0 3px var(--amber),
+    0 0 12px #ffaf2859;
+}
+.record-track button[aria-pressed='true'] {
+  color: var(--amber);
+}
+.record-track button:hover span {
+  scale: 1.1;
+}
+.compliance {
+  --glow: #29467d;
+}
+.inspection {
+  cursor: zoom-in;
+  touch-action: pan-y;
+}
+.desk {
+  width: min(63%, 208px);
+  aspect-ratio: 236/212;
+  position: absolute;
+  top: 51%;
+  left: 50%;
+  translate: -50% -50%;
+  pointer-events: none;
+  rotate: 5deg;
+  transition: rotate 0.55s var(--ease);
+}
+.back-sheet {
+  position: absolute;
+  inset: 8% 1% 10%;
+  rotate: -16deg;
+  translate: -12% 2%;
+  background:
+    linear-gradient(#f9fbff 9%, transparent 9% 10%, #f9fbff 10% 16%, transparent 16% 17%, #f9fbff 17%),
+    #dddef7;
+  box-shadow:
+    1px 5px 11px #0006,
+    inset 0 0 0 1px #fff;
+  border-radius: 12px;
+  transition: transform 0.58s var(--ease);
+}
+.back-sheet.second {
+  rotate: 9deg;
+  translate: 12% -1%;
+  background: #f5faff;
+}
+.report {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  width: 100%;
+  filter: drop-shadow(1px 5px 7px #10214e66);
+}
+.report-page {
+  animation: next-report 0.4s var(--ease);
+}
+@keyframes next-report {
+  from {
+    opacity: 0.6;
+    transform: translateY(22px) rotate(-4deg);
+  }
+}
+.loupe {
+  filter: drop-shadow(2px 6px 4px #304a8d55);
+}
+.inspection:hover .desk,
+.inspection:focus-visible .desk {
+  rotate: 0deg;
+}
+.inspection:hover .back-sheet {
+  transform: translate(-5%, 2%) rotate(-5deg);
+}
+.inspection:hover .second {
+  transform: translate(7%, 2%) rotate(5deg);
+}
+.compliance .choices button {
+  font-size: 12px;
+}
+.sourcing :is(.inspection, .reel):focus-visible {
+  outline-offset: -6px;
+}
+.ticket-body strong {
+  color: inherit;
+}

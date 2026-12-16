@@ -10,13 +10,10 @@ export const preloadList = [
   '/media/marquee-safety.png',
   '/media/marquee-piping.png',
   '/media/marquee-sourcing.png',
-  '/media/hero-industrial-kit.png',
-  '/media/lifecycle-traceability.jpg',
 ]
 
 export async function preloadAssetsSequentially(list = preloadList) {
   for (const src of list) {
-    // eslint-disable-next-line no-await-in-loop
     await loadSingle(src)
   }
 }

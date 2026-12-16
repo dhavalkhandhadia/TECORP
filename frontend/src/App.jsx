@@ -77,8 +77,8 @@ function Layout() {
   const { stage: revealStage } = useInitialHomeReveal(isHomeRoute)
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'auto' })
-  }, [location.pathname])
+    if (!location.hash) window.scrollTo({ top: 0, behavior: 'auto' })
+  }, [location.pathname, location.hash])
 
   useEffect(() => {
     setMobileOpen(false)

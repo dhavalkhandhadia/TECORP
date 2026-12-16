@@ -10,7 +10,7 @@ function IllustrationSlot({
   fallbackSrc,
 }) {
   const primaryAvailable = useAssetCheck(src)
-  const fallbackAvailable = fallbackSrc ? useAssetCheck(fallbackSrc) : false
+  const fallbackAvailable = useAssetCheck(fallbackSrc)
   const displaySrc = primaryAvailable ? src : fallbackAvailable ? fallbackSrc : null
   const fitClass = objectFit === 'cover' ? 'object-cover' : 'object-contain'
 

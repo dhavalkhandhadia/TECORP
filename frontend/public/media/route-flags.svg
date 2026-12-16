@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="896" height="128" viewBox="0 0 896 128">
+  <!-- One square per pin, in route order, with India at the end. -->
+  <defs>
+    <path id="star" fill="#fff" d="M0-10 2.5-3.4 9.5-3.1 4 1.3 5.9 8.1 0 4.2-5.9 8.1-4 1.3-9.5-3.1-2.5-3.4Z"/>
+    <path id="seven" fill="#fff" d="M0-10 2-4 7.8-6.2 4.4-1 9.7 2.2 3.5 2.8 4.3 9 0 4.5-4.3 9-3.5 2.8-9.7 2.2-4.4-1-7.8-6.2-2-4Z"/>
+    <path id="spokes" stroke="#08208b" stroke-width="1.35" d="M-17 0h34M0-17v34M-12-12l24 24m0-24-24 24"/>
+  </defs>
+  <path fill="#101015" d="M0 0h128v44H0z"/>
+  <path fill="#ee1423" d="M0 43h128v43H0z"/>
+  <path fill="#ffce00" d="M0 85h128v43H0z"/>
+  <g transform="translate(128)">
+    <path fill="white" d="M0 0h128v128H0z"/>
+    <path fill="#f4223b" d="M0 0h128v64H0z"/>
+    <path fill="white" d="M61 11a24 24 0 1 0 0 46 23 23 0 0 1 0-46"/>
+    <g transform="translate(68 34) scale(.58)">
+      <use href="#star" y="-22"/><use href="#star" x="-21" y="-6"/><use href="#star" x="21" y="-6"/><use href="#star" x="-13" y="18"/><use href="#star" x="13" y="18"/>
+    </g>
+  </g>
+  <path fill="white" d="M256 0h128v128H256z"/>
+  <circle fill="#ce0035" cx="320" cy="64" r="34"/>
+  <g transform="translate(384)">
+    <path fill="#090a0d" d="M0 0h128v128H0z"/>
+    <path fill="white" d="M0 0h128v85H0z"/>
+    <path fill="#009457" d="M0 0h128v43H0z"/>
+    <path fill="#f42623" d="M0 0h39v128H0z"/>
+  </g>
+  <g transform="translate(512)">
+    <path fill="#062576" d="M0 0h128v128H0z"/>
+    <svg width="67" height="61">
+      <path stroke="white" stroke-width="13" d="M0 4l67 57M0 61 67 4"/>
+      <path stroke="#e71636" stroke-width="5" d="M0 4l67 57M0 61 67 4"/>
+      <path stroke="white" stroke-width="20" d="M0 33h67M36 0v61"/>
+      <path stroke="#e71636" stroke-width="11" d="M0 33h67M36 0v61"/>
+    </svg>
+    <use href="#seven" transform="translate(36 86) scale(1.62)"/>
+    <use href="#seven" x="93" y="33"/><use href="#seven" x="76" y="64"/>
+    <use href="#seven" x="113" y="58"/><use href="#seven" x="93" y="98"/>
+    <use href="#star" transform="translate(99 73) scale(.56)"/>
+  </g>
+  <g transform="translate(640)">
+    <path fill="#092e9c" d="M0 0h128v128H0z"/>
+    <path fill="#ef3426" d="M0 0h128v64H0z"/>
+    <path stroke="#fff" stroke-width="45" fill="none" d="M-6 5 68 64h60M68 64-6 123"/>
+    <path stroke="#008553" stroke-width="28" fill="none" d="M-6 5 68 64h60M68 64-6 123"/>
+    <path stroke="#ffbd29" stroke-width="8" d="M-5 24 44 64-5 104"/>
+  </g>
+  <g transform="translate(768)">
+    <path fill="#13923d" d="M0 0h128v128H0z"/>
+    <path fill="white" d="M0 0h128v85H0z"/>
+    <path fill="#ff902f" d="M0 0h128v43H0z"/>
+    <g transform="translate(64 64)">
+      <circle r="17" fill="none" stroke="#08208b" stroke-width="3.3"/>
+      <circle r="5" fill="#08208b"/>
+      <use href="#spokes"/><use href="#spokes" transform="rotate(15)"/><use href="#spokes" transform="rotate(30)"/>
+    </g>
+  </g>
+</svg>

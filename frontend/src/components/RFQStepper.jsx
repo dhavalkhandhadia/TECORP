@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { motion, useAnimate, stagger } from "framer-motion";
+import { motion, useAnimate } from "framer-motion";
 
 /**
  * RFQStepper
@@ -128,7 +128,7 @@ export default function RFQStepper() {
     return () => {
       cancelled = true;
     };
-  }, []); // run once
+  }, [animate]);
 
   return (
     <div
@@ -181,7 +181,7 @@ export default function RFQStepper() {
 /* ---------- Step Circle ---------- */
 
 const StepCircle = ReactForward((props, ref) => {
-  const { index, label, status, active, children } = props;
+  const { index, label, status, children } = props;
   return (
     <div className="flex flex-col items-center gap-2" ref={ref}>
       <div className="relative">
@@ -252,7 +252,6 @@ const StepCircle = ReactForward((props, ref) => {
 // tiny helper to forward refs without importing forwardRef name clash
 function ReactForward(render) {
   return (Object.assign((props, ref) => render({ ...props }, ref), { displayName: "Forwarded" }),
-  // eslint-disable-next-line no-undef
   (props, ref) => render(props, ref));
 }
 
