@@ -1,0 +1,7 @@
+.site-note { max-width: 800px; padding-bottom: 90px; }
+.site-note .intro { padding-bottom: 38px; }
+.site-note section { border-top: 1px solid var(--edge); padding-block: 27px 31px; }
+.site-note section h2 { font: 590 clamp(22px, 2.1vw, 26px)/1.2 var(--font); letter-spacing: -.035em; }
+.site-note section p { color: var(--subtle); margin-top: 12px; max-width: 700px; line-height: 1.65; font-size: clamp(16px, 1.4vw, 17px); }
+.site-note .page-next { margin-top: 0; }
+.site-note .text-link { color: var(--gold); }

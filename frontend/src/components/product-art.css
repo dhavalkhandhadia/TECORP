@@ -1,0 +1,17 @@
+.family-art {
+  position: relative;
+  width: auto;
+  height: 100%;
+  aspect-ratio: 1;
+  display: block;
+  pointer-events: none;
+}
+.family-art :is(svg,img) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform .45s cubic-bezier(.22,1.35,.38,1);
+}
+.family-art:not(:has(img)) svg { display: none; }

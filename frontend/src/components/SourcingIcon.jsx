@@ -1,4 +1,6 @@
 const paths = {
+  download: 'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+  copy: 'M10 8h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2ZM15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1',
   open: 'M5 19 19 5M6 5h13v13',
   focus: 'M3 8V4h5M16 4h5v4M3 16v4h5M16 20h5v-4M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0',
   chevron: 'm9 5 7 7-7 7',
@@ -21,6 +23,7 @@ const paths = {
   stamp: 'M16 9a4 4 0 1 0-8 0l1 5H5v4h14v-4h-4zM6 21h12',
   chart: 'M4 4v16h16m-12-4V9m5 7V5m5 11v-4',
   plus: 'M4 12h16M12 4v16',
+  minus: 'M4 12h16',
 }
 
 export default function Icon({ name, size = 20 }) {

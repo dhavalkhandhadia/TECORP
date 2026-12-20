@@ -1,0 +1,154 @@
+html:has(.product-dialog[open]) {
+  overflow: hidden;
+  overscroll-behavior: none;
+  scrollbar-gutter: stable;
+}
+.product-dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  border: 0;
+  color: #f8f8fa;
+  background: transparent;
+  overflow: hidden;
+}
+.product-dialog[open] {
+  display: grid;
+  place-items: center;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+}
+.product-dialog::backdrop { background: transparent; }
+.product-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: #020307c9;
+  opacity: 0;
+}
+.product-sheet {
+  --gutter: clamp(18px, 4vw, 32px);
+  isolation: isolate;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 630px);
+  max-height: 100%;
+  min-height: 0;
+}
+.product-surface {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 28px;
+  background: linear-gradient(150deg, #232427, #121316 76%);
+  box-shadow: inset 0 1px 1px #ffffff24, inset 0 0 0 1px #ffffff10, 0 28px 90px -32px #000c;
+}
+.product-dismiss {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(#454549, #262629);
+  box-shadow: inset 0 1px 1px #fff4, 0 2px 5px #0008;
+  transition: scale 140ms ease, color 140ms ease;
+}
+.product-dismiss:hover { color: #ffbe41; }
+.product-dismiss:active, .product-actions a:active { scale: .96; }
+.product-dialog :focus-visible { outline: 2px solid #ffcd62; outline-offset: 3px; }
+.product-dialog:not([data-keyboard]) .product-dismiss:focus { outline: none; }
+.product-stage-slot {
+  position: relative;
+  margin: 22px 60px 12px;
+  height: clamp(112px, 29vh, 248px);
+  height: clamp(112px, 29dvh, 248px);
+  flex: none;
+}
+.product-art {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  width: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+.product-art .family-art { max-width: 100%; max-height: 100%; width: min(100%, clamp(112px, 29dvh, 248px)); height: auto; filter: drop-shadow(0 12px 10px #0005); }
+.product-info {
+  position: relative;
+  overscroll-behavior: contain;
+  overflow: auto;
+  padding: 10px var(--gutter) 22px;
+}
+.product-info h2 {
+  font: 600 clamp(23px, 3.6vw, 32px)/1.12 'Geist', sans-serif;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+.product-info p { margin-top: 12px; font-size: 15px; color: #ceced2; line-height: 1.48; }
+.product-info h3 { margin-top: 18px; font-size: 14px; font-weight: 550; }
+.product-info ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 9px;
+}
+.product-info li {
+  border-radius: 9px;
+  background: #ffffff0b;
+  box-shadow: inset 0 0 0 1px #ffffff12;
+  padding: 6px 10px;
+  color: #dddde1;
+  font-size: 13px;
+}
+.product-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: none;
+  gap: 16px;
+  padding: 18px var(--gutter);
+  box-shadow: 0 -1px #ffffff12;
+  font-size: 14px;
+  color: #bcbcc2;
+}
+.product-actions a {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 46px;
+  padding: 0 19px;
+  border-radius: 999px;
+  background: linear-gradient(#ffcf46, #ffb829);
+  color: #211708;
+  font-weight: 700;
+  box-shadow: inset 0 1px #fff8, 0 2px 4px #0003;
+  transition: scale 160ms ease;
+}
+.product-actions a svg { transition: translate 200ms ease; }
+.product-actions a:hover svg { translate: 3px; }
+@media (max-width: 530px) {
+  .product-actions span { display: none; }
+  .product-actions a { width: 100%; }
+  .product-info { padding-bottom: 16px; }
+}
+@media (max-height: 500px) {
+  .product-art .family-art { width: 20dvh; }
+  .product-stage-slot { height: 20dvh; margin-block: 10px 0; }
+  .product-actions { padding-block: 10px; }
+  .product-info h2 { font-size: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .product-dialog * { transition: none !important; }
+}

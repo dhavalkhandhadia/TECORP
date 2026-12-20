@@ -1,359 +1,278 @@
+import { lazySection } from './lazySection'
+import { Suspense, useLayoutEffect, useRef, useState } from 'react'
 import { Routes, Route, NavLink, Outlet, Link, useLocation } from 'react-router-dom'
-import { useEffect, useState, lazy, Suspense } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
-import './index.css'
-import useInitialHomeReveal from './hooks/useInitialHomeReveal.js'
-import { preloadAssetsSequentially, preloadList } from './config/preloadAssets.js'
+import { MotionConfig, motion } from 'framer-motion'
+import Icon from './components/SourcingIcon'
+import MediaImage from './components/MediaImage'
+import LoadBoundary from './components/LoadBoundary'
+import { address, businessName, salesEmail } from './config/contact'
 
-const Home = lazy(() => import('./pages/Home.jsx'))
-const Products = lazy(() => import('./pages/Products.jsx'))
-const Industries = lazy(() => import('./pages/Industries.jsx'))
-const About = lazy(() => import('./pages/About.jsx'))
-const Resources = lazy(() => import('./pages/Resources.jsx'))
-const Quote = lazy(() => import('./pages/Quote.jsx'))
-const Privacy = lazy(() => import('./pages/Privacy.jsx'))
-const Terms = lazy(() => import('./pages/Terms.jsx'))
-const Compliance = lazy(() => import('./pages/Compliance.jsx'))
-const navLinks = [
-  { label: 'Home', to: '/' },
-  { label: 'Products', to: '/products' },
-  { label: 'Industries', to: '/industries' },
-  { label: 'About', to: '/about' },
-  { label: 'Resources', to: '/resources' },
+import Home from './pages/Home.jsx'
+const Products = lazySection('Products', () => import('./pages/Products.jsx'))
+const Industries = lazySection('Industries', () => import('./pages/Industries.jsx'))
+const About = lazySection('About', () => import('./pages/About.jsx'))
+const Resources = lazySection('Resources', () => import('./pages/Resources.jsx'))
+const Quote = lazySection('Quote', () => import('./pages/Quote.jsx'))
+const Privacy = lazySection('Privacy', () => import('./pages/Privacy.jsx'))
+const Terms = lazySection('Terms', () => import('./pages/Terms.jsx'))
+const Compliance = lazySection('Compliance', () => import('./pages/Compliance.jsx'))
+
+const nav = [
+  ['/', 'Home'],
+  ['/products', 'Products'],
+  ['/industries', 'Industries'],
+  ['/about', 'About'],
+  ['/resources', 'Resources'],
+]
+const info = [
+  ['/quote', 'Get a quote'],
+  ['/compliance', 'Documentation'],
+  ['/privacy', 'Privacy'],
+  ['/terms', 'Terms'],
 ]
 
-const footerColumns = [
-  {
-    title: 'Solutions',
-    links: [
-      { label: 'Cables & Wiring', to: '/products#cables' },
-      { label: 'Earthing Systems', to: '/products#earthing' },
-      { label: 'Automation', to: '/products#automation' },
-      { label: 'Safety & Compliance', to: '/products#safety' },
-    ],
-  },
-  {
-    title: 'Company',
-    links: [
-      { label: 'About TEC', to: '/about' },
-      { label: 'Leadership', to: '/about#leadership' },
-      { label: 'Case Studies', to: '/resources#case-studies' },
-      { label: 'Careers', to: '/about#careers' },
-    ],
-  },
-  {
-    title: 'Support',
-    links: [
-      { label: 'Request a Quote', to: '/quote' },
-      { label: 'Compliance Docs', to: '/resources#compliance' },
-      { label: 'FAQs', to: '/resources#faqs' },
-      { label: 'Contact', to: '/quote#contact' },
-    ],
-  },
-]
-
-const navHighlightTransition = {
-  type: 'spring',
-  stiffness: 420,
-  damping: 34,
-  mass: 0.7,
+function Brand({ onClick }) {
+  return (
+    <Link className="brand" to="/" onClick={onClick}>
+      <MediaImage src="/tec.svg" width="39" height="39" alt="" />
+      <span>
+        Thakkar Engineering <strong>Corporation</strong>
+      </span>
+    </Link>
+  )
 }
 
-const mobileOverlayTransition = { duration: 0.35, ease: 'easeInOut' }
-const mobileSheetTransition = { duration: 0.35, ease: 'easeOut' }
-const headerRevealVariants = {
-  hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { duration: 0.45, ease: 'easeOut' } },
-}
-
-const appBackgroundGradient =
-  'radial-gradient(circle at top left, rgba(255,198,40,0.22), transparent 58%), radial-gradient(circle at 70% 15%, rgba(225,55,48,0.25), transparent 65%), linear-gradient(160deg, #161820 0%, #090A0E 100%)'
-
-function Layout() {
+function Header({ hasSelection }) {
+  const menu = useRef(null)
+  const close = () => menu.current?.close()
   const location = useLocation()
-  const [mobileOpen, setMobileOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
-  const isHomeRoute = location.pathname === '/'
-  const { stage: revealStage } = useInitialHomeReveal(isHomeRoute)
-
-  useEffect(() => {
-    if (!location.hash) window.scrollTo({ top: 0, behavior: 'auto' })
-  }, [location.pathname, location.hash])
-
-  useEffect(() => {
-    setMobileOpen(false)
+  const [atTop, setAtTop] = useState(() => window.scrollY < 18)
+  useLayoutEffect(() => {
+    if (location.pathname !== '/') return
+    const check = () => setAtTop(window.scrollY < 18)
+    check()
+    window.addEventListener('scroll', check, { passive: true })
+    return () => window.removeEventListener('scroll', check)
   }, [location.pathname])
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 32)
-    }
-
-    handleScroll()
-    window.addEventListener('scroll', handleScroll, { passive: true })
-
-    return () => window.removeEventListener('scroll', handleScroll)
+  useLayoutEffect(() => {
+    close()
+  }, [location.key])
+  useLayoutEffect(() => {
+    const desktop = matchMedia('(min-width: 940px)')
+    desktop.addEventListener('change', close)
+    return () => desktop.removeEventListener('change', close)
   }, [])
 
-  const handleMobileNavClick = () => setMobileOpen(false)
-
-  const headerClasses = `sticky top-0 z-50 transition-[background-color,backdrop-filter,box-shadow,border-color] duration-500 ${
-    scrolled
-      ? 'border-b border-white/10 bg-[rgba(10,12,20,0.72)] backdrop-blur-xl shadow-[0_18px_65px_rgba(0,0,0,0.45)]'
-      : 'border-b border-transparent bg-transparent backdrop-blur-none shadow-none'
-  }`
-
-  const headerStyle = isHomeRoute && revealStage === 0 ? { pointerEvents: 'none' } : undefined
-
-  const pageBackground = { background: appBackgroundGradient }
-
   return (
-    <div className="flex min-h-screen flex-col bg-[#07080C] text-[#F5F6FA]" style={pageBackground}>
-      <motion.header
-        className={headerClasses}
-        variants={headerRevealVariants}
-        initial={isHomeRoute ? 'hidden' : 'visible'}
-        animate={revealStage >= 1 ? 'visible' : 'hidden'}
-        style={headerStyle}
-      >
-        <div className="relative mx-auto flex w-full max-w-[1152px] items-center gap-5 px-5 py-4 md:px-10 lg:px-12">
-          <Link
-            to="/"
-            className="flex items-center gap-3"
-            aria-label="Thakkar Engineering Corporation"
-          >
-            <span className="flex h-10 w-10 items-center justify-center rounded-full border border-dashed border-[#FFC628]/60 text-[0.65rem] font-semibold uppercase tracking-[0.08em] text-[#FFC628]">
-              Logo
-            </span>
-            <div className="hidden sm:flex flex-col text-left leading-tight">
-              <span className="text-xs font-semibold uppercase tracking-[0.12em] text-[#F5F6FA]">
-                Company Name
-              </span>
-              <span className="text-[0.68rem] text-[#8A8FA1]">Location Placeholder</span>
-            </div>
+    <header
+      className="site-header"
+      data-home={location.pathname === '/' || undefined}
+      data-top={atTop || undefined}
+    >
+      <a className="skip-to-content" href="#content">
+        Skip to content
+      </a>
+      <div className="wrap header-row">
+        <Brand />
+        <nav aria-label="Main" className="primary-nav">
+          {nav.map(([path, label]) => (
+            <NavLink key={path} to={path} end>
+              {({ isActive }) => (
+                <>
+                  {isActive && (
+                    <motion.span
+                      className="nav-current"
+                      layoutId="nav-current"
+                      transition={{ type: 'spring', stiffness: 540, damping: 39 }}
+                    />
+                  )}
+                  <span>{label}</span>
+                </>
+              )}
+            </NavLink>
+          ))}
+        </nav>
+        <div className="nav-actions">
+          <Link className="site-button button-graphite header-quote" to="/quote">
+            {hasSelection && <span className="selection-light" aria-label="Selections included" />}
+            <span className="quote-label">Get a quote</span>
+            <span className="quote-compact">Quote</span>
+            <Icon name="open" size={16} />
           </Link>
-
-          <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 rounded-full border border-white/15 bg-[rgba(14,17,26,0.35)] px-2 py-1 text-[0.72rem] font-medium uppercase text-[#C7CBD9] shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-xl lg:flex">
-            {navLinks.map((link) => (
-              <NavLink key={link.to} to={link.to} end={link.to === '/'} className="relative block rounded-full">
-                {({ isActive }) => (
-                  <span className="relative block rounded-full px-3 py-1.5">
-                    {isActive ? (
-                      <motion.span
-                        layoutId="navHighlight"
-                        className="absolute inset-0 rounded-full bg-[#FFC628] shadow-[0_10px_26px_rgba(255,198,40,0.35)]"
-                        transition={navHighlightTransition}
-                      />
-                    ) : null}
-                    <span
-                      className={`relative z-10 transition-colors duration-200 ${
-                        isActive ? 'text-[#0B0C0F]' : 'text-[#D1D4E0] hover:text-[#FFC628]'
-                      }`}
-                    >
-                      {link.label}
-                    </span>
-                  </span>
-                )}
+          <button
+            className="menu-toggle"
+            type="button"
+            onClick={() => menu.current.showModal()}
+            aria-label="Open menu"
+            aria-haspopup="dialog"
+          >
+            <span />
+            <span />
+          </button>
+        </div>
+      </div>
+      <dialog
+        ref={menu}
+        className="menu-sheet"
+        aria-label="Site navigation"
+        onClick={(e) => {
+          if (e.target === menu.current) close()
+        }}
+      >
+        <div>
+          <div className="wrap header-row">
+            <Brand onClick={close} />
+            <button type="button" className="menu-toggle" onClick={close} aria-label="Close menu">
+              <Icon name="close" />
+            </button>
+          </div>
+          <nav className="wrap" aria-label="Mobile">
+            {[...nav, ...info.slice(0, 2)].map(([to, label]) => (
+              <NavLink key={to} to={to} onClick={close} end>
+                {label}
+                <Icon name="arrow" />
               </NavLink>
             ))}
           </nav>
-
-          <div className="ml-auto flex items-center gap-2">
-            <Link
-              to="/products"
-              className="hidden cursor-pointer rounded-full px-5 py-2 text-[0.72rem] font-semibold uppercase tracking-[0.06em] text-[#FFC628] transition-colors duration-200 hover:bg-white/5 hover:text-[#FFD65C] sm:inline-flex"
-            >
-              Explore Products
-            </Link>
-            <Link
-              to="/quote"
-              className="btn-quote-embossed hidden cursor-pointer rounded-full bg-[#E13730] px-5 py-2 text-[0.72rem] font-semibold uppercase tracking-[0.06em] text-white transition-colors duration-200 hover:bg-[#d6322c] sm:inline-flex"
-            >
-              Get a Quote
-            </Link>
-            <button
-              type="button"
-              onClick={() => setMobileOpen((prev) => !prev)}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#1F2130] bg-[rgba(13,15,21,0.72)] text-[#F5F6FA] transition-colors duration-200 hover:border-[#FFC628] hover:text-[#FFC628] sm:hidden"
-              aria-label="Toggle navigation"
-            >
-              <span className="relative flex h-[14px] w-[18px] flex-col items-center justify-between">
-                <span
-                  className={`h-[2px] w-full rounded-full bg-current transition-transform duration-200 ${mobileOpen ? 'translate-y-[6px] rotate-45' : ''}`}
-                />
-                <span
-                  className={`h-[2px] w-full rounded-full bg-current transition-opacity duration-200 ${mobileOpen ? 'opacity-0' : 'opacity-100'}`}
-                />
-                <span
-                  className={`h-[2px] w-full rounded-full bg-current transition-transform duration-200 ${mobileOpen ? '-translate-y-[6px] -rotate-45' : ''}`}
-                />
-              </span>
-            </button>
-          </div>
         </div>
-      </motion.header>
+      </dialog>
+    </header>
+  )
+}
 
-      <AnimatePresence>
-        {mobileOpen ? (
-          <motion.div
-            key="mobile-nav"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={mobileOverlayTransition}
-            className="fixed inset-0 z-50 sm:hidden"
-          >
-            <div
-              className="absolute inset-0 bg-[rgba(7,8,12,0.62)] backdrop-blur-sm"
-              onClick={() => setMobileOpen(false)}
-            />
-            <motion.div
-              initial={{ y: -24, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={mobileSheetTransition}
-              className="relative mx-5 mt-[88px] overflow-hidden rounded-2xl border border-[#1F2130] bg-[rgba(11,12,18,0.95)] shadow-[0_24px_65px_rgba(0,0,0,0.6)]"
-            >
-              <nav className="flex flex-col divide-y divide-[#1F2130]/70 text-sm">
-                {navLinks.map((link) => (
-                  <NavLink
-                    key={link.to}
-                    to={link.to}
-                    className={({ isActive }) =>
-                      `flex items-center justify-between px-5 py-4 uppercase tracking-[0.08em] transition-colors duration-200 ${
-                        isActive ? 'bg-[#FFC628]/10 text-[#FFC628]' : 'text-[#C7CBD9] hover:text-[#FFC628]'
-                      }`
-                    }
-                    onClick={handleMobileNavClick}
-                  >
-                    {link.label}
-                    <span className="text-xs">→</span>
-                  </NavLink>
-                ))}
-                <Link
-                  to="/quote"
-                  className="flex items-center justify-between px-5 py-4 uppercase tracking-[0.08em] text-[#FFC628] transition-colors duration-200 hover:text-white"
-                  onClick={handleMobileNavClick}
-                >
-                  Request a Quote <span className="text-xs">→</span>
+function Footer() {
+  return (
+    <footer className="site-footer">
+      <div className="wrap">
+        <div className="footer-main">
+          <div>
+            <Brand />
+            <address>{address}</address>
+            <a className="text-link" href={'mailto:' + salesEmail}>
+              {salesEmail} <Icon name="open" size={15} />
+            </a>
+          </div>
+          {[
+            [nav.slice(1), 'Explore'],
+            [info, 'Enquiries & terms'],
+          ].map(([links, heading]) => (
+            <nav aria-label={heading} key={heading}>
+              <h2>{heading}</h2>
+              {links.map(([to, label]) => (
+                <Link to={to} key={to}>
+                  {label}
                 </Link>
-              </nav>
-            </motion.div>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
-
-      <div className="flex-1">
-        <Outlet />
+              ))}
+            </nav>
+          ))}
+        </div>
+        <div className="footer-base">
+          <small>
+            © {new Date().getFullYear()} {businessName}
+          </small>
+          <button
+            onClick={() => {
+              window.scrollTo({ top: 0 })
+              document.querySelector('.brand')?.focus({ preventScroll: true })
+            }}
+          >
+            Back to top <Icon name="arrow" size={15} />
+          </button>
+        </div>
       </div>
+    </footer>
+  )
+}
 
-      <footer className="border-t border-[#1C1E27] bg-[linear-gradient(180deg,#0b0c11_0%,#05060b_100%)]">
-        <div className="mx-auto grid w-full max-w-[1152px] gap-10 px-5 py-14 md:px-10 lg:px-12 lg:grid-cols-[0.9fr_0.6fr]">
-          <div className="space-y-4">
-            <p className="text-[0.7rem] font-semibold uppercase tracking-[0.08em] text-[#8A8FA1]">
-              Thakkar Engineering Corporation
-            </p>
-            <h4 className="text-2xl font-semibold text-[#FFC628]">Precision Components. Global Reach.</h4>
-            <p className="max-w-md text-sm text-[#B7BAC5]">
-              Sourcing electrical, instrumentation, and safety systems with compliance-first documentation, rapid logistics, and field-ready expertise.
-            </p>
-            <div className="flex flex-wrap gap-4 text-sm text-[#8A8FA1]">
-              <div className="rounded-2xl border border-[#1F2130] bg-[rgba(17,18,23,0.8)] px-5 py-4">
-                <p className="text-[0.68rem] uppercase tracking-[0.06em] text-[#FFC628]">Mumbai HQ</p>
-                <p className="mt-2 text-sm text-[#F5F6FA]">+91 22 1234 5678</p>
-                <p className="text-xs text-[#8A8FA1]">sales@tec-corp.com</p>
-              </div>
-              <div className="rounded-2xl border border-[#1F2130] bg-[rgba(17,18,23,0.8)] px-5 py-4">
-                <p className="text-[0.68rem] uppercase tracking-[0.06em] text-[#FFC628]">Global Support</p>
-                <p className="mt-2 text-sm text-[#F5F6FA]">+44 20 7654 3210</p>
-                <p className="text-xs text-[#8A8FA1]">support@tec-corp.com</p>
-              </div>
-            </div>
-          </div>
-
-          <div className="grid gap-8 sm:grid-cols-2">
-            {footerColumns.map((column) => (
-              <div key={column.title} className="space-y-3">
-                <p className="text-[0.68rem] font-semibold uppercase tracking-[0.06em] text-[#8A8FA1]">
-                  {column.title}
-                </p>
-                <ul className="space-y-2 text-sm text-[#B7BAC5]">
-                  {column.links.map((link) => (
-                    <li key={link.label}>
-                      <NavLink
-                        to={link.to}
-                        className="transition-colors duration-200 hover:text-[#FFC628]"
-                      >
-                        {link.label}
-                      </NavLink>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-            <div className="space-y-3 rounded-[28px] border border-[#1F2130] bg-[rgba(17,18,26,0.85)] px-6 py-6 shadow-[0_30px_90px_rgba(0,0,0,0.5)]">
-              <p className="text-[0.68rem] font-semibold uppercase tracking-[0.06em] text-[#8A8FA1]">Need specs fast?</p>
-              <p className="text-sm text-[#B7BAC5]">
-                Share your BOM for a compliance-checked response inside 24 hours. Attach drawings, certification needs, and delivery windows.
-              </p>
-              <Link
-                to="/quote"
-                className="inline-flex cursor-pointer items-center justify-center rounded-full bg-[#FFC628] px-5 py-2 text-[0.72rem] font-semibold uppercase tracking-[0.06em] text-[#0B0C0F] transition-colors duration-200 hover:bg-[#f1b717]"
-              >
-                Submit RFQ
-              </Link>
-            </div>
-          </div>
-        </div>
-        <div className="border-t border-[#1F2130] bg-[#05060b] py-4">
-          <div className="mx-auto flex w-full max-w-[1152px] flex-col gap-2 px-5 text-[0.68rem] text-[#5E6170] md:flex-row md:items-center md:justify-between md:px-10 lg:px-12">
-            <p>© {new Date().getFullYear()} Thakkar Engineering Corporation. All rights reserved.</p>
-            <div className="flex flex-wrap gap-4 uppercase tracking-[0.06em]">
-              <NavLink to="/privacy" className="transition-colors duration-200 hover:text-[#FFC628]">
-                Privacy
-              </NavLink>
-              <NavLink to="/terms" className="transition-colors duration-200 hover:text-[#FFC628]">
-                Terms
-              </NavLink>
-              <NavLink to="/compliance" className="transition-colors duration-200 hover:text-[#FFC628]">
-                Compliance
-              </NavLink>
-            </div>
-          </div>
-        </div>
-      </footer>
+// This effect runs inside Suspense, once the new page and its anchors exist.
+function Page({ selection }) {
+  const { pathname, hash, key } = useLocation()
+  const last = useRef(null)
+  useLayoutEffect(() => {
+    const previous = last.current
+    last.current = { pathname, hash }
+    // Moving the camera creates a browser Back destination on touch
+    // screens. Keep focus and the page beneath the modal in place.
+    if (
+      pathname === '/industries' &&
+      previous?.pathname === pathname &&
+      (hash.startsWith('#plant') || previous.hash.startsWith('#plant'))
+    )
+      return
+    const label = [...nav, ...info].find(([to]) => to === pathname)?.[1] || 'Page not found'
+    document.title =
+      pathname === '/' ? businessName + ' · Industrial supplies in Valsad' : label + ' · ' + businessName
+    const anchor = hash ? document.getElementById(hash.slice(1)) : null
+    if (anchor) anchor.scrollIntoView({ block: 'start', behavior: 'instant' })
+    else window.scrollTo({ top: 0, behavior: 'instant' })
+    const main = document.getElementById('content')
+    if (anchor?.matches('button, a, input, textarea, [tabindex]')) anchor.focus({ preventScroll: true })
+    else if (main && document.activeElement?.closest('main, header, footer'))
+      main.focus({ preventScroll: true })
+  }, [pathname, hash, key])
+  return (
+    <div id="content" tabIndex={-1}>
+      <Outlet context={selection} />
     </div>
   )
 }
 
-function App() {
-  useEffect(() => {
-    preloadAssetsSequentially(preloadList)
-  }, [])
-
+function Layout() {
+  const { pathname } = useLocation()
+  const [product, setProduct] = useState(null)
+  const [timing, setTiming] = useState(null)
+  const [cableLength, setCableLength] = useState(null)
+  const [alternatives, setAlternatives] = useState(null)
+  const selection = {
+    product,
+    timing,
+    cableLength,
+    alternatives,
+    setProduct,
+    setTiming,
+    setCableLength,
+    setAlternatives,
+  }
   return (
-    <Suspense fallback={null}>
-      <AppRoutes />
-    </Suspense>
+    <div className="site">
+      <Header hasSelection={Boolean(product || timing || cableLength || alternatives !== null)} />
+      <LoadBoundary key={pathname}>
+        <Suspense fallback={<main className="loading-page" aria-busy="true" aria-label="Loading page" />}>
+          <Page selection={selection} />
+        </Suspense>
+      </LoadBoundary>
+      <Footer />
+    </div>
   )
 }
 
-function AppRoutes() {
+export default function App() {
   return (
-    <Routes>
-      <Route element={<Layout />}>
-        <Route index element={<Home />} />
-        <Route path="products" element={<Products />} />
-        <Route path="industries" element={<Industries />} />
-        <Route path="about" element={<About />} />
-        <Route path="resources" element={<Resources />} />
-        <Route path="quote" element={<Quote />} />
-        <Route path="privacy" element={<Privacy />} />
-        <Route path="terms" element={<Terms />} />
-        <Route path="compliance" element={<Compliance />} />
-      </Route>
-    </Routes>
+    <MotionConfig reducedMotion="user">
+      <Routes>
+        <Route element={<Layout />}>
+          <Route index element={<Home />} />
+          <Route path="products" element={<Products />} />
+          <Route path="industries" element={<Industries />} />
+          <Route path="about" element={<About />} />
+          <Route path="resources" element={<Resources />} />
+          <Route path="quote" element={<Quote />} />
+          <Route path="privacy" element={<Privacy />} />
+          <Route path="terms" element={<Terms />} />
+          <Route path="compliance" element={<Compliance />} />
+          <Route
+            path="*"
+            element={
+              <main className="wrap intro">
+                <h1>Page not found.</h1>
+                <Link className="site-button" to="/">
+                  Back to home <Icon name="arrow" />
+                </Link>
+              </main>
+            }
+          />
+        </Route>
+      </Routes>
+    </MotionConfig>
   )
 }
-
-export default App

@@ -1,69 +1,89 @@
-import { useState } from 'react'
+import { Link, useOutletContext } from 'react-router-dom'
+import { useMotionValue } from 'framer-motion'
+import Envelope from './Envelope'
 import GlobalSourcing from './GlobalSourcing'
+import ProductRail from './ProductRail'
 import OrderWalkthrough from './OrderWalkthrough'
 import Icon from './SourcingIcon'
-import { Lifecycle, Compliance } from './BatchRecords'
-import { Link } from 'react-router-dom'
-import ProductViewer from './ProductViewer'
-import './sourcing.css'
+import SignalMeter from './SignalMeter'
+import './mechanisms.css'
 import DeliveryDial from './DeliveryDial'
+import CableMeasure from './CableMeasure'
+import PartSelector from './PartSelector'
+import { cables } from '../config/products'
 
-function Enquiry({ product, timing }) {
-  const brief = [product && 'Product group: ' + product, timing && 'Requested delivery: ' + timing]
-    .filter(Boolean)
-    .join('\n')
-  const summary = [product, timing && 'Target ' + timing.replace(' ', '\u00a0')].filter(Boolean).join(' · ')
+// Reprint just the changed words. The paper, its hover position and the
+// button stay mounted even through a continuous drag of the cable reel.
+function Ink({ children }) {
+  return children ? (
+    <span className="enquiry-ink" key={children}>
+      {children}
+    </span>
+  ) : null
+}
+
+function Enquiry({ product, timing, cableLength, alternatives }) {
+  const cable = cableLength && cableLength + (product === cables.name ? '\u00a0m' : '\u00a0m cable')
+  const preference = alternatives == null ? '' : alternatives ? 'Alternatives OK' : 'Exact only'
+  const target = timing?.replace(' ', '\u00a0')
+  const subject = product || cable
+  const options = target || preference
+  const selected = subject || options
   return (
     <article className="enquiry medium">
-      <div className="envelope" aria-hidden="true">
-        <img loading="lazy" alt="" src="/media/satin-envelope.webp" />
-        <div key={summary} className="letter">
-          <b>TEC</b>
-          <small>RFQ</small>
-          <i>{product || 'Parts list'}</i>
-          <i>{timing ? 'Target · ' + timing : 'Valsad'}</i>
-        </div>
-        <img className="envelope-face" loading="lazy" alt="" src="/media/satin-envelope.webp" />
-      </div>
+      <Envelope
+        line1={<Ink>{subject || 'Parts list'}</Ink>}
+        line2={<Ink>{timing ? 'Target · ' + timing : (product && cable) || preference || 'Valsad'}</Ink>}
+      />
       <div className="card-copy">
         <h3>Need a quote?</h3>
-        <p key={summary}>{summary || 'Send your parts list to our team in Valsad.'}</p>
-        <Link to="/quote" state={{ brief }}>
-          {brief ? 'Review enquiry' : 'Get a quote'} <Icon name="arrow" size={18} />
+        <p>
+          {!selected && 'Send your parts list to our team in Valsad.'}
+          <Ink>{product}</Ink>
+          {product && cable ? ' · ' : null}
+          <Ink>{cable}</Ink>
+          {subject && options ? '\n' : null}
+          {target && (
+            <>
+              Target <Ink>{target}</Ink>
+            </>
+          )}
+          {target && preference ? ' · ' : null}
+          <Ink>{preference}</Ink>
+        </p>
+        <Link to="/quote">
+          <Ink>{selected ? 'Review enquiry' : 'Get a quote'}</Ink>
+          <Icon name="arrow" size={18} />
         </Link>
       </div>
     </article>
   )
 }
 
-export default function SourcingGrid() {
-  const [record, selectRecord] = useState(0)
-  const [product, setProduct] = useState(null)
-  const [timing, setTiming] = useState(null)
-  const [paused, setPaused] = useState(false)
+export default function SourcingGrid({ paused }) {
+  const {
+    product,
+    timing,
+    cableLength,
+    alternatives,
+    setProduct,
+    setAlternatives,
+    setTiming,
+    setCableLength,
+  } = useOutletContext()
+  const reading = useMotionValue('6.25')
   return (
-    <section
-      id="sourcing"
-      className={paused ? 'sourcing paused' : 'sourcing'}
-      aria-labelledby="sourcing-heading"
-    >
-      <div className="section-heading">
-        <h2 id="sourcing-heading">
-          From part number to delivery<span>.</span>
-        </h2>
-        <button aria-label={paused ? 'Play motion' : 'Pause motion'} onClick={() => setPaused(!paused)}>
-          <Icon name={paused ? 'play' : 'pause'} size={17} />
-        </button>
-      </div>
+    <>
       <div className="sourcing-grid">
         <GlobalSourcing paused={paused} />
-        <DeliveryDial paused={paused} onChoose={setTiming} />
-        <ProductViewer onChoose={setProduct} paused={paused} />
-        <Lifecycle paused={paused} active={record} select={selectRecord} />
-        <Compliance active={record} select={selectRecord} paused={paused} />
-        <OrderWalkthrough paused={paused} />
-        <Enquiry product={product} timing={timing} />
+        <DeliveryDial initialTiming={timing} paused={paused} onChoose={setTiming} />
+        <SignalMeter paused={paused} reading={reading} />
+        <CableMeasure paused={paused} cableLength={cableLength} onChoose={setCableLength} />
+        <PartSelector paused={paused} alternatives={alternatives} onChoose={setAlternatives} />
+        <ProductRail paused={paused} reading={reading} initialProduct={product} onChoose={setProduct} />
+        <Enquiry product={product} timing={timing} cableLength={cableLength} alternatives={alternatives} />
       </div>
-    </section>
+      <OrderWalkthrough paused={paused} />
+    </>
   )
 }

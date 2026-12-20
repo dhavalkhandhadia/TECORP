@@ -1,97 +1,140 @@
-import IllustrationSlot from '../components/IllustrationSlot.jsx'
+import { useState } from 'react'
+import { Link, useOutletContext } from 'react-router-dom'
+import { catalogue } from '../config/products'
+import { requirementsFrom } from '../config/enquiry'
+import Icon from '../components/SourcingIcon'
+import MediaImage from '../components/MediaImage'
+import './guides.css'
 
-const resources = {
-  caseStudies: [
-    {
-      title: 'Brownfield Refinery Upgrade',
-      result: 'Delivered 1,200+ line items with ATEX documentation inside 4 weeks, avoiding shutdown delays.',
-    },
-    {
-      title: 'Metro Rail Earthing Overhaul',
-      result: 'Re-engineered bonding solutions with SIL verification, reducing maintenance incidents by 38%.',
-    },
+const questions = [
+  [
+    'Can I send a drawing or a bill of materials?',
+    'Yes. Prepare an enquiry here, then attach your files in your email app before sending it to TEC.',
   ],
-  compliance: [
-    'IECEx / ATEX documentation library',
-    'Material test certificates (MTC) archive',
-    'Factory acceptance test (FAT) templates',
-    'Product traceability matrix samples',
+  [
+    'What if I only have a part number?',
+    'Include the part number and make, if known. A photo of the nameplate or the original datasheet can help identify the item.',
   ],
-  faqs: [
-    {
-      q: 'How fast can TEC respond to an RFQ?',
-      a: 'For registered partners we commit to 24-hour commercial responses including compliance checks and alternates.',
-    },
-    {
-      q: 'Do you offer equivalent suggestions?',
-      a: 'Yes, our application engineers validate alternates against your datasheets and certification requirements before proposing replacements.',
-    },
-    {
-      q: 'Can TEC manage multi-location deliveries?',
-      a: 'We stage shipments from global hubs with synchronized customs documentation for each destination site.',
-    },
+  [
+    'How do I ask about a delivery date?',
+    'Include the delivery location, PIN code and the date you need the parts. The delivery dial on the home page sets a target for your request. Availability and timing need confirmation.',
   ],
+  [
+    'What if the original part is no longer available?',
+    'Tell us whether you need the exact make and model or can consider an alternative. Include the specifications that must stay the same.',
+  ],
+]
+
+function Checklist() {
+  const { product } = useOutletContext()
+  const [group, setGroup] = useState(() => catalogue.find((item) => item.name === product) || catalogue[0])
+  const [excluded, setExcluded] = useState([])
+  const fields = Array.from(
+    new Set([...group.highlights, 'Quantity', 'Delivery location', 'Required documents']),
+  )
+  const included = fields.filter((field) => !excluded.includes(field))
+  const request = { product: group.name, fields: included }
+  const file = 'data:text/plain;charset=utf-8,' + encodeURIComponent(requirementsFrom(request) + '\n')
+
+  return (
+    <div className="parts-builder">
+      <div>
+        <h2>Parts list template</h2>
+        <label htmlFor="family-select">Product family</label>
+        <div className="family-select">
+          <select
+            id="family-select"
+            value={group.id}
+            onChange={(event) => {
+              setGroup(catalogue.find((item) => item.id === event.target.value))
+              setExcluded([])
+            }}
+          >
+            {catalogue.map((item) => (
+              <option key={item.id} value={item.id}>
+                {item.name}
+              </option>
+            ))}
+          </select>
+          <Icon name="chevron" size={18} />
+        </div>
+        <p key={group.id} aria-live="polite">
+          {group.guide}
+        </p>
+      </div>
+      <fieldset className="template-fields">
+        <legend className="sr-only">Fields to include in your template</legend>
+        <div>
+          <b>TEC</b>
+          <span>{group.name}</span>
+        </div>
+        {fields.map((field) => (
+          <label key={field}>
+            <input
+              type="checkbox"
+              checked={!excluded.includes(field)}
+              onChange={(event) => {
+                setExcluded(
+                  event.target.checked ? excluded.filter((name) => name !== field) : [...excluded, field],
+                )
+              }}
+            />
+            <span>
+              <Icon name="check" size={14} />
+            </span>
+            {field}
+          </label>
+        ))}
+      </fieldset>
+      <div className="actions">
+        <Link className="site-button" to="/quote" state={request}>
+          Use in enquiry <Icon name="arrow" size={18} />
+        </Link>
+        <a className="text-link" download={'TEC-' + group.id + '.txt'} href={file}>
+          Download .txt <Icon name="download" size={17} />
+        </a>
+      </div>
+    </div>
+  )
 }
 
-function Resources() {
+export default function Resources() {
   return (
-    <main className="bg-[#07080C] text-[#F5F6FA]">
-      <section className="border-b border-[#14151E] bg-[linear-gradient(165deg,#171a24_0%,#090a10_100%)]" id="case-studies">
-        <div className="mx-auto flex w-full max-w-[1152px] flex-col gap-10 px-5 pb-16 pt-14 md:px-10 lg:px-12">
-          <p className="text-[0.7rem] font-semibold uppercase tracking-[0.06em] text-[#8A8FA1]">Resources</p>
-          <h1 className="text-4xl font-semibold leading-tight text-[#F5F6FA] sm:text-5xl">Field-proven playbooks and documentation.</h1>
-          <IllustrationSlot
-            src="/media/resources-hero.png"
-            alt="Resources illustration"
-            hint="Add resources illustration at public/media/resources-hero.png"
-            className="flex items-center justify-center rounded-[32px] border border-dashed border-[#3B3E4B] px-6 py-12 text-sm"
-          />
-          <div className="grid gap-8 md:grid-cols-2">
-            {resources.caseStudies.map((study) => (
-              <div key={study.title} className="space-y-3 rounded-[24px] border border-[#1F2130] bg-[rgba(14,15,23,0.9)] p-6 shadow-[0_30px_90px_rgba(0,0,0,0.5)]">
-                <p className="text-[0.7rem] uppercase tracking-[0.06em] text-[#8A8FA1]">Case Study</p>
-                <p className="text-lg font-semibold text-[#FFC628]">{study.title}</p>
-                <p className="text-sm text-[#B7BAC5]">{study.result}</p>
-              </div>
-            ))}
-          </div>
+    <main className="wrap guide-page">
+      <div className="intro guide-intro">
+        <div>
+          <h1>
+            Resources<span>.</span>
+          </h1>
+          <p>
+            Choose a product family and keep the fields you need. Download a blank template or fill it in on
+            the quote page.
+          </p>
         </div>
-      </section>
-
-      <section className="border-b border-[#14151E] bg-[#07080C]" id="compliance">
-        <div className="mx-auto grid w-full max-w-[1152px] gap-8 px-5 py-16 md:px-10 lg:px-12 md:grid-cols-[0.9fr_1.1fr] md:items-center">
-          <div className="space-y-4">
-            <p className="text-[0.7rem] uppercase tracking-[0.06em] text-[#8A8FA1]">Compliance Toolkit</p>
-            <h2 className="text-3xl font-semibold text-[#FFC628]">Audit-ready documentation packs.</h2>
-            <p className="text-sm text-[#B7BAC5]">
-              Access compliance templates and certificates curated for petrochemical, infrastructure, and manufacturing sectors.
-            </p>
-          </div>
-          <ul className="grid gap-3 text-sm text-[#B7BAC5]">
-            {resources.compliance.map((item) => (
-              <li key={item} className="rounded-[20px] border border-[#14151E] bg-[rgba(11,12,17,0.9)] px-5 py-4">
-                {item}
-              </li>
-            ))}
-          </ul>
+        <MediaImage width="520" height="520" src="/media/spec-folder.webp" alt="" fetchPriority="high" />
+      </div>
+      <Checklist />
+      <section className="resource-notes">
+        <div id="compliance">
+          <h2>Product documents</h2>
+          <p>Use a sample cable order to compare a datasheet, test certificate and delivery note.</p>
+          <Link className="text-link" to="/compliance">
+            Explore sample documents <Icon name="open" size={16} />
+          </Link>
         </div>
-      </section>
-
-      <section className="bg-[linear-gradient(170deg,#151722_0%,#08090f_100%)]" id="faqs">
-        <div className="mx-auto flex w-full max-w-[1152px] flex-col gap-8 px-5 py-16 md:px-10 lg:px-12">
-          <h2 className="text-3xl font-semibold text-[#FFC628]">Frequently Asked</h2>
-          <div className="grid gap-6 md:grid-cols-3">
-            {resources.faqs.map((faq) => (
-              <div key={faq.q} className="space-y-3 rounded-[24px] border border-[#1F2130] bg-[rgba(12,13,19,0.85)] p-6 text-sm text-[#B7BAC5]">
-                <p className="text-[0.7rem] uppercase tracking-[0.06em] text-[#8A8FA1]">{faq.q}</p>
-                <p>{faq.a}</p>
-              </div>
-            ))}
-          </div>
+        <div id="faqs" className="questions">
+          <h2>Common questions</h2>
+          {questions.map(([title, answer]) => (
+            <details key={title}>
+              <summary>
+                {title}
+                <Icon name="plus" />
+              </summary>
+              <p>{answer}</p>
+            </details>
+          ))}
         </div>
       </section>
     </main>
   )
 }
-
-export default Resources

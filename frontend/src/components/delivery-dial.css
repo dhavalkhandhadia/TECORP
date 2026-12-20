@@ -207,7 +207,7 @@
   padding-top: 22px;
 }
 .priority p {
-  min-height: 4.44em;
+  min-height: 2.96em;
 }
 @media (max-width: 1000px) {
   .gauge {

@@ -1,0 +1,63 @@
+.sourcing .mechanism {
+  container-type: inline-size;
+  background:
+    radial-gradient(ellipse 91% 73% at 44% 1%, var(--case-light, #403a31), transparent 98%), var(--graphite);
+  --machined: repeating-radial-gradient(#ffffff0a 0 0.35px, #13131314 0.7px 1.15px);
+}
+.machine-space {
+  position: relative;
+  width: 100%;
+  height: clamp(207px, 64cqw, 250px);
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+.sourcing .mechanism .card-copy {
+  margin-top: auto;
+  flex: none;
+  position: relative;
+  padding: 12px var(--pad) var(--pad);
+}
+.machine-status {
+  margin-top: 7px;
+  min-height: 28px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #c8c8cd;
+  line-height: 1.4;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.machine-status strong {
+  color: var(--amber);
+  font-weight: 580;
+}
+.sourcing .pull-part {
+  touch-action: pan-y pinch-zoom;
+  -webkit-touch-callout: none;
+  user-select: none;
+  cursor: grab;
+}
+.sourcing .pull-part:active {
+  cursor: grabbing;
+}
+.sourcing .pull-part:focus-visible {
+  border-radius: 31px 31px 20px 20px;
+  outline: 2px solid var(--amber);
+  outline-offset: -6px;
+}
+@container (max-width: 336px) {
+  .machine-status {
+    font-size: 15px;
+    gap: 8px;
+  }
+  .sourcing .mechanism .card-copy {
+    padding-top: 10px;
+  }
+}
+@media (max-width: 730px) {
+  .sourcing .pull-part:focus-visible {
+    border-radius: 26px 26px 18px 18px;
+  }
+}

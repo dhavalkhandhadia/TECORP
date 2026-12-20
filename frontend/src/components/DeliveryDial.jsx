@@ -1,33 +1,22 @@
+import Digit from './Digit'
 import { useEffect, useId, useRef, useState } from 'react'
 import { motion, useReducedMotion, useSpring, useTransform } from 'framer-motion'
 import './delivery-dial.css'
 
 const targets = [
-  [
-    '90 days',
-    'Planning a new installation? Share preliminary quantities so we can flag long-lead imports early.',
-  ],
-  ['60 days', 'Send your equipment schedule so we can group orders from different suppliers.'],
-  ['45 days', 'Share preferred brands and approved alternatives for a price and lead time comparison.'],
-  ['30 days', 'List the quantities and technical ratings so we can compare stock and factory lead times.'],
-  ['21 days', 'Tell us which parts can ship together and which need to reach the site first.'],
-  ['14 days', 'Planning a shutdown? Share your maintenance window and the spares you need first.'],
-  ['10 days', 'Include the installation date and any certificates needed before site entry.'],
-  ['7 days', 'Share exact part numbers and the delivery PIN code so we can check stock and transit time.'],
-  ['6 days', 'If the specified make is unavailable, let us know which substitutes your site will accept.'],
-  ['5 days', 'Tell us if a partial shipment would keep your project moving while we check the balance.'],
-  [
-    '4 days',
-    'Share your receiving hours and any site access requirements before we check transport options.',
-  ],
-  [
-    '3 days',
-    'Send the nameplate details and quantity. We’ll check nearby stock and express freight options.',
-  ],
-  [
-    '2 days',
-    'For a breakdown, share the model number, site location and a callback number for a stock check.',
-  ],
+  ['90 days', 'Flag long-lead items early.'],
+  ['60 days', 'Share the project schedule for phased deliveries.'],
+  ['45 days', 'Include any approved alternatives.'],
+  ['30 days', 'List quantities and required ratings.'],
+  ['21 days', 'Mark the parts that need to arrive first.'],
+  ['14 days', 'Planning a shutdown? Include the spares list.'],
+  ['10 days', 'Include your installation date.'],
+  ['7 days', 'Add the part numbers and delivery PIN code.'],
+  ['6 days', 'Tell us which makes you can accept.'],
+  ['5 days', 'Can you take a partial delivery?'],
+  ['4 days', 'Include your site’s receiving hours.'],
+  ['3 days', 'Send a nameplate photo and the quantity.'],
+  ['2 days', 'For a breakdown, add a callback number.'],
 ]
 const last = targets.length - 1
 const clamp = (value) => Math.min(last, Math.max(0, value))
@@ -118,42 +107,6 @@ function useClickSound() {
   return { tick, toggle, enabled }
 }
 
-// Never queue a wheel of old values. Reversals replace the two visible faces,
-// and unchanged digits never start a new transition.
-function Digit({ digit, direction, still }) {
-  const [pair, setPair] = useState({ from: null, to: digit })
-  if (pair.to !== digit) {
-    setPair({ from: still ? null : pair.to, to: digit, direction })
-  }
-  const moving = !still && pair.from !== null
-  const travel = pair.direction * 23
-  return (
-    <span className="digit">
-      {moving && (
-        <motion.i
-          key={'out-' + digit}
-          initial={{ y: 0, rotateX: 0, opacity: 1 }}
-          animate={{ y: -travel, rotateX: pair.direction * 55, opacity: 0 }}
-          transition={{ duration: 0.17, ease: [0.33, 0, 0.64, 1] }}
-          onAnimationComplete={() =>
-            setPair((current) => (current === pair ? { from: null, to: digit } : current))
-          }
-        >
-          {pair.from}
-        </motion.i>
-      )}
-      <motion.b
-        key={digit}
-        initial={moving ? { y: travel, rotateX: -pair.direction * 55, opacity: 0.12 } : false}
-        animate={{ y: 0, rotateX: 0, opacity: 1 }}
-        transition={{ type: 'spring', stiffness: 510, damping: 34, mass: 0.78, opacity: { duration: 0.14 } }}
-      >
-        {digit}
-      </motion.b>
-    </span>
-  )
-}
-
 function DayCount({ index, direction, still }) {
   const days = parseInt(targets[index][0], 10)
   return (
@@ -169,9 +122,12 @@ function DayCount({ index, direction, still }) {
   )
 }
 
-export default function DeliveryDial({ onChoose, paused }) {
-  const [selected, setSelected] = useState(5)
-  const [confirmed, setConfirmed] = useState(5)
+export default function DeliveryDial({ onChoose, paused, initialTiming }) {
+  const [selected, setSelected] = useState(() => {
+    const previous = targets.findIndex(([label]) => label === initialTiming)
+    return previous < 0 ? 5 : previous
+  })
+  const [confirmed, setConfirmed] = useState(selected)
   const active = useRef(selected)
   const pointer = useRef(null)
   const lastPulse = useRef(-Infinity)

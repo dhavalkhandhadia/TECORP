@@ -1,205 +1,197 @@
 import { useEffect, useRef, useState } from 'react'
-import { useInView, useReducedMotion } from 'framer-motion'
-import { useScrub } from './useScrub'
+import { animate, motion, useInView, useMotionValue, useMotionValueEvent, useTransform } from 'framer-motion'
+import { clamp, useMechanism, usePull } from './useMechanism'
+import useModel from '../hooks/useModel'
+import MediaImage from './MediaImage'
 import Icon from './SourcingIcon'
 import './order-walkthrough.css'
 
 const steps = [
-  {
-    name: 'Parts list',
-    icon: 'brief',
-    detail: 'List the part numbers, quantities and any certificates your site needs.',
-  },
-  {
-    name: 'Enquiry',
-    icon: 'submit',
-    detail: 'Send the list with the delivery address and your required date.',
-  },
-  {
-    name: 'Sourcing',
-    icon: 'source',
-    detail: 'We check availability and quote for the requested make or an agreed alternative.',
-  },
-  {
-    name: 'Approval',
-    icon: 'approval',
-    detail: 'Review the price, specifications and delivery terms before placing your order.',
-  },
-  {
-    name: 'Delivery',
-    icon: 'delivery',
-    detail: 'Match the parts and documents to your order when the shipment arrives.',
-  },
+  ['Parts list', 'Start with the part number and quantity.'],
+  ['Enquiry', 'Add your delivery location and target date.'],
+  ['Sourcing', 'We check the model and available options.'],
+  ['Approval', 'Review the price and lead time before ordering.'],
+  ['Delivery', 'Check the parts against your delivery note.'],
 ]
+const last=steps.length-1
+const limit=n=>clamp(n,0,last)
+const load=()=>import('../models/dispatch').then(module=>module.makeDispatch)
+const posters=steps.map((_,i)=>'/media/order-'+i+'.webp')
 
-// Preserve the original choreography, including the pauses either side of the
-// transfer. Use one cancellable clock so a previous hover cannot resume later.
-const timeline = [
-  { index: 0, phase: 'intro', ms: 720 },
-  ...steps.flatMap((_, index) => [
-    { index, phase: 'land', ms: 144 },
-    { index, phase: 'loading', ms: 1375 },
-    { index, phase: 'glow', ms: 528 },
-    { index, phase: 'done', ms: index === 4 ? 120 : 220 },
-    ...(index < 4 ? [{ index: index + 1, phase: 'hop', ms: 360 }] : []),
-  ]),
-  { index: 4, phase: 'burst', ms: 900 },
-  { index: 0, phase: 'reset', ms: 900 },
-]
+export default function OrderWalkthrough({paused}) {
+  const {still,tick}=useMechanism(paused)
+  const article=useRef(null)
+  const visible=useInView(article,{amount:.16})
+  const position=useMotionValue(0)
+  const amount=useTransform(position,n=>n/last*100+'%')
+  const [index,setIndex]=useState(0)
+  const [playing,setPlaying]=useState(false)
+  const [engaged,setEngaged]=useState(false)
+  const control=useRef(null)
+  const [label,copy]=steps[index]
+  const {canvas,status,invalidate}=useModel({
+    enabled:engaged,
+    load,
+    live:playing&&!still&&visible,
+    maxPixels:850000,
+    paint:(model,time)=>model.draw(position.get(),time),
+  })
+  const ready=status==='ready'
+  const running=playing&&!still
+  const pending=engaged&&['idle','loading'].includes(status)
+  useMotionValueEvent(position,'change',n=>{
+    setIndex(Math.round(n))
+    invalidate()
+  })
 
-function OrderStep({ step, status, selected, onClick }) {
-  return (
-    <button aria-pressed={selected} data-status={status} onClick={onClick}>
-      <span className="step-illustration" aria-hidden="true">
-        <img
-          className="step-object"
-          alt=""
-          loading="lazy"
-          draggable="false"
-          src={'/media/satin-' + step.icon + '.webp'}
-        />
-        <svg className="order-progress" viewBox="0 0 80 80">
-          <circle cx="40" cy="40" r="38" fill="none" stroke="currentColor" strokeWidth="3" pathLength="1" />
-        </svg>
-        <span className="order-check">
-          <Icon name="check" size={26} />
-        </span>
-      </span>
-      <span className="step-label">{step.name}</span>
-    </button>
-  )
-}
-
-export default function OrderWalkthrough({ paused }) {
-  const card = useRef(null)
-  const visible = useInView(card, { amount: 0.6 })
-  const reduced = useReducedMotion()
-  const [coarse, setCoarse] = useState(() => window.matchMedia('(pointer: coarse)').matches)
-  const [hovered, setHovered] = useState(false)
-  const [mode, setMode] = useState('auto')
-  const [frame, setFrame] = useState(0)
-  const [picked, setPicked] = useState(0)
-
-  const canPlay = !paused && !reduced
-  const active = canPlay && visible && (mode === 'play' || (mode === 'auto' && (coarse || hovered)))
-  const { index, phase, ms } = timeline[frame]
-  const held = mode === 'hold' || (mode === 'play' && !active)
-  const showingFrame = active || held
-  const selected = showingFrame ? index : picked
-  const clock = useRef(null)
-  const scrub = useScrub(selected, choose, steps.length)
-
-  useEffect(() => {
-    const media = window.matchMedia('(pointer: coarse)')
-    const update = () => setCoarse(media.matches)
-    media.addEventListener('change', update)
-    return () => media.removeEventListener('change', update)
-  }, [])
-
-  useEffect(() => {
-    if (!active) return
-    const duration = coarse && phase === 'reset' ? 300 : ms
-    const remaining = clock.current?.frame === frame ? clock.current.remaining : duration
-    const deadline = performance.now() + remaining
-    let completed = false
-    const timer = setTimeout(() => {
-      completed = true
-      clock.current = null
-      const next = (frame + 1) % timeline.length
-      setFrame(next)
-      if (!next && mode === 'play') setMode('inspect')
-    }, remaining)
-    return () => {
-      clearTimeout(timer)
-      if (!completed) clock.current = { frame, remaining: Math.max(0, deadline - performance.now()) }
-    }
-  }, [active, coarse, frame, mode, ms, phase])
-
-  useEffect(() => {
-    if (mode === 'auto' && !active) {
-      clock.current = null
-      setFrame(0)
-    }
-    if (mode === 'inspect') clock.current = null
-  }, [active, mode])
-
-  function choose(i) {
-    setMode('inspect')
-    setPicked(i)
-    setFrame(0)
+  function engage(){
+    if(!still&&!navigator.connection?.saveData)setEngaged(true)
+  }
+  function stop(){
+    control.current?.stop()
+    setPlaying(false)
+  }
+  function seek(next,touch=false) {
+    stop()
+    engage()
+    const dest=limit(next)
+    if(dest!==index)tick(touch,8)
+    const distance=Math.abs(dest-position.get())
+    if(still||distance<.005)position.jump(dest)
+    else control.current=animate(position,dest,{
+      duration:.36+Math.min(1.1,distance*.42),
+      ease:[.34,.03,.23,1],
+    })
+  }
+  function play(){
+    if(running)return stop()
+    if(still)return seek(index===last?0:index+1)
+    engage()
+    control.current?.stop()
+    if(position.get()>last-.01)position.jump(0)
+    setPlaying(true)
   }
 
-  function togglePlayback() {
-    if (active) setMode('hold')
-    else if (held) setMode('play')
-    else {
-      setPicked(0)
-      setFrame(0)
-      setMode('play')
+  useEffect(()=>{
+    if(!running||!visible||pending)return
+    let cancelled=false
+    let active
+    async function run() {
+      while(!cancelled&&position.get()<last-.001){
+        const at=position.get()
+        const to=Math.min(last,Math.floor(at+.001)+1)
+        const distance=to-at
+        const track=animate(position,to,{
+          delay:distance>.996?1.32:0,
+          duration:distance*(to===last?2.58:to===3?2.05:1.65),
+          ease:'linear',
+        })
+        control.current=active=track
+        await track
+      }
+      if(!cancelled)setPlaying(false)
     }
+    run()
+    return ()=>{cancelled=true;active?.stop()}
+  },[visible,running,pending,position])
+  useEffect(()=>()=>{
+    control.current?.stop()
+  },[])
+  useEffect(()=>{
+    if(still){
+      control.current?.stop()
+      position.jump(Math.round(position.get()))
+    }
+  },[position,still])
+
+  const drag=usePull({
+    start:()=>({from:position.get(),step:index,wasPlaying:running}),
+    move:h=>{
+      if(!h.interrupted) {
+        h.interrupted=true
+        stop()
+        engage()
+      }
+      const n=limit(h.from-h.dx/(h.bounds.width*.36))
+      const step=Math.round(n)
+      if(step!==h.step)tick(h.touch)
+      h.step=step
+      position.jump(still?step:n)
+    },
+    release:(h,cancel)=>{
+      if(!h.moved)return
+      if(cancel){
+        position.jump(h.from)
+        setPlaying(h.wasPlaying)
+      }else seek(h.step)
+    },
+    tap:(_,touch)=>seek(index===last?0:index+1,touch)
+  })
+  function place(x,bounds){
+    return limit((x-bounds.left)/bounds.width*steps.length-.5)
+  }
+  const timeline=usePull({
+    start:()=>({from:position.get(),step:index,wasPlaying:running}),
+    move:(h,e)=>{
+      if(!h.interrupted){
+        h.interrupted=true
+        stop()
+        engage()
+      }
+      const n=place(e.clientX,h.bounds)
+      if(Math.round(n)!==h.step)tick(h.touch)
+      h.step=Math.round(n)
+      position.jump(still?h.step:n)
+    },
+    release:(h,cancel)=>{
+      if(!h.moved)return
+      if(cancel){position.jump(h.from);setPlaying(h.wasPlaying)}
+      else seek(h.step)
+    },
+    tap:(e,touch)=>{
+      const next=e.detail?Math.round(place(e.clientX,e.currentTarget.getBoundingClientRect())):
+        Number(e.target.closest('button')?.dataset.step)
+      if(Number.isInteger(next))seek(next,touch)
+    },
+  })
+  function keys(e) {
+    const dest={ArrowLeft:index-1,ArrowRight:index+1,Home:0,End:last}
+    if(!Object.hasOwn(dest,e.key))return
+    e.preventDefault()
+    seek(dest[e.key])
   }
 
-  function status(i) {
-    if (!showingFrame || phase === 'reset' || i > index) return 'idle'
-    if (i < index || phase === 'burst') return 'done'
-    return phase
-  }
-
-  return (
-    <article
-      className="pipeline wide"
-      ref={card}
-      onPointerEnter={(e) => {
-        if (e.pointerType === 'mouse') {
-          setHovered(true)
-          if (mode === 'inspect') setMode('auto')
-        }
-      }}
-      onPointerLeave={(e) => {
-        if (e.pointerType !== 'mouse') return
-        setHovered(false)
-      }}
-    >
-      <div
-        className="track"
-        {...scrub}
-        role="group"
-        aria-label="Steps for your first order"
-        data-held={held || undefined}
-        data-phase={showingFrame ? phase : mode === 'inspect' ? 'inspect' : 'idle'}
-        style={{ '--step': selected }}
-      >
-        <div className="order-line" aria-hidden="true" />
-        {steps.map((step, i) => (
-          <OrderStep
-            key={step.name}
-            step={step}
-            status={status(i)}
-            selected={selected === i}
-            onClick={() => choose(i)}
-          />
-        ))}
-        <div className="order-ring" aria-hidden="true" />
-      </div>
-      <div className="card-copy">
+  return <article className="order-bench" id="order" ref={article} aria-label="Sample first order">
+    <div className="order-story">
+      <button type="button" className="dispatch-scene pull-part" {...drag} onKeyDown={keys}
+        aria-label={index===last?'Back to parts list':'Next step, '+steps[index+1][0]}
+        data-scene={status}>
+        {!ready&&<MediaImage fetchPriority="low" src={posters[index]} alt="" width="1160" height="725" draggable="false"/>}
+        <canvas ref={canvas} aria-hidden="true" />
+      </button>
+      <div className="order-copy">
         <h3>Your first order</h3>
-        <p key={selected} aria-live={active ? 'off' : 'polite'}>
-          {steps[selected].detail}
-        </p>
-        <div className="step-actions">
-          {canPlay && (
-            <button onClick={togglePlayback} aria-label={active ? 'Pause walkthrough' : 'Play walkthrough'}>
-              <Icon name={active ? 'pause' : 'play'} size={17} />
-            </button>
-          )}
-          <button
-            aria-label={selected === 4 ? 'Restart order steps' : 'Next order step'}
-            onClick={() => choose((selected + 1) % steps.length)}
-          >
-            <Icon name={selected === 4 ? 'restart' : 'arrow'} />
-          </button>
+        <div aria-live="polite" aria-atomic="true">
+          <p key={index}><span className="sr-only">{label}. </span>{copy}</p>
         </div>
+        <button type="button" className="order-play" onClick={play}>
+          <span>
+            <Icon name={running?'pause':index===last?'restart':still?'arrow':'play'} size={19} />
+          </span>
+          {running?'Pause':index===last?'Replay':still?'Next step':position.get()>.01?'Continue':'Play walkthrough'}
+        </button>
       </div>
-    </article>
-  )
+    </div>
+    <div className="order-stops pull-part" role="group" aria-label="Order steps" {...timeline} onKeyDown={keys}>
+      <div className="order-runner" aria-hidden="true">
+        <motion.i style={{width:amount}}/>
+        <motion.b style={{left:amount}}/>
+      </div>
+      {steps.map(([name],i)=><button key={name} type="button" aria-pressed={index===i}
+        data-complete={index>i} data-step={i}>
+        <i aria-hidden="true"/>
+        {name}
+      </button>)}
+    </div>
+  </article>
 }

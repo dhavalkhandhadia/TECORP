@@ -1,43 +1,66 @@
-import IllustrationSlot from '../components/IllustrationSlot.jsx'
+import { useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
+import { Lifecycle, Compliance as RecordDesk } from '../components/BatchRecords'
+import { records, sampleRows, batch, otherBatch } from '../config/sampleRecords'
+import Icon from '../components/SourcingIcon'
+import MediaImage from '../components/MediaImage'
+import './guides.css'
 
-const standards = [
-  'IEC 60079 / IECEx for explosive atmospheres',
-  'ATEX 2014/34/EU equipment and protective systems',
-  'ISO 9001:2015 quality management systems',
-  'NFPA 77 static electricity control',
-  'ANSI/ISA 12 hazardous location practices',
+const prompts = [
+  'A datasheet describes the cable. Compare the core count, conductor size and jacket with your specification.',
+  'Use the test reference and the drum ID to check which cable the report covers. Ask for the specific test results you need.',
+  'Compare the drum ID, quantity and cable length with the order and the label on the drum.',
 ]
 
-function Compliance() {
+export default function Compliance() {
+  const { state } = useLocation()
+  const [selected, setSelected] = useState(state?.testSheet ? 1 : 0)
+  const [comparison, compare] = useState(state?.comparison ?? null)
+  function select(index) {
+    setSelected(index)
+    compare(null)
+  }
+  const record = records[selected]
+  const sheetNumber = comparison === 'mismatch' ? otherBatch : batch
   return (
-    <main className="bg-[#07080C] text-[#F5F6FA]">
-      <section className="border-b border-[#14151E] bg-[linear-gradient(170deg,#171a24_0%,#090a10_100%)]">
-        <div className="mx-auto flex w-full max-w-[900px] flex-col gap-8 px-5 pb-16 pt-14 md:px-10">
-          <p className="text-[0.7rem] font-semibold uppercase tracking-[0.06em] text-[#8A8FA1]">Compliance Framework</p>
-          <h1 className="text-4xl font-semibold leading-tight text-[#F5F6FA] sm:text-5xl">Aligned to global safety and quality standards.</h1>
-          <p className="text-sm text-[#B7BAC5]">
-            TEC qualifies every manufacturer, documentation pack, and logistics partner to rigorous international frameworks so your audits pass seamlessly.
-          </p>
-          <IllustrationSlot
-            src="/media/compliance-illustration.png"
-            alt="Compliance illustration"
-            hint="Add compliance illustration at public/media/compliance-illustration.png"
-            className="flex h-[220px] w-full items-center justify-center rounded-[24px] border border-dashed border-[#3B3E4B] px-6"
-          />
-          <ul className="grid gap-4 text-sm text-[#B7BAC5]">
-            {standards.map((item) => (
-              <li key={item} className="rounded-[24px] border border-[#14151E] bg-[rgba(11,12,17,0.9)] px-6 py-5 shadow-[0_24px_70px_rgba(0,0,0,0.4)]">
-                {item}
-              </li>
-            ))}
-          </ul>
-          <p className="text-xs text-[#8A8FA1]">
-            For certifications not listed, email compliance@tec-corp.com with your specific regulatory framework.
-          </p>
+    <main className="wrap guide-page document-page">
+      <div className="intro guide-intro">
+        <div>
+          <h1>
+            Documentation<span>.</span>
+          </h1>
+          <p>Follow a sample cable drum from its datasheet to delivery.</p>
         </div>
+        <MediaImage width="520" height="520" src="/media/stamp.webp" alt="" fetchPriority="high" />
+      </div>
+      <section id="case-studies" className="sourcing sample-reader">
+        <h2 className="sr-only">Sample cable records</h2>
+        <Lifecycle comparison={comparison} active={selected} select={select} />
+        <RecordDesk comparison={comparison} active={selected} select={select} compare={compare} />
+      </section>
+      <section aria-live="polite" id="sheet-detail">
+        <div>
+          <h2>{record.title}</h2>
+          <p>{prompts[selected]}</p>
+        </div>
+        <dl>
+          {[...sampleRows[selected], ['Batch', sheetNumber]].map(([field, value]) => (
+            <div key={field}>
+              <dt>{field}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+      <section className="page-next">
+        <div>
+          <h2>Need specific documents?</h2>
+          <p>List any certificates, reports or drawings you need so we can check availability.</p>
+        </div>
+        <Link className="site-button" to="/quote">
+          Request a quote <Icon name="arrow" size={18} />
+        </Link>
       </section>
     </main>
   )
 }
-
-export default Compliance

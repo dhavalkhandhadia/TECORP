@@ -133,7 +133,7 @@
   height: 2px;
   background: #30ffa2;
   box-shadow: 0 0 8px 2px #13f284;
-  animation: scan-tag 4.8s ease-in-out infinite;
+  animation: scan-tag 2.3s ease-in-out .12s;
   opacity: 0;
 }
 @keyframes scan-tag {
@@ -317,9 +317,65 @@
 .compliance .choices button {
   font-size: 12px;
 }
-.sourcing :is(.inspection, .reel):focus-visible {
-  outline-offset: -6px;
-}
 .ticket-body strong {
   color: inherit;
+}
+
+[data-match='match'] .ticket-body strong {
+  color: #00704f;
+  background: #c9f2de;
+}
+[data-match='mismatch'] .ticket-body strong {
+  color: #ab3814;
+  background: #ffe1ce;
+}
+.ticket-body strong {
+  width: max-content;
+  margin-inline: -.8cqw;
+  padding-inline: .8cqw;
+  border-radius: 1cqw;
+  transition: color .18s, background-color .25s;
+}
+[data-match='mismatch'] .barcode span {
+  background: #ff692e;
+  box-shadow: 0 0 8px 2px #ff6826;
+}
+.batch-comparison {
+  min-height: 4.44em;
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.sourcing .batch-comparison p {
+  min-height: 0;
+  margin: 0;
+}
+.compliance[data-match] p { opacity: 1; color: #79ecc0; }
+.compliance[data-match='mismatch'] p { color: #ffa888; }
+.compare-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+}
+.compare-actions button {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  min-height: 37px;
+  color: var(--amber);
+  font-weight: 580;
+  font-size: 14px;
+  border-radius: 7px;
+  transition: transform .25s var(--ease), color .2s;
+}
+.compare-actions button:nth-child(2) { color: #c8d3e8; }
+.compare-actions button:hover { color: white; }
+@media (max-width: 730px) {
+  .batch-comparison { font-size: 15px; }
+}
+
+@media (max-width: 380px) {
+  .batch-comparison { min-height: calc(2.96em + 37px); }
 }

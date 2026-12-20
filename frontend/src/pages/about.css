@@ -1,0 +1,70 @@
+.about-page { padding-block: clamp(64px, 7vw, 103px) 90px; }
+.about-intro {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1.24fr) minmax(0, 1fr);
+  gap: 6%;
+  margin-bottom: 95px;
+}
+.about-intro h1 { font-size: clamp(45px, 5.35vw, 70px); }
+.about-intro .page-lead { max-width: 510px; margin-top: 23px; }
+.about-intro p + p { margin-top: 15px; }
+.about-page .page-next .text-link { color: var(--gold); font-size: 18px; }
+.address-art {
+  position: relative;
+  width: 100%;
+  margin-inline: auto;
+  aspect-ratio: 1.08;
+  isolation: isolate;
+}
+.address-art img {
+  width: 81%;
+  margin-left: auto;
+  filter: drop-shadow(0 18px 10px #0007);
+}
+.shipping-label {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  padding: 17px 22px 9px;
+  background: linear-gradient(145deg, #fffef8, #f9f1db);
+  color: #241e1a;
+  width: min(70%, 259px);
+  border-radius: 15px;
+  box-shadow: inset 0 1px 1px white, -2px 8px 17px #0005;
+  rotate: -6deg;
+  transition: transform .51s cubic-bezier(.21,1.31,.32,1);
+}
+.shipping-label:is(:hover,:focus-within) { transform: translateY(-7px) rotate(6deg); }
+.shipping-label > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 1.5px dashed #a9a391;
+  padding-bottom: 9px;
+}
+.shipping-label b { font: 800 21px/1 var(--font); letter-spacing: -.055em; color: #d74018; }
+.shipping-label span { text-transform: uppercase; font: 600 12px ui-monospace, monospace; letter-spacing: .04em; }
+.shipping-label address { font: 600 18px/1.36 var(--font); margin-block: 14px 8px; letter-spacing: -.03em; }
+.shipping-label address::selection { background: #ffcc4e; color: #130b04; }
+.shipping-label button { display: flex; align-items: center; min-height: 42px; gap: 7px; font-weight: 650; color: #685436; font-size: 14px; }
+.shipping-label button:hover { color: #af350a; }
+@media (max-width: 900px) {
+  .about-intro { gap: 3%; }
+  .about-intro .page-lead { font-size: 16px; }
+  .about-intro .actions { font-size: 14px; gap: 16px; }
+  .about-intro .site-button { padding-inline: 17px; font-size: 14px; }
+  .shipping-label address { font-size: 16px; }
+}
+@media (max-width: 760px) {
+  .about-page { padding-block: 43px 65px; }
+  .about-intro { grid-template-columns: minmax(0,1fr); gap: 47px; margin-bottom: 64px; }
+  .about-intro h1 { font-size: clamp(35px, 10vw, 60px); }
+  .about-intro .actions { margin-top: 22px; }
+  .address-art { max-width: 410px; }
+  .shipping-label { left: 3%; padding: 15px 17px 7px; }
+}
+@media (max-width: 355px) {
+  .about-intro .actions { gap: 12px; }
+  .about-intro .site-button { padding-inline: 13px; }
+}

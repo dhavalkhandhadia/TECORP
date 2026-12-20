@@ -1,0 +1,431 @@
+/* The focal plane is always 3 by 2. Every moving part and its hit target
+   shares the very same coordinate space in portrait, landscape and split view. */
+html:has(.plant-room[open]) {overflow:hidden}
+.plant-room {
+  --gold-edge:inset 0 1px 1px #fff9,inset 0 -1px 1px #c66f0d88,0 2px 4px #0008;
+  --key-edge:inset 0 1px .7px #ffffff3b,inset 0 -1px .8px #0004,0 1px 3px #0008,0 0 0 1px #0004;
+  --dark-key:linear-gradient(165deg,#48474a,#313134 76%);
+  --amber-key:linear-gradient(#ffda64,#ffb421);
+  --settle:cubic-bezier(.23,1.28,.36,1);
+  background:radial-gradient(ellipse at 32% 12%,#312b26 0%,#1b1a1b 37%,#111113 78%);
+  color:var(--text);
+  margin:0;
+  border:0;
+  padding:0;
+  width:100%;
+  height:100vh;
+  height:100dvh;
+  max-width:none;
+  max-height:none;
+  overflow:auto;
+  overscroll-behavior:contain;
+  font:550 15px/1.28 var(--font);
+  letter-spacing:-.018em;
+}
+.plant-room::backdrop {background:#101011}
+.plant-room[open] {animation:reveal-room .3s var(--ease-out)}
+.plant-room[data-overview=true]{background:radial-gradient(ellipse at 17% 7%,#423022 2%,#1e1a19 27%,#101012 75%)}
+.plant-room * {box-sizing:border-box}
+.plant-room-inner:focus {outline:none}
+.plant-room :focus-visible {outline-color:#ffda6b;outline-width:2px}
+.plant-room [hidden]{display:none}
+.plant-room img,.plant-room canvas {pointer-events:none;user-select:none;-webkit-user-select:none}
+.plant-room-inner {
+  box-sizing:border-box;
+  margin:auto;
+  max-width:1700px;
+  height:100%;
+  padding:max(17px,env(safe-area-inset-top)) max(26px,env(safe-area-inset-right)) max(22px,env(safe-area-inset-bottom)) max(26px,env(safe-area-inset-left));
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:auto minmax(214px,1fr) auto;
+  gap:17px;
+}
+.plant-bar,.room-key,.room-areas,.room-areas button,.room-tools,.work-index,.work-index button,.plant-console,.part-readout a,.outcome,.fit-selector,.plant-controls,.wheel-control,.wheel-control button,.bench-action,.starter-keys,.inspect-key,.exposure-error button {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.plant-bar,.plant-console {
+  position:relative;
+  z-index:2;
+  margin-inline:auto;
+  width:min(100%,1180px);
+  justify-content:space-between;
+}
+.plant-room :where(button,a) {transition:transform .32s var(--settle),filter .24s,color .2s}
+.plant-room :where(button,a):hover {filter:brightness(1.14)}
+.plant-room :where(button):active {transform:scale(.953);filter:brightness(.92)}
+.room-tools {gap:10px}
+.room-key,.bench-action,.inspect-key,.exposure-error button {
+  background:var(--dark-key);
+  color:#faf9f8;
+  border-radius:40px;
+  box-shadow:var(--key-edge);
+  gap:8px;
+  min-width:44px;
+  height:44px;
+}
+.back-room,.player {padding:0 18px}
+.back-room {padding-left:14px}
+.back-room svg,.previous svg {rotate:180deg}
+.player {position:relative;overflow:hidden}
+.player svg {color:var(--gold);fill:var(--gold);stroke-linejoin:round}
+.player i {position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--gold);transform:scaleX(0);transform-origin:0 50%}
+.room-areas,.fit-selector {
+  background:#101012;
+  border-radius:28px;
+  box-shadow:inset 0 2px 4px #000b,0 1px 1px #ffffff29;
+}
+.room-areas {position:absolute;left:50%;translate:-50% 0;gap:1px;padding:3px}
+.room-areas button {height:40px;width:40px;color:#bdbbc1;border-radius:50%}
+.room-areas span,.work-stud span,.work-index span {
+  display:grid;place-items:center;
+  border-radius:50%;
+  width:34px;height:34px;
+  font:650 15px/1 var(--font);
+  transition:color .22s,transform .42s var(--settle),box-shadow .28s;
+}
+.room-areas button:hover {color:#fff}
+.room-areas button:hover span {background:#303033}
+.room-areas button[aria-pressed=true] span,.work-stud span,.work-index button[data-hover=true] span {
+  color:#2e1c07;
+  background:var(--amber-key);
+  box-shadow:var(--gold-edge);
+}
+.plant-shot {
+  position:relative;
+  container-type:size;
+  width:100%;
+  min-height:0;
+  user-select:none;
+  -webkit-user-select:none;
+}
+.viewfinder {
+  position:absolute;
+  top:50%;
+  left:50%;
+  translate:-50% -50%;
+  width:min(100%,150cqh);
+  aspect-ratio:1.5;
+  border-radius:clamp(17px,2.75cqh,30px);
+  overflow:hidden;
+  isolation:isolate;
+  background:#19191a;
+  box-shadow:0 1px 0 #ffffff18,0 10px 36px #0004;
+  animation:expose .42s var(--ease-out);
+}
+.exposure,.exposure-art,.exposure .proof,.apparatus,.printed-gauge,.clamp-rig,.work-stops {
+  position:absolute;inset:0;width:100%;height:100%;
+}
+.cast-marks {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;isolation:isolate}
+.plant-room[data-overview=true][data-clean=true] .cast-marks,.plant:has(.image-description) .cast-marks {display:none}
+.exposure-art {opacity:0}
+.exposure-art[data-ready=true] {opacity:1}
+.apparatus[data-ready=false] {visibility:hidden}
+.exposure-wait {position:absolute;left:50%;top:50%;translate:-50% -50%;pointer-events:none;border:2px solid #0006;border-top-color:#ffd55c; border-radius:100px;width:30px;height:30px;animation:waiting-plate .75s .34s infinite linear backwards}
+.exposure-error {position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:20px;text-align:center;padding:24px;background:#19191b}
+.exposure-error button {padding:0 14px}
+@keyframes waiting-plate {0%{transform:rotate(0);opacity:0}10%{opacity:1}100%{opacity:1;transform:rotate(360deg)}}
+@keyframes reveal-room {from {opacity:0}}
+@keyframes expose {from {opacity:.24;filter:blur(5px)} 65%{filter:none} to{opacity:1}}
+/* Pin and key use the same amber cap. Title only appears on intent. */
+.work-stud {position:absolute;width:54px;height:54px;display:grid;place-items:center;translate:-50% -50%;border-radius:50%}
+.work-stud span {
+  font-size:16px;width:36px;height:36px;
+  box-shadow:inset 0 1px 1px #fffc,inset 0 -1px #cd731a,0 0 0 3px #211c19,0 0 0 4px #ffffff59,0 4px 8px #0008;
+}
+.work-stud b {
+  position:absolute;
+  top:calc(100% + 1px);
+  left:50%;translate:-50% -4px;
+  white-space:nowrap;
+  padding:7px 11px;
+  background:#18171a;
+  border-radius:22px;
+  box-shadow:var(--key-edge);
+  font:540 14px var(--font);
+  pointer-events:none;
+  visibility:hidden;
+  opacity:0;
+  transition:translate .31s var(--settle),opacity .2s,visibility .21s;
+}
+.work-stud[data-hover=true] {z-index:2}
+.work-stud[data-hover=true] span {transform:scale(1.14)}
+.work-stud[data-hover=true] b {opacity:1;visibility:visible;translate:-50% 0}
+.work-index {
+  margin-inline:auto;
+  gap:clamp(5px,1.7vw,26px);
+  font:550 clamp(14px,1.2vw,16px) var(--font);
+  color:#ebe9e8;
+}
+.work-index button {gap:10px;border-radius:40px;min-height:48px;padding-inline:9px}
+.work-index span {background:var(--dark-key);box-shadow:var(--key-edge);color:var(--gold)}
+.plant-title,.work-area,.work-index small,.work-index svg {display:none}
+.plant-room[data-clean=true] .plant-room-inner {grid-template-rows:auto minmax(205px,1fr)}
+.plant-room[data-clean=true] .plant-hit {visibility:hidden}
+.plant-room[data-clean=true] .viewfinder {box-shadow:none;border-radius:0}
+.plant-console {
+  width:min(100%,950px);
+  gap:18px;
+}
+.part-readout {min-width:244px}
+.part-readout a {justify-content:flex-start;gap:7px}
+.part-readout a svg {color:#b7b5b1}
+.part-readout a:hover svg {color:var(--gold)}
+.part-readout h2 {font:575 clamp(21px,2vw,26px)/1.18 var(--font);letter-spacing:-.042em}
+.outcome {
+  justify-content:flex-start;
+  gap:8px;margin-top:6px;
+  font-size:15px;color:#cac8c8;
+  font-weight:465;
+  font-variant-numeric:tabular-nums;
+}
+.outcome i,.starter-keys i {
+  position:relative;
+  width:8px;height:8px;
+  color:#ffc54d;
+  border-radius:50%;
+  background:currentColor;
+  box-shadow:0 0 10px currentColor,inset 0 -1px #0004;
+}
+.outcome i::before,.starter-keys i::before {content:"";position:absolute;inset:1px 2px 55%;border-radius:50%;background:#fff9}
+.outcome i {animation:result-light .4s var(--settle)}
+@keyframes result-light {from {transform:scale(.35)} 60% {transform:scale(1.33)}}
+.outcome[data-state=ok] i {color:#75deb2}
+.outcome[data-state=attention] i {color:#ff855a}
+.outcome strong {color:var(--gold);font-weight:590}
+.outcome[data-state=attention] strong {color:#ff9674}
+.fit-selector {position:relative;padding:4px;isolation:isolate}
+.fit-selector button {
+  color:#b7b7bf;width:90px;height:42px;
+  border-radius:24px;transition:color .2s;
+}
+.fit-selector button[aria-pressed=true] {color:#fff}
+.fit-selector::before {
+  content:"";
+  z-index:-1;
+  position:absolute;
+  inset:4px auto 4px 4px;
+  width:calc(50% - 4px);
+  background:var(--dark-key);
+  border-radius:25px;box-shadow:var(--key-edge);
+  transition:translate .41s var(--settle);
+}
+.fit-selector[data-fitted=false]::before {translate:100% 0}
+.plant-controls {width:243px;justify-content:flex-end}
+.wheel-control {width:100%;gap:11px}
+.wheel-control button {min-width:42px;height:44px;border-radius:50%;background:var(--dark-key);box-shadow:var(--key-edge)}
+.wheel-control input {min-width:45px;width:100%;height:44px;cursor:ew-resize;appearance:none;background:transparent;accent-color:var(--gold)}
+.wheel-control input::-webkit-slider-runnable-track {border-radius:4px;height:6px;background:linear-gradient(90deg,#ffbf36 0 var(--level),#09090a var(--level));box-shadow:0 1px #fff3,inset 0 1px 2px #0005}
+.wheel-control input::-webkit-slider-thumb {appearance:none;margin-top:-8px;width:22px;height:22px;border-radius:50%;background:linear-gradient(#fafafa,#ddd);box-shadow:inset 0 1px 1px #fff,0 2px 5px #0007}
+.bench-action {height:49px;min-width:166px;background:var(--amber-key);color:#2b1c08;box-shadow:var(--gold-edge);font-weight:620;padding:0 15px}
+.starter-keys {gap:10px}
+.starter-keys .bench-action,.inspect-key {height:48px;min-width:103px}
+.starter-keys i {color:#254437;background:#205332;box-shadow:inset 0 1px 3px #0008}
+.starter-keys [data-running=true] i {color:#a32713;background:currentColor}
+.inspect-key[aria-pressed=true] {color:var(--gold)}
+/* Hotspots are transparent. Light on the actual grip, pilot and glass is
+   the feedback, with an equivalent keyboard control in the plinth. */
+.plant-hit {position:absolute;border-radius:50%;touch-action:manipulation;min-width:40px;min-height:40px;translate:-50% -50%;cursor:pointer}
+.plant-hit:focus-visible {outline:3px solid #ffdb64;outline-offset:1px;box-shadow:0 0 0 5px #1c130da3}
+.pressure-spindle,.motor-rotor {position:absolute}
+.pressure-spindle {left:30.7291667%;top:34.1796875%;width:34.375%;height:30.859375%;pointer-events:none}
+.pressure-spindle canvas,.pressure-spindle img {position:absolute;inset:0;width:100%;height:100%}
+.pressure-spindle:has([data-frame]) img {display:none}
+.printed-gauge {pointer-events:none}
+.hit-valve {left:47.92%;top:49.6%;width:35%;height:33%;touch-action:none;cursor:grab}
+.hit-valve:active,.hit-clamp:active {cursor:grabbing}
+.apparatus:has(.hit-valve:hover) .pressure-spindle {filter:brightness(1.05)}
+.isolator-rig {
+  position:absolute;left:8.46354167%;top:25.29296875%;width:27.86458333%;height:55.859375%;
+  filter:drop-shadow(-.22em .42em .42em #1d0a0066) drop-shadow(0 .08em .1em #190b0066);
+}
+.hit-isolator {left:20.4%;top:41.5%;width:19.4%;height:28%}
+.hit-lock {left:22.3%;top:62.4%;width:16%;height:23%;border-radius:14%}
+.hit-clamp {left:47%;top:66%;width:46%;height:40%;border-radius:25%;touch-action:none;cursor:grab}
+.hit-clamp.applied {left:37%;top:51%;width:53%;height:34%}
+.hit-tab {left:14%;top:53%;width:19%;height:14%}
+.panel-rig {
+  position:absolute;left:63.54166667%;top:0;width:36.45833333%;height:68.359375%;
+  filter:drop-shadow(-.18em .3em .31em #100a0570);
+}
+.hit-start,.hit-stop {top:43.7%;width:8.1%;height:12.1%}
+.hit-start {left:min(74.3%,calc(80% - 21px))}
+.hit-stop {left:max(85.7%,calc(80% + 21px))}
+.hit-badge {left:79.8%;top:16.3%;width:9%;height:14%}
+.hit-panel {left:80.4%;top:35%;width:24%;height:55%;border-radius:10%}
+.hit-start span,.hit-stop span,.lock-stop {position:absolute;inset:12%;border-radius:50%}
+.hit-start:active span,.hit-stop:active span,.pushed {box-shadow:inset 1px 4px 10px #000a}
+.pushed {animation:push .37s ease-out forwards}
+@keyframes push {from{opacity:1}to{opacity:0}}
+.lock-stop {inset:0;border-radius:45%;animation:hold .5s ease-out forwards}
+@keyframes hold {0%{opacity:1;box-shadow:inset 10px 0 30px #ffd58588}30%{box-shadow:inset 2px 0 18px #ffaf4a70}100%{opacity:0}}
+.earthing-light,.coil,.motor-lamp {position:absolute;pointer-events:none;translate:-50% -50%}
+.earthing-light,.motor-lamp {border-radius:50%}
+.earthing-light {top:39.3%;height:10.8%;width:7.2%;animation:confirm-lamp .61s ease-out both}
+.earthing-light.pass {left:77.5%;color:#64ff85}
+.earthing-light.block {left:87.3%;color:#ff321e}
+@keyframes confirm-lamp {0%{box-shadow:none}44%{box-shadow:0 0 28px currentColor;opacity:.65}100%{box-shadow:0 0 9px currentColor;opacity:.18}}
+.motor-lamp {left:79.65%;top:30.32%;width:3.88%;height:5.92%;background:radial-gradient(ellipse at 29% 11%,#67502fbb,#1d1105ed 56%,#291305aa);transition:opacity .14s,box-shadow .14s}
+.motor-lamp[data-live=true] {background:#ffcf583d;box-shadow:0 0 23px 2px #ff951db0}
+.coil {left:80%;top:37.6%;width:2%;height:2.7%;border-radius:9%;box-shadow:inset 0 0 1px #0004;transition:box-shadow .12s}
+.coil[data-live=true] {box-shadow:inset 0 3px 6px #48260ae6,0 1px #ffce73aa}
+.plant-room[data-paused=true] * {animation-play-state:paused}
+@media(max-width:850px){
+  .plant-room-inner {padding-inline:14px}
+  .plant-console {gap:10px}
+  .part-readout {min-width:215px}
+  .plant-controls {width:214px}
+  .fit-selector button {width:80px}
+  .work-index {gap:9px}
+  .work-index button {padding-inline:0}
+}
+@media(max-width:720px){
+  .plant-room {font-size:14px}
+  .plant-room-inner {padding: max(14px,env(safe-area-inset-top)) 12px max(22px,env(safe-area-inset-bottom));gap:16px;grid-template-rows:auto minmax(184px,1fr) auto auto}
+  .plant-room[data-overview=true] .plant-room-inner {grid-template-rows:auto minmax(190px,1fr) auto}
+  .plant-room[data-clean=true] .plant-room-inner {grid-template-rows:auto minmax(185px,1fr)}
+  .plant-bar {display:contents}
+  .back-room {grid-row:1;grid-column:1;justify-self:start}
+  .room-tools {grid-row:1;grid-column:1;justify-self:end;gap:8px}
+  .room-areas {position:relative;left:0;translate:0;grid-row:4;margin:auto}
+  .room-areas button {height:42px;width:44px}
+  .work-index {display:grid;grid-template-columns:1fr 1fr;gap:9px 16px;width:min(100%,410px)}
+  .work-index button {justify-content:flex-start;gap:9px}
+  .work-index span {width:31px;height:31px;flex:none}
+  .work-stud span {font-size:14px;width:29px;height:29px}
+  .work-stud b {font-size:12px;padding:5px 9px;top:calc(100% - 5px)}
+  .work-stud {width:48px;height:48px}
+  .plant-console {flex-wrap:wrap;justify-content:center;gap:13px}
+  .part-readout {width:100%;text-align:center}
+  .part-readout h2 {font-size:23px}
+  .part-readout a,.outcome {justify-content:center}
+  .outcome {font-size:15px;margin-top:5px}
+  .plant-controls {width:auto;min-width:150px}
+  .bench-action {min-width:150px}
+  .fit-selector button {width:74px}
+  .wheel-control {width:174px;gap:8px}
+  .inspect-key,.starter-keys .bench-action {min-width:82px;padding:0 10px}
+  .starter-keys {gap:8px}
+}
+@media(max-width:375px){
+  .player,.back-room {padding:0 12px;gap:6px}
+  .room-tools {gap:6px}
+  .work-index {font-size:13px;gap:6px}
+  .work-index button {gap:6px}
+  .work-index span {width:27px;height:27px;font-size:13px}
+  .fit-selector button {width:67px}
+  .plant-controls,.bench-action {min-width:130px}
+  .plant-console {gap:11px}
+  .wheel-control {width:150px;gap:6px}
+  .wheel-control button {min-width:38px;height:40px}
+  .starter-keys {gap:6px}
+  .starter-keys .bench-action,.inspect-key {min-width:76px;padding:0 9px;gap:4px}
+}
+/* Portrait keeps the name, the equipment and its controls together. The
+   extra height belongs to the selector and to touch targets, not the crop. */
+@media (max-width:720px) and (min-height:650px), (min-height:870px) and (max-aspect-ratio:9/10) {
+  .plant-room {
+    --portrait-gap:clamp(12px,2.3dvh,23px);
+    --portrait-key:min(86vw,470px);
+    --portrait-top:clamp(6px,calc(5dvh - 30px),25px);
+  }
+  .plant-room-inner {
+    padding-inline:max(12px,2.3vw);
+    max-width:890px;
+  }
+  .plant-room[data-clean=false] .plant-room-inner {
+    display:grid;
+    gap:0;
+    grid-template-rows:44px minmax(var(--portrait-top),1fr) auto auto minmax(166px,66vw) auto auto minmax(var(--portrait-top),1fr) auto;
+    grid-template-columns:minmax(0,1fr);
+    justify-items:center;
+  }
+  .plant-room[data-overview=true][data-clean=false] .plant-room-inner {
+    grid-template-rows:44px minmax(8px,1fr) auto minmax(180px,66vw) auto minmax(0,1fr);
+  }
+  .plant-bar,.plant-console,.part-readout {display:contents}
+  .plant-room .room-tools {grid-column:1;grid-row:1;justify-self:end}
+  .plant-room .back-room {grid-column:1;grid-row:1;justify-self:start}
+  .part-readout h2,.plant-title {
+    display:block;
+    align-self:end;
+    grid-row:3;
+    font:590 clamp(26px,7.35vw,38px)/1.15 var(--font);
+    letter-spacing:-.054em;
+    margin-bottom:var(--portrait-gap);
+    text-align:center;
+  }
+  .part-readout h2 svg {width:.69em;height:.69em}
+  .plant-title {font-size:clamp(32px,9vw,45px)}
+  .plant-title span {color:var(--gold)}
+  .work-area {display:block;font:530 clamp(14px,3.68vw,17px)/1.1 var(--font);color:#cfcbc6;margin:0 0 8px;letter-spacing:-.02em}
+  .fit-selector {
+    grid-row:4;
+    width:min(64vw,320px);
+    margin-bottom:var(--portrait-gap);
+  }
+  .fit-selector button {width:50%;font-size:15px}
+  .plant-room[data-clean=false] .plant-shot {grid-row:5}
+  .plant-room[data-overview=true][data-clean=false] .plant-shot {grid-row:4}
+  .outcome {grid-row:6;justify-content:center;margin-block:var(--portrait-gap);font-size:clamp(17px,4.75vw,20px);letter-spacing:-.022em}
+  .outcome i {width:10px;height:10px}
+  .plant-controls {grid-row:7;width:var(--portrait-key);font-size:16px;justify-content:center}
+  .wheel-control,.starter-keys {width:100%;gap:14px}
+  .wheel-control button {min-width:48px;height:48px}
+  .wheel-control input::-webkit-slider-thumb {width:26px;height:26px;margin-top:-10px}
+  .bench-action {min-width:68%;height:52px}
+  .starter-keys .bench-action,.inspect-key {flex:1;min-width:0;height:52px;gap:8px}
+  .room-areas {position:relative;grid-row:9;left:0;translate:none;margin-inline:auto;width:min(86vw,344px);justify-content:space-between;padding:4px 6px}
+  .room-areas button {height:44px;width:clamp(41px,13vw,51px)}
+  .room-areas span {width:38px;height:38px;font-size:16px}
+  .work-index {margin-top:var(--portrait-gap);grid-row:5;width:min(100%,530px);gap:6px 14px}
+  .work-index button {padding-inline:4px}
+}
+@media (min-height:732px) and (max-aspect-ratio: 7/10), (min-height:985px) and (max-aspect-ratio: 4/5){
+  .work-index {display:grid;grid-template-columns:1fr;gap:0;padding-inline:min(2vw,20px);text-align:left}
+  .work-index button {justify-content:flex-start;border-radius:0;min-height:clamp(57px,7.78dvh,80px);font-size:clamp(16px,4.18vw,19px);line-height:1.16;gap:15px;text-align:left}
+  .work-index button:not(:last-child) {border-bottom:1px solid #ffffff15}
+  .work-index button:active {transform:scale(.979)}
+  .work-index button div {display:grid;gap:3px}
+  .work-index small {display:block;color:#b7b5b8;font-size:.83em;font-weight:445}
+  .work-index svg {display:block;color:#a7a5a4;margin-left:auto}
+  .work-index span {width:35px;height:35px;font-size:15px}
+}
+@media(max-height:525px) and (min-width:560px){
+  .plant-room-inner,.plant-room[data-overview=true] .plant-room-inner,.plant-room[data-clean=true] .plant-room-inner {padding:9px max(15px,env(safe-area-inset-right)) 9px max(15px,env(safe-area-inset-left));gap:7px;grid-template-rows:auto minmax(166px,1fr) auto}
+  .plant-room[data-clean=true] .plant-room-inner {grid-template-rows:auto minmax(164px,1fr)}
+  .plant-bar {display:flex}
+  .room-areas {grid-row:auto;position:static;translate:none;margin:0}
+  .room-areas button {width:33px;height:34px}
+  .room-areas span {width:28px;height:28px;font-size:13px}
+  .work-index {display:flex;width:100%;gap:13px;font-size:13px}
+  .work-index button {min-height:40px;gap:6px;padding:0}
+  .work-index span {width:26px;height:26px;font-size:13px}
+  .plant-console {display:flex;flex-wrap:nowrap;gap:8px;justify-content:space-between}
+  .part-readout {text-align:left;min-width:166px;width:auto}
+  .part-readout a,.outcome {justify-content:flex-start}
+  .part-readout h2 {font-size:17px}
+  .outcome {font-size:13px;margin-top:3px}
+  .fit-selector button {width:67px;height:36px}
+  .plant-controls,.wheel-control {width:175px}
+  .starter-keys .bench-action,.inspect-key {min-width:78px}
+  .bench-action,.inspect-key {height:41px}
+}
+@media(max-width:559px) and (max-height:508px){
+  .plant-room-inner, .plant-room[data-overview=true] .plant-room-inner {padding:7px 8px; gap:6px;grid-template-rows:auto minmax(120px,1fr) auto auto}
+  .plant-room[data-overview=true] .plant-room-inner {grid-template-rows:auto minmax(125px,1fr) auto}
+  .room-tools {gap:5px}
+  .room-key,.room-areas button,.plant-controls button,.fit-selector button {height:38px}
+  .back-room,.player {padding-inline:12px;gap:5px}
+  .plant-console {gap:6px}
+  .part-readout h2 {font-size:18px}
+  .outcome {font-size:14px;margin-top:2px}
+  .fit-selector button {width:64px}
+  .plant-controls {min-width:0}
+  .starter-keys .bench-action,.inspect-key {min-width:0;padding-inline:7px;gap:5px}
+  .wheel-control {width:155px}
+  .wheel-control button {min-width:38px}
+}
+@media (prefers-reduced-motion: reduce){.plant-room *,.plant-room {animation:none;transition:none}}

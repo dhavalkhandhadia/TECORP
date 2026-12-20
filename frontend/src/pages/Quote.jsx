@@ -1,40 +1,43 @@
-import { useLocation } from 'react-router-dom'
+import { useRef, useState } from 'react'
+import { useLocation, useOutletContext } from 'react-router-dom'
 import { salesEmail } from '../config/contact'
-import { useState } from 'react'
-import IllustrationSlot from '../components/IllustrationSlot.jsx'
+import { emailDraft, requirementsFrom } from '../config/enquiry'
+import Envelope from '../components/Envelope'
+import Icon from '../components/SourcingIcon'
+import './quote.css'
 
-const initialForm = {
-  name: '',
-  company: '',
-  email: '',
-  phone: '',
-  requirements: '',
-}
+const fields = [
+  ['name', 'Full name', 'text', 'name'],
+  ['company', 'Company', 'text', 'organization'],
+  ['email', 'Email address', 'email', 'email'],
+  ['phone', 'Phone', 'tel', 'tel'],
+]
 
-function Quote() {
+export default function Quote() {
   const { state } = useLocation()
-  const [form, setForm] = useState(() => ({ ...initialForm, requirements: state?.brief || '' }))
+  const selection = useOutletContext()
+  const [form, setForm] = useState(() => ({
+    name: '',
+    company: '',
+    email: '',
+    phone: '',
+    requirements: requirementsFrom(state, selection),
+  }))
   const [status, setStatus] = useState('')
-  const body = [
-    'Please quote for the following requirements.',
-    form.requirements,
-    form.name,
-    form.company,
-    form.email,
-    form.phone,
-  ].filter(Boolean).join('\r\n')
+  const preview = useRef(null)
+  const { body, href } = emailDraft(form)
+  const firstLine = form.requirements.split('\n')[0].replace(/^(Product group|Item):\s*/, '')
 
-  function handleChange(event) {
-    const { name, value } = event.target
+  function update(event) {
     setStatus('')
-    setForm((prev) => ({ ...prev, [name]: value }))
+    const { name, value } = event.target
+    setForm((previous) => ({ ...previous, [name]: value }))
   }
 
-  function handleSubmit(event) {
+  function openDraft(event) {
     event.preventDefault()
-    const subject = encodeURIComponent('Quote request from ' + form.company)
-    window.location.href = `mailto:${salesEmail}?subject=${subject}&body=${encodeURIComponent(body)}`
     setStatus('Review and send in your email app. If it didn’t open, copy the request below.')
+    window.location.href = href
   }
 
   async function copyRequest() {
@@ -42,136 +45,89 @@ function Quote() {
       await navigator.clipboard.writeText(body)
       setStatus('Copied. Paste your request into an email to ' + salesEmail + '.')
     } catch {
-      setStatus('Select and copy the request below.')
+      setStatus('Select and copy this request, then paste it into your email app.')
+      requestAnimationFrame(() => {
+        preview.current?.focus()
+        preview.current?.select()
+      })
     }
   }
 
   return (
-    <main className="bg-[#07080C] text-[#F5F6FA]">
-      <section className="border-b border-[#14151E] bg-[linear-gradient(170deg,#161922_0%,#08090f_100%)]">
-        <div className="mx-auto flex  w-full max-w-[1152px] flex-col gap-8 px-5 pb-16 pt-14 md:px-10 lg:px-12">
-          <p className="text-[0.7rem] font-semibold uppercase tracking-[0.06em] text-[#8A8FA1]">Request a Quote</p>
-          <div className="grid grid-cols-1 gap-10 items-center lg:grid-cols-[1.05fr_0.95fr] lg:items-start lg:gap-20">
-            <div className="space-y-6">
-              <h1 className="text-4xl font-semibold leading-snug text-[#F5F6FA] sm:text-5xl">
-                Request a quote for your parts list.
-              </h1>
-              <p className="max-w-xl text-base leading-relaxed text-[#C0C3CE]">
-                Include part numbers, quantities and your delivery date. You can attach drawings or a bill of materials in your email app.
-              </p>
-              
-              <IllustrationSlot
-                src="/media/quote-illustration.svg"
-                alt="RFQ workflow illustration"
-                className="flex h-[260px] w-full items-center justify-center rounded-[28px] px-6"
-                imgClassName="scale-[1.15] lg:scale-125"
-              />
-              <div className="mt-10  grid items-center gap-4 rounded-[28px] border border-[#1F2130] bg-[rgba(14,15,23,0.88)] p-6 text-sm text-[#B7BAC5] shadow-[0_40px_120px_rgba(0,0,0,0.55)]">
-                <p className="text-[0.7rem] uppercase tracking-[0.06em] text-[#8A8FA1]">What to include</p>
-                <ul className="list-disc space-y-2 pl-5">
-                  <li>Bill of materials or key components with target specs.</li>
-                  <li>Compliance requirements (ATEX, IECEx, SIL, UL, etc.).</li>
-                  <li>Target delivery location and timeline.</li>
-                </ul>
-              </div>
-            </div>
-            <div className="rounded-[32px] border border-[#1F2130] bg-[rgba(10,11,16,0.92)] min-w-0 p-5 sm:p-8 scroll-mt-24 shadow-[0_40px_120px_rgba(0,0,0,0.55)]" id="contact">
-              <form className="space-y-5" onSubmit={handleSubmit}>
-                <div className="grid gap-2">
-                  <label className="text-[0.7rem] uppercase tracking-[0.06em] text-[#8A8FA1]" htmlFor="name">
-                    Full Name
-                  </label>
-                  <input
-                    id="name"
-                    name="name"
-                    value={form.name}
-                    onChange={handleChange}
-                    required
-                    className="min-w-0 rounded-xl border border-[#1F2130] bg-[#0B0C12] px-4 py-3 text-sm text-[#F5F6FA] focus:border-[#FFC628] focus:outline-none"
-                    placeholder="Jane Doe"
-                  />
-                </div>
-                <div className="grid gap-2">
-                  <label className="text-[0.7rem] uppercase tracking-[0.06em] text-[#8A8FA1]" htmlFor="company">
-                    Company
-                  </label>
-                  <input
-                    id="company"
-                    name="company"
-                    value={form.company}
-                    onChange={handleChange}
-                    required
-                    className="min-w-0 rounded-xl border border-[#1F2130] bg-[#0B0C12] px-4 py-3 text-sm text-[#F5F6FA] focus:border-[#FFC628] focus:outline-none"
-                    placeholder="ABC Petrochem"
-                  />
-                </div>
-                <div className="grid gap-2 sm:grid-cols-2 sm:gap-4">
-                  <div className="grid gap-2">
-                    <label className="text-[0.7rem] uppercase tracking-[0.06em] text-[#8A8FA1]" htmlFor="email">
-                      Email
-                    </label>
-                    <input
-                      id="email"
-                      name="email"
-                      type="email"
-                      value={form.email}
-                      onChange={handleChange}
-                      required
-                      className="min-w-0 rounded-xl border border-[#1F2130] bg-[#0B0C12] px-4 py-3 text-sm text-[#F5F6FA] focus:border-[#FFC628] focus:outline-none"
-                      placeholder="you@company.com"
-                    />
-                  </div>
-                  <div className="grid gap-2">
-                    <label className="text-[0.7rem] uppercase tracking-[0.06em] text-[#8A8FA1]" htmlFor="phone">
-                      Phone
-                    </label>
-                    <input
-                      id="phone"
-                      name="phone"
-                      value={form.phone}
-                      onChange={handleChange}
-                      className="min-w-0 rounded-xl border border-[#1F2130] bg-[#0B0C12] px-4 py-3 text-sm text-[#F5F6FA] focus:border-[#FFC628] focus:outline-none"
-                      placeholder="+91 98765 43210"
-                    />
-                  </div>
-                </div>
-                <div className="grid gap-2">
-                  <label className="text-[0.7rem] uppercase tracking-[0.06em] text-[#8A8FA1]" htmlFor="requirements">
-                    Project Requirements
-                  </label>
-                  <textarea
-                    id="requirements"
-                    name="requirements"
-                    rows="5"
-                    value={form.requirements}
-                    onChange={handleChange}
-                    required
-                    className="resize-none min-w-0 rounded-xl border border-[#1F2130] bg-[#0B0C12] px-4 py-3 text-sm text-[#F5F6FA] focus:border-[#FFC628] focus:outline-none"
-                    placeholder="Share critical components, certification expectations, and delivery targets."
-                  />
-                </div>
-                <button
-                  type="submit"
-                  className="w-full cursor-pointer rounded-full bg-[#FFC628] px-5 py-3 text-[0.72rem] font-semibold uppercase tracking-[0.06em] text-[#0B0C0F] transition-colors duration-200 hover:bg-[#f1b717]"
-                >
-                  Open email draft
-                </button>
-              </form>
-              <p className="mt-4 text-sm">
-                Send your request to <a className="text-[#FFC628] underline" href={`mailto:${salesEmail}`}>{salesEmail}</a> from your email app.
-              </p>
-              <button type="button" className="mt-3 text-sm underline" onClick={copyRequest}>Copy request</button>
-              <p role="status" className="mt-3 text-sm">{status}</p>
-              {status && (
-                <textarea aria-label="Request text" readOnly value={body} rows={6}
-                  className="mt-3 w-full rounded-xl bg-black/40 p-4 text-sm" onFocus={e => e.target.select()} />
-              )}
-            </div>
-          </div>
+    <main className="wrap quote-page">
+      <div className="quote-heading">
+        <h1 className="page-heading">
+          Request a quote<span>.</span>
+        </h1>
+        <p className="page-lead">
+          Prepare an editable email to our team in Valsad. You can attach drawings or a parts list before you
+          send it.
+        </p>
+        <a className="text-link" href={'mailto:' + salesEmail}>
+          {salesEmail} <Icon name="open" size={16} />
+        </a>
+        <div className="quote-art">
+          <Envelope line1={form.company || 'Parts list'} line2={firstLine || 'Valsad'} priority="high" />
         </div>
-      </section>
+      </div>
+      <div className="request-panel" id="contact">
+        <form onSubmit={openDraft}>
+          <div className="contact-fields">
+            {fields.map(([id, label, type, autoComplete]) => (
+              <label key={id} htmlFor={id}>
+                <span>
+                  {label}
+                  {id === 'phone' && <small>Optional</small>}
+                </span>
+                <input
+                  id={id}
+                  name={id}
+                  type={type}
+                  autoComplete={autoComplete}
+                  required={id !== 'phone'}
+                  pattern={type === 'text' ? '.*\\S.*' : undefined}
+                  value={form[id]}
+                  onChange={update}
+                />
+              </label>
+            ))}
+          </div>
+          <label htmlFor="requirements">
+            <span>What do you need?</span>
+            <textarea
+              rows="6"
+              id="requirements"
+              name="requirements"
+              value={form.requirements}
+              onChange={update}
+              required
+              placeholder="Part numbers, quantities, delivery location, target date and any documents you need."
+            />
+          </label>
+          <p>This opens a draft. You decide when to send it.</p>
+          <div className="actions">
+            <button className="site-button" type="submit">
+              Open email draft <Icon name="open" size={17} />
+            </button>
+            <button className="text-link" type="button" onClick={copyRequest}>
+              <Icon name="copy" size={17} />
+              Copy request
+            </button>
+          </div>
+        </form>
+        <p role="status">{status}</p>
+        {status && (
+          <textarea
+            className="request-text"
+            aria-label="Request text"
+            ref={preview}
+            value={body}
+            readOnly
+            rows={7}
+            onFocus={(event) => event.target.select()}
+          />
+        )}
+      </div>
     </main>
   )
 }
-
-export default Quote

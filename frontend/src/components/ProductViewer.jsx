@@ -1,3 +1,4 @@
+import MediaImage from './MediaImage'
 import { useId, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useReducedMotion, useSpring, useTransform } from 'framer-motion'
@@ -6,7 +7,6 @@ import './product-viewer.css'
 import { productLines } from '../config/products'
 
 const requestDetails = {
-  automation: ['Output signal', 'Range', 'Connection'],
   cables: ['Core size', 'Cable type', 'Length'],
   earthing: ['Clamp type', 'Model', 'Cable length'],
   safety: ['Lock size', 'Hasp type', 'Quantity'],
@@ -17,17 +17,9 @@ const count = productLines.length
 const wrap = (value) => ((value % count) + count) % count
 const distance = (value) => wrap(value + count / 2) - count / 2
 
-// The cutouts here are deliberately softer than the catalogue product photos.
 // Annotation anchors are percentages of the square illustrations.
 const parts = {
-  automation: {
-    image: 'meter',
-    pins: [
-      [13, 34],
-      [71, 42],
-      [52, 90],
-    ],
-  },
+  automation: { image: 'meter' },
   cables: {
     image: 'cable',
     pins: [
@@ -62,14 +54,21 @@ const parts = {
   },
 }
 const annotations = {
-  automation: 'For a transmitter quote, include the pressure range, signal and connection.',
-  cables: 'Send the cable type, core count, cross-section and length in metres.',
-  earthing: 'Share the monitor model, clamp type and cable length for your tanker bay.',
-  safety: 'Tell us the shackle size, hasp type and number of locks you need.',
-  piping: 'Specify the conduit diameter, material and fittings for the run.',
+  cables: 'Include the size, cores and length.',
+  earthing: 'Specify the monitor and clamp.',
+  safety: 'Include shackle size and quantity.',
+  piping: 'Share the diameter and material.',
 }
 
-function Readout({ probe }) {
+const summaries = {
+  automation: 'Test the pressure transmitter.',
+  cables: 'Power and instrumentation cables.',
+  earthing: 'Monitors, cables and clamps.',
+  safety: 'Padlocks, hasps and safety tags.',
+  piping: 'Conduits, fittings and supports.',
+}
+
+function Readout({ probe, pressure }) {
   const reading = useTransform(probe, (value) => (6.25 + value * 2.8).toFixed(2))
   return (
     <svg className="readout" viewBox="0 0 275 275">
@@ -84,13 +83,13 @@ function Readout({ probe }) {
           fontFamily="Geist, sans-serif"
           fill="#2a5350"
         >
-          {reading}
+          {pressure === null ? reading : pressure.toFixed(2)}
         </motion.text>
       </g>
     </svg>
   )
 }
-function Product({ item, i, position, probe }) {
+function Product({ item, i, position, probe, pressure }) {
   // Wrap out of view, so reversing the gesture always brings back the same object.
   const offset = useTransform(position, (value) => distance(i - value))
   const x = useTransform(offset, (d) => 100 * d + '%')
@@ -100,20 +99,71 @@ function Product({ item, i, position, probe }) {
   const opacity = useTransform(offset, [-1, -0.55, 0, 0.55, 1], [0, 0.85, 1, 0.85, 0])
   return (
     <motion.span className="product-object" style={{ x, rotate, y, scale, opacity }}>
-      <img loading="lazy" alt="" draggable={false} src={'/media/satin-' + parts[item.id].image + '.webp'} />
-      {i === 0 && <Readout probe={probe} />}
+      <MediaImage
+        fetchPriority="low"
+        alt=""
+        draggable={false}
+        src={'/media/satin-' + parts[item.id].image + '.webp'}
+      />
+      {i === 0 && <Readout probe={probe} pressure={pressure} />}
     </motion.span>
   )
 }
 
-export default function ProductViewer({ onChoose, paused }) {
+// A fictional 0–10 bar transmitter with a linear 4–20 mA output.
+function Signal({ pressure }) {
+  return (
+    <span className="signal" aria-hidden="true">
+      <span className="led-bar">
+        {Array.from({ length: 20 }, (_, i) => (
+          <i key={i} data-lit={i < Math.round(pressure * 2)} />
+        ))}
+      </span>
+      <span>
+        {(4 + pressure * 1.6).toFixed(1)} <small>mA</small>
+      </span>
+    </span>
+  )
+}
+
+function PressureControl({ value, onChange }) {
+  return (
+    <label className="pressure-control">
+      <b>{value.toFixed(2)} bar</b>
+      <span className="rail" style={{ '--level': value * 10 + '%' }}>
+        <span aria-hidden="true">
+          <i />
+        </span>
+        <input
+          type="range"
+          min="0"
+          max="10"
+          step="0.05"
+          value={value}
+          onChange={(event) => onChange(event.target.valueAsNumber)}
+          aria-label="Sample transmitter pressure"
+          aria-valuetext={value.toFixed(2) + ' bar, output ' + (4 + value * 1.6).toFixed(1) + ' milliamps'}
+        />
+      </span>
+    </label>
+  )
+}
+
+export default function ProductViewer({ onChoose, paused, initialProduct }) {
   const checklistId = useId()
-  const [index, select] = useState(0)
+  const [index, select] = useState(() =>
+    Math.max(
+      0,
+      productLines.findIndex((item) => item.name === initialProduct),
+    ),
+  )
+  const [pressure, setPressure] = useState(6.25)
   const current = productLines[index]
   const [expanded, setExpanded] = useState(false)
+  const testing = index === 0 && expanded
   const drag = useRef(null)
   const swiped = useRef(false)
-  const position = useSpring(0, { stiffness: 360, damping: 33, mass: 0.94 })
+  const position = useSpring(index, { stiffness: 360, damping: 33, mass: 0.94 })
   const probe = useSpring(0, { stiffness: 220, damping: 25 })
   const tilt = useTransform(probe, [-1, 1], [-7, 7])
   const reduced = useReducedMotion()
@@ -192,13 +242,22 @@ export default function ProductViewer({ onChoose, paused }) {
   }
 
   return (
-    <article className="catalog small" data-expanded={expanded}>
+    <article
+      className="catalog small"
+      data-expanded={expanded}
+      data-testing={testing}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape' && expanded) {
+          setExpanded(false)
+          event.currentTarget.querySelector('.catalog-view').focus({ preventScroll: true })
+        }
+      }}
+    >
       <Link className="product-link" to={'/products#' + current.id} aria-label={'Explore ' + current.name}>
         <Icon name="open" size={19} />
       </Link>
       <button
         className="catalog-view"
-        aria-label={(expanded ? 'Hide' : 'Inspect') + ' quote details for ' + current.name}
         aria-expanded={expanded}
         aria-controls={checklistId}
         onPointerDown={press}
@@ -209,6 +268,7 @@ export default function ProductViewer({ onChoose, paused }) {
         onLostPointerCapture={cancel}
         onClick={(event) => {
           if (swiped.current && event.detail) return
+          if (!expanded) onChoose(current.name)
           setExpanded(!expanded)
         }}
         onKeyDown={(event) => {
@@ -216,48 +276,74 @@ export default function ProductViewer({ onChoose, paused }) {
             event.preventDefault()
             choose(index + (event.key === 'ArrowRight' ? 1 : -1))
           }
-          if (event.key === 'Escape') setExpanded(false)
         }}
       >
         <span className="spec-trigger">
           <Icon name={expanded ? 'close' : 'focus'} size={15} />
           {expanded ? 'Close' : 'Inspect'}
+          <span className="sr-only">{' ' + current.name + ' details'}</span>
         </span>
         <motion.span className="product-stage" aria-hidden="true" style={{ rotate: staticView ? 0 : tilt }}>
           {productLines.map((item, i) => (
-            <Product key={item.id} item={item} i={i} position={position} probe={probe} />
+            <Product
+              key={item.id}
+              item={item}
+              i={i}
+              position={position}
+              probe={probe}
+              pressure={testing ? pressure : null}
+            />
           ))}
         </motion.span>
-        <span className="quote-hints" id={checklistId} aria-hidden={!expanded} key={current.id}>
-          {requestDetails[current.id].map((text, i) => {
-            const [x, y] = parts[current.id].pins[i]
-            const [endX, endY] = [
-              [-11, 20],
-              [110, 21],
-              [115, 85],
-            ][i]
-            return (
-              <span key={text} className="sample-point" style={{ '--order': i }}>
-                <svg viewBox="0 0 100 100" fill="none" aria-hidden="true">
-                  <path
-                    d={'M' + x + ' ' + y + 'L' + (endX + (i === 0 ? 12 : -12)) + ' ' + endY + 'H' + endX}
-                    stroke="#ffce78"
-                    strokeWidth=".75"
-                    pathLength="1"
-                  />
-                  <circle cx={x} cy={y} r="2.35" fill="#ffbd47" stroke="white" strokeWidth="1.1" />
-                </svg>
-                <span style={{ left: endX + '%', top: endY + '%' }}>{text}</span>
-              </span>
-            )
-          })}
+        {testing && <Signal pressure={pressure} />}
+        <span className="quote-hints" aria-hidden="true" key={current.id}>
+          {current.id !== 'automation' &&
+            requestDetails[current.id].map((text, i) => {
+              const [x, y] = parts[current.id].pins[i]
+              const [endX, endY] = [
+                [-11, 20],
+                [110, 21],
+                [115, 85],
+              ][i]
+              return (
+                <span key={text} className="sample-point" style={{ '--order': i }}>
+                  <svg viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                    <path
+                      d={'M' + x + ' ' + y + 'L' + (endX + (i === 0 ? 12 : -12)) + ' ' + endY + 'H' + endX}
+                      stroke="#ffce78"
+                      strokeWidth=".75"
+                      pathLength="1"
+                    />
+                    <circle cx={x} cy={y} r="2.35" fill="#ffbd47" stroke="white" strokeWidth="1.1" />
+                  </svg>
+                  <span style={{ left: endX + '%', top: endY + '%' }}>{text}</span>
+                </span>
+              )
+            })}
         </span>
       </button>
-      <div className="card-copy" aria-live="polite">
-        <h3>{current.name}</h3>
-        <p key={index + '-' + expanded}>{expanded ? annotations[current.id] : current.detail}</p>
+      <div className="card-copy" id={checklistId}>
+        <h3 aria-live="polite">{current.name}</h3>
+        {testing ? (
+          <PressureControl value={pressure} onChange={setPressure} />
+        ) : (
+          <p key={index + '-' + expanded}>{expanded ? annotations[current.id] : summaries[current.id]}</p>
+        )}
       </div>
-      <div className="products" role="group" aria-label="Product range">
+      <div
+        className="products"
+        role="group"
+        aria-label="Product range"
+        style={{ '--category': index }}
+        onKeyDown={(event) => {
+          const keys = { ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: count - 1 }
+          if (!Object.hasOwn(keys, event.key)) return
+          event.preventDefault()
+          const target = wrap(keys[event.key])
+          choose(target)
+          event.currentTarget.querySelectorAll('button')[target].focus({ preventScroll: true })
+        }}
+      >
         {productLines.map(({ name, id }, i) => (
           <button
             key={id}
@@ -266,7 +352,7 @@ export default function ProductViewer({ onChoose, paused }) {
             onClick={() => choose(i)}
             aria-pressed={index === i}
           >
-            <img loading="lazy" src={'/media/satin-' + parts[id].image + '.webp'} alt="" />
+            <MediaImage fetchPriority="low" src={'/media/satin-' + parts[id].image + '.webp'} alt="" />
           </button>
         ))}
       </div>
