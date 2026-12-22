@@ -22,7 +22,9 @@ export default function Products() {
   const clean = query.trim()
   const words = keyWords(clean)
   const matches = catalogue.filter((group) => {
-    const terms = [group.name, group.keywords, group.detail, group.example, ...group.highlights].join(' ').toLowerCase()
+    const terms = [group.name, group.keywords, group.detail, group.example, ...group.highlights]
+      .join(' ')
+      .toLowerCase()
     return !clean || (words.length > 0 && words.every((word) => terms.includes(word)))
   })
 
@@ -31,7 +33,7 @@ export default function Products() {
       <section className="intro catalogue-intro">
         <div>
           <h1>Product catalogue</h1>
-          <p>Choose a product to see what to include in your enquiry.</p>
+          <p>Industrial electrical supplies and instrumentation from Valsad, Gujarat.</p>
         </div>
         <div className="product-search">
           <Icon name="search" size={21} />
@@ -42,40 +44,61 @@ export default function Products() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
-          {query && <button type="button" aria-label="Clear search" onClick={e => {
-            setQuery('')
-            e.currentTarget.previousElementSibling.focus()
-          }}><Icon name="close" size={18}/></button>}
+          {query && (
+            <button
+              type="button"
+              aria-label="Clear search"
+              onClick={(e) => {
+                setQuery('')
+                e.currentTarget.previousElementSibling.focus()
+              }}
+            >
+              <Icon name="close" size={18} />
+            </button>
+          )}
         </div>
       </section>
       <p role="status" className="sr-only">
         {matches.length} product {matches.length === 1 ? 'family' : 'families'}
       </p>
       <section className="product-list" aria-label="Product families">
-        {!matches.length && <div className="empty-search">
-          <h2>No matching product family</h2>
-          <button type="button" className="text-link" onClick={()=>setQuery('')}>Show all products <Icon name="restart" size={16}/></button>
-        </div>}
+        {!matches.length && (
+          <div className="empty-search">
+            <h2>No matching product family</h2>
+            <button type="button" className="text-link" onClick={() => setQuery('')}>
+              Show all products <Icon name="restart" size={16} />
+            </button>
+          </div>
+        )}
         {matches.map((group) => (
-          <button
-            className="family"
-            key={group.id}
-            id={group.id}
-            data-target={hash === '#' + group.id || undefined}
-            type="button"
-            aria-haspopup="dialog"
-            onClick={(event) =>
-              setSelection({ group, opener: event.currentTarget, keyboard: event.detail === 0 })
-            }
-          >
-            <span className="family-object">
-              <ProductArt group={group} />
-            </span>
-            <span className="family-caption">
-              <strong>{group.name}<span className="family-open" aria-hidden="true"><Icon name="plus" size={18}/></span></strong>
+          <article className="family-entry" key={group.id}>
+            <button
+              className="family"
+              aria-label={'Quick view of ' + group.name}
+              id={group.id}
+              data-target={hash === '#' + group.id || undefined}
+              type="button"
+              aria-haspopup="dialog"
+              onClick={(event) =>
+                setSelection({ group, opener: event.currentTarget, keyboard: event.detail === 0 })
+              }
+            >
+              <span className="family-object">
+                <ProductArt group={group} />
+              </span>
+              <span className="family-open" aria-hidden="true">
+                <Icon name="plus" size={18} />
+              </span>
+            </button>
+            <div className="family-caption">
+              <h2>
+                <Link to={group.path}>
+                  {group.name} <Icon name="open" size={17} />
+                </Link>
+              </h2>
               <span>{group.detail}</span>
-            </span>
-          </button>
+            </div>
+          </article>
         ))}
       </section>
       <section className="page-next">

@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useLocation, useOutletContext } from 'react-router-dom'
 import { salesEmail } from '../config/contact'
 import { emailDraft, requirementsFrom } from '../config/enquiry'
@@ -23,6 +23,10 @@ export default function Quote() {
     phone: '',
     requirements: requirementsFrom(state, selection),
   }))
+  // Before hydration, keep a native form submission from putting enquiry
+  // details in the URL. The direct email link is always available.
+  const [ready, setReady] = useState(false)
+  useEffect(() => setReady(true), [])
   const [status, setStatus] = useState('')
   const preview = useRef(null)
   const { body, href } = emailDraft(form)
@@ -102,7 +106,7 @@ export default function Quote() {
             />
           </label>
           <div className="actions">
-            <button className="site-button" type="submit">
+            <button className="site-button" type="submit" disabled={!ready}>
               Open email draft <Icon name="open" size={17} />
             </button>
             <button className="text-link" type="button" onClick={copyRequest}>

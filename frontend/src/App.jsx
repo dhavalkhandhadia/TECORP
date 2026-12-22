@@ -5,8 +5,10 @@ import { MotionConfig, motion } from 'framer-motion'
 import Icon from './components/SourcingIcon'
 import MediaImage from './components/MediaImage'
 import LoadBoundary from './components/LoadBoundary'
-import { address, businessName, salesEmail } from './config/contact'
+import { address, businessName, salesEmail, mapUrl } from './config/contact'
 
+import PageHead from './components/PageHead'
+import { catalogue } from './config/products'
 import Home from './pages/Home.jsx'
 const Products = lazySection('Products', () => import('./pages/Products.jsx'))
 const Industries = lazySection('Industries', () => import('./pages/Industries.jsx'))
@@ -16,6 +18,8 @@ const Quote = lazySection('Quote', () => import('./pages/Quote.jsx'))
 const Privacy = lazySection('Privacy', () => import('./pages/Privacy.jsx'))
 const Terms = lazySection('Terms', () => import('./pages/Terms.jsx'))
 const Compliance = lazySection('Compliance', () => import('./pages/Compliance.jsx'))
+
+const Supply = lazySection('Supply', () => import('./pages/Supply.jsx'))
 
 const nav = [
   ['/', 'Home'],
@@ -64,7 +68,7 @@ function Header({ hasSelection }) {
         <Brand />
         <nav aria-label="Main" className="primary-nav">
           {nav.slice(1).map(([path, label]) => (
-            <NavLink key={path} to={path} end>
+            <NavLink key={path} to={path} end={path !== '/products'}>
               {({ isActive }) => (
                 <>
                   {isActive && (
@@ -116,7 +120,7 @@ function Header({ hasSelection }) {
           </div>
           <nav className="wrap" aria-label="Mobile">
             {[...nav, ...info.slice(0, 2)].map(([to, label]) => (
-              <NavLink key={to} to={to} onClick={close} end>
+              <NavLink key={to} to={to} onClick={close} end={to !== '/products'}>
                 {label}
                 <Icon name="arrow" />
               </NavLink>
@@ -135,7 +139,7 @@ function Footer() {
         <div className="footer-main">
           <div>
             <Brand />
-            <address>{address}</address>
+            <address><a href={mapUrl} target="_blank" rel="noreferrer">{address}</a></address>
             <a className="text-link" href={'mailto:' + salesEmail}>
               {salesEmail} <Icon name="open" size={15} />
             </a>
@@ -150,7 +154,7 @@ function Footer() {
           </nav>
         </div>
         <div className="footer-base">
-          <small>
+          <small suppressHydrationWarning>
             © {new Date().getFullYear()} {businessName}
           </small>
           <Link to="/privacy">Privacy</Link>
@@ -184,9 +188,6 @@ function Page({ selection }) {
       (hash.startsWith('#plant') || previous.hash.startsWith('#plant'))
     )
       return
-    const label = [...nav, ...info].find(([to]) => to === pathname)?.[1] || 'Page not found'
-    document.title =
-      pathname === '/' ? businessName + ' · Industrial supplies in Valsad' : label + ' · ' + businessName
     const anchor = hash ? document.getElementById(hash.slice(1)) : null
     if (anchor) anchor.scrollIntoView({ block: 'start', behavior: 'instant' })
     else window.scrollTo({ top: 0, behavior: 'instant' })
@@ -220,6 +221,7 @@ function Layout() {
   }
   return (
     <div className="site">
+      <PageHead />
       <Header hasSelection={Boolean(product || timing || cableLength || alternatives !== null)} />
       <LoadBoundary key={pathname}>
         <Suspense fallback={<main className="loading-page" aria-busy="true" aria-label="Loading page" />}>
@@ -238,6 +240,8 @@ export default function App() {
         <Route element={<Layout />}>
           <Route index element={<Home />} />
           <Route path="products" element={<Products />} />
+          {catalogue.map(group=><Route key={group.id} path={group.path} element={<Supply group={group} />} />)}
+          <Route path="global-sourcing" element={<Supply />} />
           <Route path="industries" element={<Industries />} />
           <Route path="about" element={<About />} />
           <Route path="resources" element={<Resources />} />

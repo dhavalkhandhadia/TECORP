@@ -97,6 +97,7 @@
 .world-title {
   min-height: 1.12em;
 }
+.world-title h3 a:hover { color: var(--brass); }
 .world p {
   text-wrap: pretty;
 }

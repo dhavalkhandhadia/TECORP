@@ -9,11 +9,111 @@
       }
     }
   ],
-  "routes": [
-    { "handle": "filesystem" },
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "headers": [
     {
-      "src": "/.*",
-      "dest": "/index.html"
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/media/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    },
+    {
+      "source": "/review/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/compare",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/compare",
+      "destination": "/review"
+    },
+    {
+      "source": "/review/:edition(a|b)/:path*",
+      "destination": "/review"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/15c42-web-agency-gb-contact-us",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/15c42-web-agency-gb-about-us",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/cables",
+      "destination": "/products/armoured-instrumentation-cables",
+      "permanent": true
+    },
+    {
+      "source": "/instrumentation-control",
+      "destination": "/products/industrial-instrumentation",
+      "permanent": true
+    },
+    {
+      "source": "/tanker-earthing-systems",
+      "destination": "/products/tanker-earthing-systems",
+      "permanent": true
+    },
+    {
+      "source": "/precision-electrical-piping-systems",
+      "destination": "/products/electrical-conduit-fittings",
+      "permanent": true
+    },
+    {
+      "source": "/lockout-tagout",
+      "destination": "/products/lockout-tagout",
+      "permanent": true
+    },
+    {
+      "source": "/legrand",
+      "destination": "/products",
+      "permanent": true
+    },
+    {
+      "source": "/sitemap_index.xml",
+      "destination": "/sitemap.xml",
+      "permanent": true
+    },
+    {
+      "source": "/page-sitemap.xml",
+      "destination": "/sitemap.xml",
+      "permanent": true
     }
   ]
 }

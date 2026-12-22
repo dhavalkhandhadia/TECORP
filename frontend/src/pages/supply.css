@@ -1,0 +1,181 @@
+.supply-page {
+  padding-bottom: var(--section-end);
+}
+.spec-crumb,
+.spec-crumb a,
+.spec-related a {
+  display: flex;
+  align-items: center;
+}
+.spec-crumb {
+  margin-top: clamp(12px, 2.5vw, 33px);
+  gap: 8px;
+  color: var(--subtle);
+  font-size: 14px;
+  letter-spacing: -0.01em;
+}
+.spec-crumb a {
+  min-height: 44px;
+}
+.spec-crumb span {
+  color: var(--text);
+}
+.spec-crumb a:hover,
+.spec-related a:hover {
+  color: var(--brass);
+}
+.spec-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 5%;
+  padding-block: clamp(24px, 3.5vw, 48px) clamp(48px, 6vw, 92px);
+}
+.spec-intro .page-heading {
+  font-size: clamp(39px, 4.65vw, 65px);
+}
+.spec-intro .page-lead {
+  margin-top: 22px;
+  max-width: 52ch;
+}
+.spec-intro .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-top: 28px;
+}
+.spec-image {
+  height: clamp(310px, 32vw, 440px);
+  display: grid;
+  place-items: center;
+  grid-template-rows: minmax(0, 1fr);
+  border-radius: var(--radius);
+  background: var(--card-face);
+  box-shadow: var(--panel-shadow);
+  overflow: hidden;
+}
+.spec-image img {
+  width: 92%;
+  height: 87%;
+  object-fit: contain;
+  filter: drop-shadow(4px 16px 11px #4a35182e);
+}
+.spec-image[data-item='cables'] img {
+  width: 106%;
+  max-width: none;
+  object-fit: cover;
+  object-position: left center;
+  justify-self: start;
+  height: 100%;
+}
+.spec-notes {
+  display: grid;
+  grid-template-columns: 0.85fr 1.4fr;
+  gap: 6%;
+  border-top: 1px solid var(--edge);
+  padding-block: clamp(30px, 4vw, 60px);
+}
+.spec-notes h2 {
+  font: 570 clamp(30px, 3.15vw, 44px)/1.13 var(--font);
+  letter-spacing: -0.045em;
+}
+.spec-notes .text-link {
+  color: var(--brass);
+  margin-top: 12px;
+  min-height: 44px;
+}
+.spec-notes h3 {
+  font: 575 clamp(20px, 1.83vw, 25px)/1.25 var(--font);
+  letter-spacing: -0.035em;
+}
+.spec-notes p {
+  color: var(--subtle);
+  font-size: clamp(16px, 1.25vw, 18px);
+  line-height: 1.58;
+  margin-top: 10px;
+  max-width: 66ch;
+  text-wrap: pretty;
+}
+.spec-notes section + section {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--edge);
+}
+.spec-related {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 4vw;
+}
+.spec-related a {
+  gap: clamp(15px, 2vw, 28px);
+  font: 550 clamp(18px, 1.7vw, 23px)/1.22 var(--font);
+  letter-spacing: -0.035em;
+  padding-block: 20px;
+  border-top: 1px solid var(--edge);
+}
+.spec-related img {
+  width: clamp(60px, 7vw, 96px);
+  height: clamp(60px, 7vw, 96px);
+  object-fit: contain;
+  transition: transform 0.34s var(--ease-out);
+}
+.spec-related a:hover img {
+  transform: translateY(-3px) rotate(-4deg);
+}
+.spec-related svg {
+  margin-left: auto;
+}
+.supply-page .page-next {
+  margin-top: 0;
+}
+@media (max-width: 740px) {
+  .spec-crumb {
+    font-size: 13px;
+    gap: 5px;
+    flex-wrap: wrap;
+    line-height: 1.2;
+  }
+  .spec-intro {
+    grid-template-columns: 1fr;
+    gap: 26px;
+    padding-block: 14px 38px;
+  }
+  .spec-intro .page-heading {
+    font-size: clamp(32px, 9vw, 50px);
+  }
+  .spec-image {
+    grid-row: 1;
+    height: clamp(193px, 56vw, 310px);
+  }
+  .spec-image[data-item='cables'] img {
+    height: 100%;
+    width: 100%;
+    object-fit: contain;
+    object-position: right;
+  }
+  .spec-intro .page-lead {
+    margin-top: 16px;
+  }
+  .spec-intro .actions {
+    margin-top: 22px;
+    gap: 10px 16px;
+  }
+  .spec-intro .site-button {
+    font-size: 15px;
+    padding-inline: 16px;
+  }
+  .spec-intro .text-link {
+    font-size: 14px;
+  }
+  .spec-notes,
+  .spec-related {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .spec-notes .text-link {
+    margin: 4px 0 24px;
+  }
+  .spec-related a {
+    padding-block: 13px;
+  }
+}

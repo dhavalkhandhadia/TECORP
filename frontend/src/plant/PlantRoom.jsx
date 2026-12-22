@@ -1,5 +1,6 @@
 import {useLayoutEffect, useRef, useState} from 'react'
 import {createPortal} from 'react-dom'
+import { catalogue } from '../config/products'
 import {Link} from 'react-router-dom'
 import Icon from '../components/SourcingIcon'
 import {useMechanism} from '../components/useMechanism'
@@ -65,7 +66,7 @@ function Status({area,state}){
 function Console({area,part,state,act,contact}){
   return <section className="plant-console" aria-label={part.part+' example'}>
     <div className="part-readout">
-      <h2><span className="work-area">{part.name}</span><Link to={'/products#'+part.id} aria-label={part.part+', '+part.link}>{part.part}<Icon name="open" size={17}/></Link></h2>
+      <h2><span className="work-area">{part.name}</span><Link to={catalogue.find(group=>group.id===part.id).path} aria-label={part.part+', '+part.link}>{part.part}<Icon name="open" size={17}/></Link></h2>
       <Status area={area} state={area===2?{...state,connected:contact&&state.connected}:state}/>
     </div>
     <div className="fit-selector" role="group" aria-label={'Compare with and without '+part.part.toLowerCase()} data-fitted={state.fitted}>

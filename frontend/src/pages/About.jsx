@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import MediaImage from '../components/MediaImage'
 import Icon from '../components/SourcingIcon'
 import { address, businessName, salesEmail, mapUrl } from '../config/contact'
@@ -54,8 +55,8 @@ export default function About() {
             systems and safety products.
           </p>
           <p className="page-lead">
-            If you’re replacing a part, send us the model number or a photo of the nameplate. We’ll check
-            options in India and overseas.
+            If you’re replacing a part, send us the model number or a photo of the nameplate. We’ll check{' '}
+            <Link to="/global-sourcing" className="supply-link">options in India and overseas</Link>.
           </p>
         </div>
         <MediaImage

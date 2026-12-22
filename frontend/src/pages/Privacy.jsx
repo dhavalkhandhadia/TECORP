@@ -15,7 +15,7 @@ const sections = [
   ],
   [
     'External services',
-    'The map link opens Google Maps with our business address. Your browser and chosen email app handle their own history and saved drafts.',
+    'The address link opens TEC’s public Google listing. Your browser and chosen email app handle their own history and saved drafts.',
   ],
 ]
 

@@ -10,17 +10,22 @@ function buildPath(link) {
   if (/^\/assets\/[\w-]+\.(js|css)$/.test(url.pathname)) return url.pathname
 }
 
-document.addEventListener(
-  'error',
-  (event) => {
-    const link = event.target
-    if (!(link instanceof HTMLLinkElement) || !['modulepreload', 'stylesheet', 'preload'].includes(link.rel))
-      return
-    const path = buildPath(link)
-    if (path) failed.set(path, link)
-  },
-  true,
-)
+if (typeof document !== 'undefined')
+  document.addEventListener(
+    'error',
+    (event) => {
+      const link = event.target
+      if (link instanceof HTMLLinkElement && link.hasAttribute('data-route-style')) return
+      if (
+        !(link instanceof HTMLLinkElement) ||
+        !['modulepreload', 'stylesheet', 'preload'].includes(link.rel)
+      )
+        return
+      const path = buildPath(link)
+      if (path) failed.set(path, link)
+    },
+    true,
+  )
 
 function retryStyle(path, original) {
   return new Promise((resolve, reject) => {
@@ -49,6 +54,7 @@ function sectionScript(name, error) {
 
 export function lazySection(name, load) {
   return lazy(async () => {
+    if (import.meta.env.SSR) return load()
     try {
       return await load()
     } catch (error) {

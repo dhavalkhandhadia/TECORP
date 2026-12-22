@@ -143,7 +143,9 @@ html:has(.product-dialog[open]) {
   border-radius: 50%;
   background:#d88909;
 }
+.product-actions .product-guide { min-height:44px; font-size:15px; }
 .product-actions {
+  display:flex; align-items:center; gap: 16px; flex-wrap:wrap-reverse; flex-direction:row-reverse; justify-content:flex-end;
   grid-area: 2 / 1;
   padding: 31px 15px var(--inset) var(--inset);
 }
@@ -173,7 +175,10 @@ html:has(.product-dialog[open]) {
   .product-info ul { margin-top:12px;gap:8px; }
   .product-info li { font-size:clamp(13px,3.42vw,15px); gap: 6px; }
   .product-actions {grid-area: 3 / 1;padding: 23px var(--inset) var(--inset);}
-  .product-actions a { width: 100%; }
+  .product-actions { justify-content: space-between; gap: 6px; }
+  .product-actions .site-button {padding-inline: 14px;}
+  .product-actions .product-guide {font-size:14px;}
+
 }
 @media (max-height: 590px) {
   .product-sheet { --inset:19px; }
@@ -198,7 +203,11 @@ html:has(.product-dialog[open]) {
   .product-stage-slot {display:none}
   .product-info {padding-right:var(--inset)}
   .product-info h2 {padding-right:40px}
-  .product-actions a {width:100%;}
+  .product-actions { gap: 5px; }
+}
+@media (max-width: 390px), (max-height:490px) {
+  .product-actions .product-guide {display:none}
+  .product-actions .site-button {width:100%}
 }
 @media (prefers-reduced-motion: reduce) {
   .product-dialog * { transition: none !important; }

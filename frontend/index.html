@@ -2,10 +2,10 @@
 <html lang="en-IN">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/tec-ink.svg" />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="/tec.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#faf9f6" />
-    <meta name="description" content="Thakkar Engineering Corporation in Valsad, Gujarat. Enquire about industrial electrical equipment, instrumentation, cables, earthing, safety products and global sourcing." />
+    <meta data-tec name="description" content="Thakkar Engineering Corporation in Valsad, Gujarat. Enquire about industrial electrical equipment, instrumentation, cables, earthing, safety products and global sourcing." />
     <script>
       // The lazy sections import the exact entry URL, so a second copy of
       // that module would break the graph. Refresh its response, then restart
@@ -13,6 +13,14 @@
       document.addEventListener('error', function (event) {
         const node = event.target
         const source = node.getAttribute?.('src') || node.getAttribute?.('href')
+        if (node.tagName === 'LINK' && node.hasAttribute('data-route-style') && !source.includes('?')) {
+          // Keep the original URL in place for Vite's preload deduplication.
+          const retry = document.createElement('link')
+          retry.rel = 'stylesheet'
+          retry.href = source + '?retry=1'
+          node.after(retry)
+          return
+        }
         if (!/^\/assets\/index-[\w-]+\.(js|css)$/.test(source)) return
         if (node.tagName === 'LINK' && node.rel === 'stylesheet') {
           node.href = source + '?retry=1'
@@ -64,15 +72,26 @@
         document.head.appendChild(preload)
       }
     </script>
-    <title>Thakkar Engineering Corporation · Industrial supplies in Valsad</title>
+    <title data-tec>Thakkar Engineering Corporation · Industrial supplies in Valsad</title>
   </head>
   <body>
     <div id="root"></div>
     <section id="boot-help" class="wrap" hidden>
-      <h1>Thakkar Engineering Corporation</h1>
+      <strong>Thakkar Engineering Corporation</strong>
       <p>We couldn’t load the site. Please try again or email <a href="mailto:dilesh@thakkareng.com">dilesh@thakkareng.com</a>.</p>
     </section>
-    <noscript>Please enable JavaScript to explore our products or email dilesh@thakkareng.com.</noscript>
+    <noscript>
+      <style>
+        .menu-toggle, .product-search, .family-open, .request-panel, .feature-rail,
+        .section-heading button, .plant-actions, .feature-caption span:first-child {display:none}
+        .header-row {flex-wrap:wrap; gap:0 12px; padding-top:8px}
+        .site-header {position:static}
+        .primary-nav {display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 6px;order:3;width:100%}
+        .primary-nav a {font-size:14px;padding:0}
+        .family {pointer-events:none}
+      </style>
+      <p class="wrap">For enquiries, email <a href="mailto:dilesh@thakkareng.com">dilesh@thakkareng.com</a>.</p>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

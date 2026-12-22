@@ -172,7 +172,7 @@ export default function ProductRail({ initialProduct, paused, onChoose, reading 
         <div>
           <h3>Product range</h3>
           <div className="machine-status" aria-live="polite" aria-atomic="true">
-            <Link to={'/products#' + group.id} aria-label={'Explore ' + group.name}>
+            <Link to={group.path} aria-label={'Explore ' + group.name}>
               {group.name} <Icon name="open" size={16} />
             </Link>
           </div>

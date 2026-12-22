@@ -1,4 +1,15 @@
 export const salesEmail = 'dilesh@thakkareng.com'
 export const businessName = 'Thakkar Engineering Corporation'
-export const address = 'DN Shopping Center, Valsad, Gujarat, India'
-export const mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(address)
+export const postalAddress = {
+  streetAddress: 'DN Shopping Center',
+  addressLocality: 'Valsad',
+  addressRegion: 'Gujarat',
+  addressCountry: 'IN',
+}
+export const address = [
+  postalAddress.streetAddress,
+  postalAddress.addressLocality,
+  postalAddress.addressRegion,
+  'India',
+].join(', ')
+export const mapUrl = 'https://share.google/9KiyZIXLUoQdVx5s3'

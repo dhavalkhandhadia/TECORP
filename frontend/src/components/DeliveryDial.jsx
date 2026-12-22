@@ -27,7 +27,7 @@ const spring = { stiffness: 540, damping: 34, mass: 0.8 }
 // All three layers use the same centre, including during an interrupted turn.
 function point(degrees, radius) {
   const rad = (degrees * Math.PI) / 180
-  return [170 + Math.sin(rad) * radius, 170 - Math.cos(rad) * radius]
+  return [170 + Math.sin(rad) * radius, 170 - Math.cos(rad) * radius].map(n => +n.toFixed(4))
 }
 
 const marks = Array.from({ length: 73 }, (_, i) => {
@@ -133,6 +133,8 @@ export default function DeliveryDial({ onChoose, paused, initialTiming }) {
   const lastPulse = useRef(-Infinity)
   const reduced = useReducedMotion()
   const sound = useClickSound()
+  const [soundAvailable, setSoundAvailable] = useState(false)
+  useEffect(() => setSoundAvailable(typeof AudioContext !== 'undefined'), [])
   const position = useSpring(selected, spring)
   const rotation = useTransform(position, angle)
   const colour = useTransform(position, [0, 3, 5, 9, last], colours)
@@ -249,7 +251,7 @@ export default function DeliveryDial({ onChoose, paused, initialTiming }) {
 
   return (
     <motion.article className="priority medium" style={{ '--signal': colour, '--dial-ink': scaleInk }}>
-      {typeof AudioContext !== 'undefined' && (
+      {soundAvailable && (
         <button
           className="dial-sound"
           aria-label="Dial sound"

@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build --manifest manifest.json && node scripts/prerender.mjs",
     "test": "node --test",
     "test:browser": "playwright test",
     "lint": "eslint .",

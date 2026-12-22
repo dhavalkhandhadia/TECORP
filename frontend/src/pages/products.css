@@ -47,15 +47,16 @@
   grid-template-columns: repeat(3, minmax(0,1fr));
   column-gap: clamp(19px, 3.1vw, 44px);
 }
+.family-entry { min-width: 0; padding-bottom: clamp(24px,2.4vw,34px); }
 .family {
-  min-width: 0;
+  width: 100%;
   position: relative;
   display: flex;
   flex-direction: column;
   text-align: left;
   outline-offset: 4px;
   border-top: 1px solid var(--edge);
-  padding: clamp(17px,1.75vw,25px) 3px clamp(24px,2.4vw,34px);
+  padding: clamp(17px,1.75vw,25px) 3px 0;
 }
 .family-object {
   isolation: isolate;
@@ -96,10 +97,14 @@
 .family-object .family-art:is([data-part=earthing],[data-part=piping]) { height: 90%; }
 .family-object .family-art[data-part=electrical] { height: 81%; }
 .family-caption { position: relative; display: grid; width: 100%; gap: 10px; }
-.family-caption strong {
+.family-caption h2 a:hover { color: var(--brass); }
+.family-caption h2 a svg { color: var(--brass); }
+.family-caption h2 a {
+  min-height: 44px;
+  margin-block: -6px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 8px;
   font: 580 clamp(21px,1.83vw,26px)/1.21 var(--font);
   letter-spacing: -.033em;
@@ -113,6 +118,9 @@
   max-width: min(335px,94%);
 }
 .family-open {
+  position:absolute;
+  bottom: 15px;
+  right: 4px;
   width: 31px;
   height: 31px;
   flex: none;
@@ -152,18 +160,21 @@
   .product-search input { height: 48px; }
   .product-search input::placeholder { font-size: clamp(14px,3.85vw,16px); }
   .product-list { column-gap: clamp(11px,4.8vw,22px); }
-  .family { padding: 15px 0 23px; }
+  .family { padding: 15px 0 0; }
+  .family-entry { padding-bottom: 17px; }
   .family-object { height: clamp(112px,36.4vw,185px); margin-bottom: 13px; }
   .family-object::before { height: 9%; filter: blur(3px); }
   .family-object .family-art { max-width: 82%; }
   .family-object .family-art[data-part=coil] { max-width: 100%; height: 113%; }
-  .family-caption strong { font-size: clamp(14px,4.15vw,21px); font-weight: 610; letter-spacing: -.03em; }
+  .family-caption h2 a { font-size: clamp(14px,4.15vw,21px); font-weight: 610; letter-spacing: -.03em; }
   .family-caption > span { display: none; }
-  .family-open { position: absolute; right: 3px; top: -44px; width: 24px; height: 24px; }
+  .family-caption h2 a { justify-content:space-between; gap: 3px; }
+  .family-caption h2 a svg { width:14px; }
+  .family-open { bottom: 6px; right: 3px; width: 26px; height: 26px; }
   .family-open svg { width: 14px; }
 }
 @media (max-width: 354px) {
   .product-search { gap: 8px; padding-left: 10px; }
   .product-search input::placeholder { font-size: 13px; }
-  .family-caption strong { font-size: 4.18vw; }
+  .family-caption h2 a { font-size: 4.18vw; }
 }

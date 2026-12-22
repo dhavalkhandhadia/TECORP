@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, useOutletContext } from 'react-router-dom'
+import { Link, useOutletContext, useLocation } from 'react-router-dom'
 import { catalogue } from '../config/products'
 import { requirementsFrom } from '../config/enquiry'
 import Icon from '../components/SourcingIcon'
@@ -27,7 +27,8 @@ const questions = [
 
 function Checklist() {
   const { product } = useOutletContext()
-  const [group, setGroup] = useState(() => catalogue.find((item) => item.name === product) || catalogue[0])
+  const { state } = useLocation()
+  const [group, setGroup] = useState(() => catalogue.find((item) => item.name === (state?.product || product)) || catalogue[0])
   const [excluded, setExcluded] = useState([])
   const fields = Array.from(
     new Set([...group.highlights, 'Quantity', 'Delivery location', 'Required documents']),

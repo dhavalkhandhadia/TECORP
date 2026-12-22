@@ -7,7 +7,7 @@ import './signal-meter.css'
 const point = (angle, r) => [
   160 + r * Math.sin((angle * Math.PI) / 180),
   165 - r * Math.cos((angle * Math.PI) / 180),
-]
+].map(n => +n.toFixed(4))
 const span = 116
 const angle = (n) => (n / 10 - 0.5) * span
 const output = (bar) => (4 + 1.6 * bar).toFixed(1)

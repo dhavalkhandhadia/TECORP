@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 import MediaImage from '../components/MediaImage'
 import Icon from '../components/SourcingIcon'
 import PlantTour, { PlantCube } from '../components/PlantTour'
+import { catalogue } from '../config/products'
 import { original } from '../review/variant'
 import PlantRoom from '../plant/PlantRoom'
 import Badge from '../plant/Badge'
@@ -212,7 +213,7 @@ export default function Industries() {
                 <div id={'area-' + id} className="application-detail" inert={current !== i}>
                   <div>
                     <p>{text}</p>
-                    <Link className="text-link" to={'/products#' + id}>
+                    <Link className="text-link" to={catalogue.find(group=>group.id===id).path}>
                       {link} <Icon name="open" size={16} />
                     </Link>
                   </div>

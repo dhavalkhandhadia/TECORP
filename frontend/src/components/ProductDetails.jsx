@@ -202,6 +202,7 @@ export default function ProductDetails({ group, opener, keyboard, dismiss, readi
           </ul>
         </div>
         <div className="product-actions">
+          <Link className="text-link product-guide" to={group.path}>Product guide <Icon name="open" size={16}/></Link>
           <Link className="site-button" to="/quote" state={{ product: group.name }}>
             Request quote <Icon name="arrow" size={18} />
           </Link>

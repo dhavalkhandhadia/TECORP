@@ -3,6 +3,7 @@
 export const productLines = [
   {
     id: 'automation',
+    path: '/products/industrial-instrumentation',
     name: 'Instrumentation',
     example: 'Pressure transmitter',
     shortName: 'Instrumentation',
@@ -14,6 +15,7 @@ export const productLines = [
   },
   {
     id: 'cables',
+    path: '/products/armoured-instrumentation-cables',
     name: 'Cables & wiring',
     example: 'Armoured power cable',
     shortName: 'Cables',
@@ -25,6 +27,7 @@ export const productLines = [
   },
   {
     id: 'earthing',
+    path: '/products/tanker-earthing-systems',
     name: 'Tanker earthing',
     example: 'Earthing clamp',
     shortName: 'Earthing',
@@ -36,6 +39,7 @@ export const productLines = [
   },
   {
     id: 'safety',
+    path: '/products/lockout-tagout',
     name: 'Lockout & tagout',
     example: 'Lockout padlock',
     shortName: 'Safety',
@@ -47,6 +51,7 @@ export const productLines = [
   },
   {
     id: 'piping',
+    path: '/products/electrical-conduit-fittings',
     name: 'Electrical piping',
     example: 'Steel conduit',
     shortName: 'Piping',
@@ -64,6 +69,7 @@ export const catalogue = [
   ...productLines,
   {
     id: 'electrical',
+    path: '/products/contactors-control-panel-components',
     name: 'Electrical equipment',
     example: 'Motor contactor',
     shortName: 'Electrical',

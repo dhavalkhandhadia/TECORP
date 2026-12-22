@@ -77,7 +77,7 @@
 #content { flex: 1; outline: none; }
 .loading-page { min-height: 95vh; }
 .load-failure, #boot-help { padding-block: 72px; }
-.load-failure h1, #boot-help h1 { font: 600 clamp(26px, 4vw, 44px)/1.12 var(--font); letter-spacing: -.04em; }
+.load-failure h1, #boot-help strong { font: 600 clamp(26px, 4vw, 44px)/1.12 var(--font); letter-spacing: -.04em; }
 #boot-help a { color: var(--brass); }
 .wrap { width: var(--layout); margin-inline: auto; }
 .site-header {
@@ -186,6 +186,8 @@
   border-radius: 6px;
   transition: color .18s;
 }
+.supply-link { text-decoration: underline; text-underline-offset: .2em; text-decoration-color: var(--muted); }
+.supply-link:hover { color: var(--brass); }
 .text-link:hover { color: var(--brass); }
 .site-button svg, .text-link svg { transition: transform .25s var(--ease-out); }
 .site-button:hover svg, .text-link:hover svg { transform: translateX(3px); }
@@ -242,6 +244,7 @@ html:has(.menu-sheet[open]) { overflow: hidden; overscroll-behavior: contain; }
   padding: clamp(34px,3.5vw,54px) 0 clamp(27px,3vw,45px);
 }
 .footer-main address { font-style: normal; margin-top: 15px; }
+.footer-main address a:hover {color: var(--brass); text-decoration:underline; text-underline-offset:.2em;}
 .footer-main .text-link { color:var(--text); font-size:15px; min-height:44px; }
 .footer-main nav {
   display: grid;

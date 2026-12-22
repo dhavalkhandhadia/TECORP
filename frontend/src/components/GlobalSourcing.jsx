@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useInView, useReducedMotion, useSpring } from 'framer-motion'
+import { Link } from 'react-router-dom'
 import MediaImage from './MediaImage'
 import { createGlobe } from './routeGlobe'
 import { cameraAt, destination, examples, project, projection, wrap } from './flightGeometry'
@@ -15,7 +16,7 @@ const overview = cameraAt(0, 0, 0, 1)
 function coordinates(point, camera, expanded) {
   const frame = expanded ? full : view
   const { x, y } = project(expanded ? overview : camera, point, frame)
-  return { '--x': (x - frame.width / 2) / frame.r, '--y': (y - frame.cy) / frame.r }
+  return { '--x': +((x - frame.width / 2) / frame.r).toFixed(7), '--y': +((y - frame.cy) / frame.r).toFixed(7) }
 }
 
 function Network({ open, active, onSelect, highlight, gesture }) {
@@ -340,7 +341,7 @@ export default function GlobalSourcing({ paused }) {
       />
       <div className="card-copy" inert={expanded}>
         <div className="world-title">
-          <h3>Global sourcing</h3>
+          <h3><Link to="/global-sourcing">Global sourcing</Link></h3>
           <div className="route-controls" role="group" aria-label="Choose a sourcing example">
             {examples.map(({ country, flag }, i) => (
               <button
