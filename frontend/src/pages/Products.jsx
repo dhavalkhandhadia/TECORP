@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useLayoutEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { catalogue } from '../config/products'
 import ProductDetails from '../components/ProductDetails'
@@ -14,8 +14,11 @@ export default function Products() {
   const [selection, setSelection] = useState(null)
   const [query, setQuery] = useState('')
   const { hash } = useLocation()
-  useEffect(() => {
-    setSelection(null)
+  useLayoutEffect(() => {
+    const intent = window.takeTecQuickView?.()
+    const group = intent && catalogue.find((item) => item.id === intent.id)
+    const opener = group && document.getElementById(group.id)
+    setSelection(opener ? { group, opener, keyboard: intent.keyboard } : null)
     setQuery('')
   }, [hash])
 

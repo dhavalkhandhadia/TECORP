@@ -1,4 +1,5 @@
 import { build } from 'vite'
+import { rememberQuickView } from './catalogue-intent.js'
 import { mkdir, readFile, writeFile, unlink } from 'node:fs/promises'
 import { pages, absolute, primaryImages } from '../src/config/search.js'
 
@@ -33,7 +34,11 @@ function assets(path) {
         : path[1].toUpperCase() + path.slice(2)
     collect('src/pages/' + name + '.jsx')
   }
-  return [...styles]
+  const catalogue = path === '/products'
+    ? '<link rel="modulepreload" crossorigin href="/' + manifest['src/pages/Products.jsx'].file +
+      '">\n<script>(' + rememberQuickView.toString() + ')()</script>\n'
+    : ''
+  return catalogue + [...styles]
     .filter((file) => !shell.includes('href="/' + file + '"'))
     .map((file) => '<link rel="stylesheet" data-route-style href="/' + file + '">')
     .join('\n')

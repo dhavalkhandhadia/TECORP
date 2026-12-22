@@ -113,6 +113,30 @@ test('old TEC links preserve the product and the public address opens TEC’s li
   )
 })
 
+test('a quick view tapped before the catalogue script arrives opens once and closes normally', async ({
+  page,
+}) => {
+  let release
+  const pending = new Promise((resolve) => { release = resolve })
+  await page.route(/\/assets\/Products-[\w-]+\.js$/, async (route) => {
+    await pending
+    await route.continue()
+  })
+  try {
+    await page.goto('/products', { waitUntil: 'commit' })
+    await page.locator('#cables').click()
+    await expect(page.locator('.product-dialog')).toHaveCount(0)
+  } finally {
+    release()
+  }
+  await expect(page.locator('.product-dialog')).toHaveCount(1)
+  await expect(page.locator('#cables')).toHaveAttribute('data-presenting', 'true')
+  await page.locator('.product-dismiss').click()
+  await expect(page.locator('.product-dialog')).toHaveCount(0)
+  await page.locator('#earthing').click()
+  await expect(page.locator('#earthing')).toHaveAttribute('data-presenting', 'true')
+})
+
 test('product links change the search preview and pass a blank specification to the quote', async ({
   page,
 }) => {
