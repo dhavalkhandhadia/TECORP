@@ -76,9 +76,9 @@ export const pages = {
   ),
   '/about': page(
     'Thakkar Engineering Corporation, Valsad | About & Contact',
-    'Contact Thakkar Engineering Corporation at DN Shopping Center in Valsad, Gujarat. Email ' +
+    'Find Thakkar Engineering Corporation at D. N. Shopping Center, Station Road, Valsad 396001. Email ' +
       salesEmail +
-      ' for electrical supplies and sourcing enquiries.',
+      ' for industrial supplies.',
     'About TEC',
     'supply',
     'AboutPage',

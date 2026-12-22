@@ -101,7 +101,16 @@ test('old TEC links preserve the product and the public address opens TEC’s li
   const company = graph.find((node) => node['@type'] === 'LocalBusiness')
   expect(company.sameAs).toContain(href)
   expect(company.hasMap).toBe(href)
-  expect(company.address.addressLocality).toBe('Valsad')
+  expect(company.address).toMatchObject({
+    streetAddress: '2/A, 1st Floor, D. N. Shopping Center, Station Road',
+    addressLocality: 'Valsad',
+    addressRegion: 'Gujarat',
+    postalCode: '396001',
+    addressCountry: 'IN',
+  })
+  await expect(page.locator('main address a[target="_blank"]')).toHaveText(
+    '2/A, 1st Floor, D. N. Shopping Center, Station Road, Valsad, Gujarat 396001, India',
+  )
 })
 
 test('product links change the search preview and pass a blank specification to the quote', async ({
