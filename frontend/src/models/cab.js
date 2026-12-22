@@ -1,15 +1,14 @@
 import {amber,chrome,coral,graphite,group,ink,iron,lamp,rubber,steel,windowGlass,yellow} from './workshop'
 
 const gasket=0x17212c
-const pressed=0xd17707
 const darkSteel=[0x616975,'metal']
 
 // A pressed-steel cab with a shallow roof fairing. The front glass sits
 // behind the wipers and rubber seal. Coordinates are relative to the axle.
-export function cab(k,p) {
+export function cab(k,p,{paint=yellow,pressed=0xd17707}={}) {
   const {box,soft,cyl,rod,hose,shell}=k
   const g=group(p,1.5,0,0)
-  shell(g,yellow,0,0,0,[
+  shell(g,paint,0,0,0,[
     [.701,-.703,.741,.775,.121],
     [.716,-.764,.811,.853,.143],
     [.742,-.797,.855,.887,.158],
@@ -50,7 +49,7 @@ export function cab(k,p) {
     // A fine double reveal round the door, with a recessed handle.
     flank.position.z=s*.942
     soft(flank,pressed,-.022,1.657,0,1.263,1.046,.017,[.14,.138,.008])
-    soft(flank,yellow,-.022,1.657,s*.005,1.237,1.021,.022,[.137,.135,.009])
+    soft(flank,paint,-.022,1.657,s*.005,1.237,1.021,.022,[.137,.135,.009])
     soft(flank,gasket,.026,1.836,s*.014,1.083,.641,.031,[.137,.122,.015],4)
     soft(flank,windowGlass,.029,1.84,s*.028,1.013,.567,.023,[.123,.105,.012],4)
     box(flank,gasket,.401,1.834,s*.041,.023,.552,.012,.005)

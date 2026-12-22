@@ -1,25 +1,20 @@
-.sourcing .signal-meter {
-  --case-light: #47423a;
-}
 .meter-instrument {
   position: relative;
-  width: min(83%, 318px);
+  width: min(75%, 302px, calc(var(--art) * 1.18));
   aspect-ratio: 320/215;
-  translate: 0 4%;
+  translate: 0 5%;
   user-select: none;
   container-type: inline-size;
 }
 .meter-window {
   position: absolute;
-  inset: 0 0 21%;
+  inset: 0 0 23%;
   border-radius: 7.1cqw;
-  background: radial-gradient(ellipse at 44% -20%, #564d3e, #2b2a2a 52%, #18181b 91%), #202022;
+  background: radial-gradient(ellipse at 50% 0%,#fff,#f0ebdf 75%);
   overflow: hidden;
   isolation: isolate;
-  box-shadow:
-    0 -1px 1px 4px #090909,
-    0 1px 0 5px #ffffff26,
-    0 7px 20px #0009;
+  box-shadow: 0 0 0 1px #77746b, 0 2px 0 4px #e4e1d9, 0 0 0 5px #acaba4,
+    0 5px 0 4px #fff, 0 8px 13px #42362342;
 }
 .meter-window::before,
 .meter-window::after {
@@ -32,16 +27,10 @@
   pointer-events: none;
 }
 .meter-window::before {
-  background: radial-gradient(ellipse at 50% 0%, #ffd08f1c, transparent 66%);
-  box-shadow:
-    inset 0 1px 12px 3px #000d,
-    inset 0 9px 22px #0009;
+  box-shadow: inset 0 8px 14px #42341b61;
 }
 .meter-window::after {
-  box-shadow:
-    inset 0 -1px 1px #ffffff2b,
-    inset 0 0 0 2px #0009,
-    inset 0 2px 1px #ffffff42;
+  box-shadow: inset 0 0 0 2px #0004, inset 0 2px 1px #ffffff92;
 }
 .meter-reflection {
   position: absolute;
@@ -49,7 +38,7 @@
   background:
     linear-gradient(113deg, #fff0 5%, #fff1 18%, #fff0 38%),
     linear-gradient(115deg, transparent 39%, #fff1 39.5%, #ffffff03 50%, transparent 50.4%);
-  opacity: 0.36;
+  opacity: 0.93;
 }
 .signal-scale {
   position: absolute;
@@ -79,7 +68,7 @@
   width: 1.2cqw;
   height: 45cqw;
   transform-origin: 50% 100%;
-  filter: drop-shadow(2.5px 4px 1px #000c);
+  filter: drop-shadow(2.5px 4px 1px #4a321649);
 }
 .meter-needle::after {
   content: '';
@@ -87,7 +76,7 @@
   height: 100%;
   border-radius: 3px;
   clip-path: polygon(33% 0, 74% 0, 100% 100%, 0 100%);
-  background: linear-gradient(90deg, #fffaaf, #ffb72f 38%, #f1710b 83%, #942c00);
+  background: linear-gradient(90deg, #f88823, #df5207 38%, #bf3f0b 83%, #7f2102);
 }
 .spindle-cap {
   position: absolute;
@@ -99,13 +88,13 @@
   border-radius: 50%;
   box-shadow:
     0 0 0 1px #191819,
-    0 -2px 10px #000a;
+    0 -2px 6px #18150d42;
   background: conic-gradient(#c1b8a7, #605951, #151519, #b0a090, #393538, #9c968c, #15151b, #c1b8a7);
 }
 .spindle-cap i {
   position: absolute;
   inset: 1.1cqw;
-  background: var(--machined), radial-gradient(ellipse at 50% 0%, #4a4949, #17171a 55%);
+  background: repeating-radial-gradient(#fff1 0 .5px,#13131309 .9px 1.4px), radial-gradient(ellipse at 50% 0%, #4a4949, #17171a 55%);
   box-shadow:
     0 0 0 2px #0d0e11,
     inset 0 1px #fff5;
@@ -113,8 +102,9 @@
 }
 .pressure-slot {
   position: absolute;
-  inset: auto 2% 0;
-  height: 13cqw;
+  /* Keep the centre of the track in place when enlarging the hit area. */
+  inset: auto calc(14cqw - 44px) calc(4.35cqw - 22px);
+  height: 44px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -123,25 +113,24 @@
   position: relative;
   display: grid;
   place-items: center;
-  width: 12cqw;
-  min-width: 28px;
+  width: 44px;
   height: 100%;
   border-radius: 50%;
-  color: #b6b4ad;
+  color: var(--subtle);
   transition:
     color 0.16s,
     transform 0.16s;
   z-index: 2;
 }
 .pressure-slot button:not(:disabled):hover {
-  color: var(--amber);
+  color: var(--brass);
 }
 .pressure-slot button:disabled {
   opacity: 0.36;
 }
 .pressure-travel {
   position: absolute;
-  inset: 0 calc(12cqw + 20px);
+  inset: 0 64px;
   pointer-events: none;
 }
 .meter-track {
@@ -151,11 +140,8 @@
   inset-inline: -16px;
   translate: 0 -50%;
   border-radius: 9px;
-  background: #101013;
-  box-shadow:
-    inset 0 2px 3px #000,
-    0 1px 0 #ffffff38,
-    0 -1px 0 #000;
+  background: #abaaa2;
+  box-shadow: inset 0 2px 4px #201d1570, 0 1px #fff;
 }
 .meter-shuttle {
   position: absolute;
@@ -169,7 +155,7 @@
     inset 0 1px 1px #ffffff6b,
     inset 0 -2px 1px #141416,
     0 0 0 1px #09090b,
-    0 4px 6px #000e;
+    0 2px 3px #1716137a;
   overflow: hidden;
 }
 .meter-shuttle:before,
@@ -192,9 +178,9 @@
 }
 .meter-instrument input {
   position: absolute;
-  inset: auto 14% 0;
+  inset: auto 14% calc(4.35cqw - 22px);
   width: 72%;
-  height: 13cqw;
+  height: 44px;
   appearance: none;
   cursor: ew-resize;
   opacity: 0;
@@ -210,11 +196,11 @@
   height: 100%;
 }
 .meter-instrument:has(:focus-visible:is(input)) .meter-shuttle {
-  outline: 2px solid var(--amber);
+  outline: 2px solid var(--focus);
   outline-offset: 3px;
 }
 .signal-values svg {
-  color: #88888d;
+  color: #655f57;
 }
 .signal-values span {
   min-width: 5.8ch;

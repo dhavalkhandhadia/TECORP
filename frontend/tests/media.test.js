@@ -9,6 +9,11 @@ const read = (path) => readFileSync(new URL('../public' + path, import.meta.url)
 test('Product images and all fallback views are real WebP files', () => {
   const names = [
     ...catalogue.map((item) => item.src),
+    ...catalogue.flatMap(({ id }) =>
+      (id === 'cables' ? [160, 640, 1000, 1536] : [136, 480, 800, 1120]).map(
+        (width) => '/media/catalogue/' + id + '-' + width + '.webp',
+      ),
+    ),
     ...[...examples.map((route) => route.flag), 'all'].map((code) => '/media/flight-' + code + '.webp'),
     ...[
       ...['cables', 'earthing', 'lockout'].flatMap((name) => ['lead-' + name, 'lead-' + name + '-small']),
@@ -30,6 +35,10 @@ test('Product images and all fallback views are real WebP files', () => {
       'selector-seat',
       'selector-arm',
       'dispatch-light',
+      'consignment-light',
+      'plant/ivory-overview',
+      'plant/ivory-preview',
+      ...[0, 1, 2, 3, 4].map((step) => 'review/order-' + step),
       'order-0',
       'order-1',
       'order-2',

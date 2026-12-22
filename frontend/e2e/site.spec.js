@@ -1,45 +1,52 @@
 import { test, expect } from '@playwright/test'
 
-test('a cold load shows the centre illustration after a broken image response without probing the catalogue', async ({
+test('a cold load recovers the large hero image after a broken response without probing the catalogue', async ({
   page,
 }) => {
   const probes = []
   page.on('request', (request) => {
     if (request.method() === 'HEAD') probes.push(request.url())
   })
-  await page.route('**/media/lead-cables*.webp*', (route) => {
+  await page.route('**/media/catalogue/cables-*.webp*', (route) => {
     // A missing file can be rewritten to index.html with a 200 status.
     if (route.request().url().includes('retry=1')) return route.continue()
     return route.fulfill({ contentType: 'text/html', body: '<!doctype html><title>Missing</title>' })
   })
   await page.goto('/')
-  const picture = page.locator('.fan-cables img')
+  const picture = page.locator('.feature-object[data-main] img:not(.contact-print)')
   await expect(picture).toBeVisible()
   await expect.poll(() => picture.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0)
-  await expect(picture).toHaveAttribute('src', /lead-cables-small\.webp\?retry=1/)
+  await expect(picture).toHaveAttribute('src', /catalogue\/cables-640\.webp\?retry=1/)
   await expect(page.locator('.sourcing-grid > article')).toHaveCount(7)
   expect(probes).toEqual([])
 })
 
-test('a missing illustration keeps the three hero links usable and recovers on reconnect', async ({
+test('a missing illustration keeps the featured products usable and recovers on reconnect', async ({
   page,
 }) => {
-  const cables = '**/media/lead-cables*.webp*'
+  const cables = '**/media/catalogue/cables-*.webp*'
   await page.route(cables, (route) => route.abort())
   await page.goto('/')
-  await expect(page.locator('.fan-cables .image-description')).toBeAttached()
-  await expect(page.locator('.fan-cables .image-description')).toBeVisible()
-  const drawings = page.getByRole('navigation', { name: 'Featured products' }).getByRole('link')
-  await expect(drawings).toHaveCount(3)
-  await expect(drawings.nth(1)).toHaveAttribute('href', '/products#cables')
+  const hero = page.locator('.feature-object[data-main]')
+  await expect(hero.locator('.image-description')).toBeVisible()
+  const selector = page.getByRole('group', { name: 'Featured products' })
+  await expect(selector.getByRole('button')).toHaveCount(6)
+  await selector.getByRole('button', { name: 'Instrumentation' }).click()
+  await expect(hero).toHaveAttribute('data-part', 'automation')
+  await expect(hero.locator('img:not(.contact-print)')).toBeVisible()
+  await selector.getByRole('button', { name: 'Cables & wiring' }).click()
+  await expect(hero.locator('.image-description')).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Browse products' })).toHaveAttribute('href', '/products')
   await page.unroute(cables)
   await page.evaluate(() => window.dispatchEvent(new Event('online')))
-  const picture = page.locator('.fan-cables img')
+  const picture = hero.locator('img:not(.contact-print)')
   await expect.poll(() => picture.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0)
 })
 
 test('the homepage waits to start 3D and the route image works without a GPU', async ({ page }) => {
   await page.addInitScript(() => {
+    // Exercise the main-thread fallback even if this browser supports GL in workers.
+    Object.defineProperty(HTMLCanvasElement.prototype, 'transferControlToOffscreen', { value: undefined })
     const context = HTMLCanvasElement.prototype.getContext
     HTMLCanvasElement.prototype.getContext = function (type, ...args) {
       if (type !== 'webgl2') return context.call(this, type, ...args)
@@ -56,7 +63,7 @@ test('the homepage waits to start 3D and the route image works without a GPU', a
   await page.evaluate(
     () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
   )
-  await expect(canvas).not.toHaveAttribute('data-context-requested', 'true')
+  await expect(canvas).toHaveCount(0)
   await globe.scrollIntoViewIfNeeded()
   await expect(canvas).toHaveAttribute('data-context-requested', 'true')
   await globe.locator('.orbit').press('ArrowRight')
@@ -77,6 +84,39 @@ test('a temporary failure of the Products bundle recovers on the same visit', as
   await expect(page.locator('.family')).toHaveCount(6)
   expect(failed).toBe(true)
 })
+
+test('a failed import recovers even when the preload error has not reached the page', async ({ page }) => {
+  await page.addInitScript(() => {
+    window.addEventListener('error', (event) => {
+      if (event.target instanceof HTMLLinkElement) event.stopImmediatePropagation()
+    }, true)
+  })
+  const requests = []
+  await page.route(/\/assets\/Products-[\w-]+\.js(?:\?.*)?$/, (route) => {
+    requests.push(route.request().url())
+    if (requests.length > 1) return route.continue()
+    return route.fulfill({ status: 503, body: 'Unavailable' })
+  })
+  await page.goto('/products')
+  await expect(page.locator('.family')).toHaveCount(6)
+  expect(requests).toEqual([requests[0], requests[0] + '?retry=1'])
+})
+
+for (const type of ['js', 'css']) {
+  test('a temporary failure of the sourcing ' + type + ' recovers without a reload', async ({ page }) => {
+    const requests = []
+    await page.route(new RegExp('/assets/SourcingGrid-[\\w-]+\\.' + type + '(?:\\?.*)?$'), (route) => {
+      requests.push(route.request().url())
+      if (requests.length > 1) return route.continue()
+      return route.fulfill({ status: 503, body: 'Unavailable' })
+    })
+    await page.goto('/#sourcing')
+    await expect(page.locator('.sourcing-grid > article')).toHaveCount(7)
+    await expect(page.locator('.orbit')).toBeVisible()
+    await expect(page.getByRole('slider', { name: 'Sample transmitter pressure' })).toBeAttached()
+    expect(requests).toEqual([requests[0], requests[0] + '?retry=1'])
+  })
+}
 
 test('a product can reverse mid-open, fit a short screen and close back onto its card', async ({ page }) => {
   await page.goto('/products#cables')
@@ -147,7 +187,7 @@ test('a sample reading leaves the quote untouched and the selected part opens in
   await page.keyboard.press('Escape')
   await expect(stage).toBeFocused()
   await stage.press('ArrowRight')
-  await expect(stage).toHaveAccessibleName('Inspect Instrumentation')
+  await expect(stage).toHaveAccessibleName('Inspect Instrumentation, 0.00 bar')
   await page.getByRole('switch', { name: /alternative parts/ }).press('ArrowLeft')
   await expect(page.locator('.enquiry p')).toContainText('Exact only')
 })
@@ -156,7 +196,7 @@ test('the order walkthrough is optional, reversible and independent of real quot
   await page.emulateMedia({ reducedMotion: 'reduce' })
   const renderer = []
   page.on('request', (request) => {
-    if (/\/(dispatch|studio|three)-[\w-]+\.js/.test(request.url())) renderer.push(request.url())
+    if (/\/(dispatch|consignment|studio|truck|three)-[\w-]+\.js/.test(request.url())) renderer.push(request.url())
   })
   await page.goto('/#order')
   const example = page.locator('.order-bench')

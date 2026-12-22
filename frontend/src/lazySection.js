@@ -3,16 +3,21 @@ import { lazy } from 'react'
 // Vite preloads the module and its stylesheet before import(). In WebKit a
 // failed URL can stay failed across reloads. Only retry our own build files.
 const failed = new Map()
+
+function buildPath(link) {
+  const url = new URL(link.href, location.href)
+  if (url.origin !== location.origin || url.search || url.hash) return
+  if (/^\/assets\/[\w-]+\.(js|css)$/.test(url.pathname)) return url.pathname
+}
+
 document.addEventListener(
   'error',
   (event) => {
     const link = event.target
     if (!(link instanceof HTMLLinkElement) || !['modulepreload', 'stylesheet', 'preload'].includes(link.rel))
       return
-    const url = new URL(link.href)
-    if (url.origin === location.origin && /^\/assets\/[\w-]+\.(js|css)$/.test(url.pathname) && !url.search) {
-      failed.set(url.pathname, link)
-    }
+    const path = buildPath(link)
+    if (path) failed.set(path, link)
   },
   true,
 )
@@ -31,17 +36,25 @@ function retryStyle(path, original) {
   })
 }
 
+// The import promise can reject before the browser dispatches the preload
+// error. Restrict recovery to the entry requested by this section of the app.
+function sectionScript(name, error) {
+  const matches = (path) => path?.startsWith('/assets/' + name + '-') && path.endsWith('.js')
+  const entry = [...failed.keys()].find(matches)
+  if (entry || !(error instanceof TypeError)) return entry
+
+  const links = document.head.querySelectorAll('link[rel="modulepreload"], link[rel="preload"][as="script"]')
+  return Array.from(links, buildPath).find(matches)
+}
+
 export function lazySection(name, load) {
   return lazy(async () => {
     try {
       return await load()
     } catch (error) {
-      if (!failed.size) throw error
+      const entry = sectionScript(name, error)
       const sheets = [...failed].filter(([path]) => path.endsWith('.css'))
       await Promise.all(sheets.map(([path, link]) => retryStyle(path, link)))
-      const entry = [...failed.keys()].find(
-        (path) => path.startsWith('/assets/' + name + '-') && path.endsWith('.js'),
-      )
       if (entry) {
         const section = await import(/* @vite-ignore */ entry + '?retry=1')
         failed.delete(entry)

@@ -21,7 +21,7 @@ const targets = [
 const last = targets.length - 1
 const clamp = (value) => Math.min(last, Math.max(0, value))
 const angle = (value) => -75 + (150 * value) / last
-const colours = ['#75e8c4', '#ffd967', '#ffb62f', '#ff8550', '#ff5748']
+const colours = ['#82e2ca', '#ffdc78', '#ffbf30', '#ff9863', '#ff7969']
 const spring = { stiffness: 540, damping: 34, mass: 0.8 }
 
 // All three layers use the same centre, including during an interrupted turn.
@@ -55,14 +55,14 @@ function Scale({ rotation }) {
           <motion.path d={wedge} />
         </clipPath>
       </defs>
-      <g stroke="#505053">{marks}</g>
-      <g clipPath={`url(#${id})`} stroke="var(--signal)">
+      <g stroke="#8b8b85">{marks}</g>
+      <g clipPath={`url(#${id})`} stroke="var(--dial-ink)">
         {marks}
       </g>
-      <path d="M42 170a128 128 0 0 1 256 0" fill="none" stroke="#ffffff29" />
+      <path d="M42 170a128 128 0 0 1 256 0" fill="none" stroke="#201b0f1c" />
       {targets.map(([name], i) => {
         const [cx, cy] = point(angle(i), 122)
-        return <circle key={name} cx={cx} cy={cy} r="1.6" fill="#fff6" />
+        return <circle key={name} cx={cx} cy={cy} r="1.6" fill="#63635e" />
       })}
     </svg>
   )
@@ -136,6 +136,7 @@ export default function DeliveryDial({ onChoose, paused, initialTiming }) {
   const position = useSpring(selected, spring)
   const rotation = useTransform(position, angle)
   const colour = useTransform(position, [0, 3, 5, 9, last], colours)
+  const scaleInk = useTransform(position, [0, 3, 5, 9, last], ['#167e69', '#b97a0a', '#ee9400', '#d36123', '#bd3a28'])
   const [direction, setDirection] = useState(1)
 
   function indicate(value, touch) {
@@ -159,29 +160,39 @@ export default function DeliveryDial({ onChoose, paused, initialTiming }) {
     onChoose(targets[index][0])
   }
 
+  // A press selects the mark underneath it. Once the hand moves, the
+  // wheel turns by the change in angle from where it was picked up.
+  function gripAngle(x, y, radius) {
+    // Soften the pivot so a drag across the centre cannot flip by 180°.
+    return Math.atan2(x, Math.max(y, radius * .34))
+  }
   function read(event) {
-    const { startX, start, centerX, centerY, radius, relative } = pointer.current
+    const {startX,start,centerX,centerY,radius,inner,moved,grip} = pointer.current
     const x = event.clientX - centerX
-    const y = Math.max(0, centerY - event.clientY)
-    if (relative) return clamp(start + (event.clientX - startX) / (radius * 0.18))
-    if (Math.hypot(x, y) < radius * 0.17) return active.current
-    return clamp((((Math.atan2(x, y) * 180) / Math.PI + 75) / 150) * last)
+    const y = centerY - event.clientY
+    const perRadian = (180 / Math.PI) * (last / 150)
+    if (!moved) return inner ? start : clamp(last / 2 + Math.atan2(x,Math.max(0,y)) * perRadian)
+    if (inner) return clamp(start + (event.clientX - startX) / (radius * .18))
+    return clamp(start + (gripAngle(x,y,radius) - grip) * perRadian)
   }
 
   function press(event) {
-    if (!event.isPrimary || event.button !== 0) return
+    if (pointer.current || !event.isPrimary || event.button !== 0) return
     const { left, top, width } = event.currentTarget.getBoundingClientRect()
     const radius = width / 2
     const centerX = left + radius
     const centerY = top + radius
-    const relative = Math.hypot(event.clientX - centerX, event.clientY - centerY) < radius * 0.5
+    const x = event.clientX - centerX
+    const y = centerY - event.clientY
     pointer.current = {
       centerX,
       centerY,
       radius,
-      relative,
+      inner: Math.hypot(x,y) < radius * .5,
+      grip: gripAngle(x,y,radius),
       startX: event.clientX,
-      start: selected,
+      startY: event.clientY,
+      start: active.current,
       id: event.pointerId,
     }
     event.currentTarget.setPointerCapture(event.pointerId)
@@ -192,7 +203,8 @@ export default function DeliveryDial({ onChoose, paused, initialTiming }) {
 
   function turn(event) {
     if (pointer.current?.id !== event.pointerId) return
-    if (!pointer.current.moved && Math.abs(pointer.current.startX - event.clientX) < 3) return
+    const { startX, startY, moved } = pointer.current
+    if (!moved && Math.hypot(startX - event.clientX, startY - event.clientY) < 4) return
     pointer.current.moved = true
     const value = read(event)
     // Resist the first fraction of a turn away from a stop, then release it.
@@ -204,7 +216,7 @@ export default function DeliveryDial({ onChoose, paused, initialTiming }) {
 
   function release(event) {
     if (pointer.current?.id !== event.pointerId) return
-    const target = Math.round(read(event))
+    const target = pointer.current.moved ? active.current : Math.round(read(event))
     pointer.current = null
     commit(target, event.pointerType === 'touch')
   }
@@ -236,7 +248,7 @@ export default function DeliveryDial({ onChoose, paused, initialTiming }) {
   }
 
   return (
-    <motion.article className="priority medium" style={{ '--signal': colour }}>
+    <motion.article className="priority medium" style={{ '--signal': colour, '--dial-ink': scaleInk }}>
       {typeof AudioContext !== 'undefined' && (
         <button
           className="dial-sound"

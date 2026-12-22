@@ -34,7 +34,7 @@ const info = [
 function Brand({ onClick }) {
   return (
     <Link className="brand" to="/" onClick={onClick}>
-      <MediaImage src="/tec.svg" width="39" height="39" alt="" />
+      <MediaImage src="/tec-ink.svg" width="31" height="41" alt="" />
       <span>
         Thakkar Engineering <strong>Corporation</strong>
       </span>
@@ -46,14 +46,6 @@ function Header({ hasSelection }) {
   const menu = useRef(null)
   const close = () => menu.current?.close()
   const location = useLocation()
-  const [atTop, setAtTop] = useState(() => window.scrollY < 18)
-  useLayoutEffect(() => {
-    if (location.pathname !== '/') return
-    const check = () => setAtTop(window.scrollY < 18)
-    check()
-    window.addEventListener('scroll', check, { passive: true })
-    return () => window.removeEventListener('scroll', check)
-  }, [location.pathname])
   useLayoutEffect(() => {
     close()
   }, [location.key])
@@ -64,18 +56,14 @@ function Header({ hasSelection }) {
   }, [])
 
   return (
-    <header
-      className="site-header"
-      data-home={location.pathname === '/' || undefined}
-      data-top={atTop || undefined}
-    >
+    <header className="site-header">
       <a className="skip-to-content" href="#content">
         Skip to content
       </a>
       <div className="wrap header-row">
         <Brand />
         <nav aria-label="Main" className="primary-nav">
-          {nav.map(([path, label]) => (
+          {nav.slice(1).map(([path, label]) => (
             <NavLink key={path} to={path} end>
               {({ isActive }) => (
                 <>
@@ -93,7 +81,7 @@ function Header({ hasSelection }) {
           ))}
         </nav>
         <div className="nav-actions">
-          <Link className="site-button button-graphite header-quote" to="/quote">
+          <Link className="site-button header-quote" to="/quote">
             {hasSelection && <span className="selection-light" aria-label="Selections included" />}
             <span className="quote-label">Get a quote</span>
             <span className="quote-compact">Quote</span>
@@ -152,31 +140,28 @@ function Footer() {
               {salesEmail} <Icon name="open" size={15} />
             </a>
           </div>
-          {[
-            [nav.slice(1), 'Explore'],
-            [info, 'Enquiries & terms'],
-          ].map(([links, heading]) => (
-            <nav aria-label={heading} key={heading}>
-              <h2>{heading}</h2>
-              {links.map(([to, label]) => (
-                <Link to={to} key={to}>
-                  {label}
-                </Link>
-              ))}
-            </nav>
-          ))}
+          <nav aria-label="Footer">
+            <Link to="/products">Products</Link>
+            <Link to="/industries">Industries</Link>
+            <Link to="/about">About TEC</Link>
+            <Link to="/quote">Get a quote</Link>
+            <Link to="/resources">Parts list template</Link>
+            <Link to="/compliance">Product documents</Link>
+          </nav>
         </div>
         <div className="footer-base">
           <small>
             © {new Date().getFullYear()} {businessName}
           </small>
+          <Link to="/privacy">Privacy</Link>
+          <Link to="/terms">Terms</Link>
           <button
             onClick={() => {
               window.scrollTo({ top: 0 })
               document.querySelector('.brand')?.focus({ preventScroll: true })
             }}
           >
-            Back to top <Icon name="arrow" size={15} />
+            <span>Back to top</span> <Icon name="arrow" size={15} />
           </button>
         </div>
       </div>
@@ -263,11 +248,17 @@ export default function App() {
           <Route
             path="*"
             element={
-              <main className="wrap intro">
-                <h1>Page not found.</h1>
-                <Link className="site-button" to="/">
-                  Back to home <Icon name="arrow" />
-                </Link>
+              <main className="wrap intro not-found">
+                <h1>Page not found</h1>
+                <p>That link doesn’t lead to a page on our site.</p>
+                <div className="actions">
+                  <Link className="site-button" to="/">
+                    Back to home <Icon name="arrow" />
+                  </Link>
+                  <Link className="text-link" to="/products">
+                    Browse products <Icon name="open" size={16} />
+                  </Link>
+                </div>
               </main>
             }
           />

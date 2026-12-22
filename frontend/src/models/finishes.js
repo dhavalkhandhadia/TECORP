@@ -2,7 +2,7 @@ import { Texture, TextureLoader, ShaderChunk } from 'three'
 
 // Losing a light map must leave a readable model. UV addresses must match
 // the original offline bake, including the order of merged surfaces.
-const maps = {dispatch: '13lyr25', plant: '1lac9e4', shop: 'pending'}
+const maps = {consignment: 'osvcoh', dispatch: '13lyr25', plant: '1lac9e4', shop: 'pending'}
 
 // Keep the shadow fixed to the caster on both edges of the penumbra.
 // Nine bilinear comparisons form a 5x5 tent. The default PCF kernel
@@ -73,6 +73,11 @@ export function finishes(materials,keep,name,key,invalidate) {
       mat.aoMap=map
       mat.aoMapIntensity=1.02
     }
+    if(name==='consignment'){
+      if(finish==='metal'){mat.roughness=.268;mat.metalness=.84}
+      if(finish==='paint'){mat.roughness=.395;mat.metalness=.075}
+      if(finish==='kraft'){mat.roughness=.9}
+    }
     if(studioBake){
       if(finish==='paint'){mat.roughness=.436;mat.metalness=.081}
       if(finish==='metal'){mat.roughness=.337;mat.metalness=.81}
@@ -81,6 +86,23 @@ export function finishes(materials,keep,name,key,invalidate) {
     mat.customProgramCacheKey=()=>name+'-'+finish
     mat.onBeforeCompile=shader=>{
       let fragment=shader.fragmentShader.replace('#include <shadowmap_pars_fragment>',smoothShadows)
+      if(name==='consignment'){
+        // Wide diffused light with a restrained fall-off at the bottom of
+        // the bench. All samples are continuous in world and view space.
+        const wash=[
+          'vec3 p=vec3(-vViewPosition.xy,0.);',
+          'float falloff=smoothstep(-1.9,1.67,p.y-p.x*.32);',
+          'float key=mix(.74,1.14,falloff);',
+          'outgoingLight*=mix(vec3(1.0,.972,.94),vec3(1.),falloff)*key;',
+        ]
+        if(finish==='glass')wash.push(
+          'float pane=.18*p.x+.25*p.y;',
+          'float strip=smoothstep(.08,.14,pane)*(1.-smoothstep(.205,.235,pane));',
+          'outgoingLight+=vec3(.086,.092,.1)*strip;',
+          'outgoingLight=mix(outgoingLight,vec3(dot(outgoingLight,vec3(.22,.71,.07))),.58);',
+        )
+        fragment=fragment.replace('#include <opaque_fragment>',wash.join('\n')+'\n#include <opaque_fragment>')
+      }
       if(map){
         if(studioBake)fragment=fragment.replace('#include <lights_fragment_begin>',
           'vec3 visibility=texture2D(aoMap,vAoMapUv).rgb;\n'+lights)

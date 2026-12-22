@@ -2,8 +2,8 @@
    requested until a visitor explicitly opens the tour. */
 .plant-model { min-width:0; }
 .plant-model,.plant-tour {
-  --plant-key:linear-gradient(#464649,#2e2e32 70%,#28282a);
-  --plant-bevel:inset 0 1px 1px #ffffff4a,0 0 0 1px #0007,0 3px 5px #0009;
+  --plant-key:var(--key-face);
+  --plant-bevel:var(--key-shadow);
   --plant-spring:cubic-bezier(.22,1.4,.35,1);
 }
 .enter-plant,.tour-button,.tour-action,.tour-rail {
@@ -31,10 +31,10 @@
   transition:rotate .46s var(--plant-spring);
   filter:drop-shadow(0 2px 3px #18100c77);
 }
-.enter-plant svg:last-child {color:#d4d3d2;transition:translate .34s var(--ease-out);}
+.enter-plant svg:last-child {color:var(--subtle);transition:translate .34s var(--ease-out);}
 .enter-plant:hover svg:last-child {translate:3px 0;}
 .enter-plant:hover .plant-cube {rotate:-11deg;}
-:is(.tour-button,.tour-action,.enter-plant):hover {filter:brightness(1.14);}
+:is(.tour-button,.tour-action,.enter-plant):hover {filter:brightness(1.025);}
 :is(.tour-button,.tour-action,.enter-plant):active {transform:scale(.95);filter:brightness(.94);}
 html:has(.plant-tour[open]) {overflow:hidden;}
 .plant-tour {
@@ -47,11 +47,11 @@ html:has(.plant-tour[open]) {overflow:hidden;}
   margin:0;
   padding:0;
   color:var(--text);
-  background:radial-gradient(ellipse 85% 89% at 45% 15%,#312f2d 0%,#19191b 55%,#101012 100%);
+  background:radial-gradient(ellipse 85% 89% at 45% 15%,#fff 0%,var(--page) 60%,var(--linen) 100%);
   overscroll-behavior:contain;
   overflow:auto;
 }
-.plant-tour::backdrop {background:#101012;}
+.plant-tour::backdrop {background:var(--linen);}
 .plant-tour[open] {animation:tour-in .29s var(--ease-out);}
 @keyframes tour-in {from{opacity:0}to{opacity:1}}
 .tour-room {
@@ -78,10 +78,10 @@ html:has(.plant-tour[open]) {overflow:hidden;}
 .tour-button {width:44px;height:44px;}
 .tour-return {width:auto;padding:0 18px 0 14px;gap:8px;}
 .tour-return img {width:42px;height:28px;object-fit:contain;filter:drop-shadow(0 2px 2px #0005);}
-.tour-return:has(img) {color:var(--gold);}
+.tour-return:has(img) {color:var(--brass);}
 .tour-prev svg,.tour-return svg {transform:rotate(180deg);}
 .tour-pause svg {stroke-width:2.5;}
-.tour-loading,.tour-fallback {font:510 14px var(--font);color:#ceced2;}
+.tour-loading,.tour-fallback {font:510 14px var(--font);color:var(--subtle);}
 .tour-loading::before {
   content:'';
   display:inline-block;
@@ -187,10 +187,10 @@ html:has(.plant-tour[open]) {overflow:hidden;}
 .tour-dock {gap:clamp(15px,2.5vw,36px);min-height:84px;}
 .tour-legend {flex:1;min-width:0;}
 .tour-legend h2 {font:600 clamp(24px,2.5vw,34px)/1.12 var(--font);letter-spacing:-.046em;outline:0;}
-.tour-legend p {font:420 clamp(15px,1.4vw,17px)/1.36 var(--body);color:#bfbfc4;margin-top:7px;text-wrap:pretty;}
+.tour-legend p {font:420 clamp(15px,1.4vw,17px)/1.36 var(--body);color:var(--subtle);margin-top:7px;text-wrap:pretty;}
 .tour-rail {
-  background:#0c0c0f;
-  box-shadow:inset 0 2px 4px #000c,0 1px 1px #ffffff38;
+  background:#e5e3dd;
+  box-shadow:inset 0 1px 3px #331f1733,0 1px 1px #fff;
   padding:5px;
   gap:7px;
 }
@@ -202,12 +202,12 @@ html:has(.plant-tour[open]) {overflow:hidden;}
   width:33px;
   height:33px;
   border-radius:50%;
-  color:#b7b7c0;
+  color:var(--subtle);
   font:550 15px var(--font);
   font-variant-numeric:tabular-nums;
   transition:transform .3s var(--plant-spring),background-color .2s;
 }
-.tour-detents button:hover span {background:#302f32;color:#fff;}
+.tour-detents button:hover span {background:var(--key-face);color:var(--text);}
 .tour-detents button[aria-pressed="true"] span {
   color:#25190a;
   background:linear-gradient(#ffe077,#ffb71b);
@@ -236,18 +236,18 @@ html:has(.plant-tour[open]) {overflow:hidden;}
   justify-content:space-between;
   gap:14px;
   font:540 14px var(--font);
-  color:#f5f5fa;
+  color:var(--text);
   font-variant-numeric:tabular-nums;
-  background:linear-gradient(#28282d,#1a1a1c);
-  box-shadow:inset 0 1px 1px #ffffff4d,0 4px 16px #08070b66;
+  background:var(--paper);
+  box-shadow:var(--panel-shadow);
 }
 .tour-sample span {white-space:nowrap;min-width:60px;}
-.tour-sample span:first-child {color:var(--gold);}
+.tour-sample span:first-child {color:var(--brass);}
 .tour-sample input {
   width:100%;
   min-width:40px;
   height:44px;
-  accent-color:var(--gold);
+  accent-color:var(--brass);
   cursor:ew-resize;
 }
 .plant-tour[data-still="true"] * {transition:none;animation:none;}

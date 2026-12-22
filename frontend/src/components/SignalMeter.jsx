@@ -19,13 +19,13 @@ const Scale = memo(function Scale() {
     <svg className="signal-scale" aria-hidden="true" viewBox="0 0 320 184">
       <defs>
         <linearGradient id={id}>
-          <stop stopColor="#fff0cb" stopOpacity=".36" />
-          <stop offset=".5" stopColor="#fff0cb" />
-          <stop offset="1" stopColor="#fff0cb" stopOpacity=".55" />
+          <stop stopColor="#4b4438" stopOpacity=".36" />
+          <stop offset=".5" stopColor="#4b4438" />
+          <stop offset="1" stopColor="#4b4438" stopOpacity=".55" />
         </linearGradient>
       </defs>
       <path d={arc(-58, 58, 137)} fill="none" stroke={'url(#' + id + ')'} strokeWidth="1.3" />
-      <path d={arc(43.5, 58, 137)} fill="none" stroke="#ff9e34" strokeWidth="2.8" />
+      <path d={arc(43.5, 58, 137)} fill="none" stroke="#ca4e10" strokeWidth="2.8" />
       {Array.from({ length: 81 }, (_, i) => {
         const a = (i * span) / 80 - 58
         const major = i % 10 === 0
@@ -38,7 +38,7 @@ const Scale = memo(function Scale() {
               x2="160"
               y1="28"
               y2={bold ? 47 : major ? 43 : mid ? 40 : 35}
-              stroke={i >= 70 ? '#ffac46' : bold ? '#fff2d7' : '#e1ddd1'}
+              stroke={i >= 70 ? '#ca4e10' : bold ? '#34312b' : '#504b40'}
               strokeWidth={bold ? 2.8 : mid ? 1.65 : 1.07}
               opacity={mid ? 1 : 0.78}
             />
@@ -46,7 +46,7 @@ const Scale = memo(function Scale() {
               <text
                 x="160"
                 y="66"
-                fill={i === 80 ? '#ffb456' : '#f5f2e8'}
+                fill={i === 80 ? '#b33b0a' : '#292824'}
                 textAnchor="middle"
                 transform={'rotate(' + -a * 0.57 + ' 160 60)'}
               >
@@ -56,11 +56,11 @@ const Scale = memo(function Scale() {
           </g>
         )
       })}
-      <path d={arc(-58, 58, 87)} fill="none" stroke="#fff" opacity=".15" strokeWidth=".9" />
-      <text x="160" y="104" textAnchor="middle" fill="#b5b4af" className="unit-etch">
+      <path d={arc(-58, 58, 87)} fill="none" stroke="#3f382a" opacity=".25" strokeWidth=".9" />
+      <text x="160" y="104" textAnchor="middle" fill="#514c42" className="unit-etch">
         mA
       </text>
-      <g fill="none" stroke="#949390" strokeWidth="1.45">
+      <g fill="none" stroke="#57544e" strokeWidth="1.45">
         <path d="M152 110h16" />
         <path d="M152 114h16" strokeDasharray="4 2" />
       </g>

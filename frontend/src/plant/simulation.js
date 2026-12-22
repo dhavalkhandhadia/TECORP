@@ -7,8 +7,12 @@ export const initial = [
   { fitted:true, demand:false, cutaway:false, attempt:0 },
 ]
 
-export const positions = [[28,33],[74,34],[36,65],[73,63]]
-export const imagePath = name=>'/media/plant/'+name+'.webp'
+// Keep the controls off the gauge, the crest and the operator's console.
+export const positions = [[17.8,29],[76,21],[29,60],[76,70]]
+export const imagePath = name => {
+  const edition = name === 'overview' || name === 'preview' ? 'ivory-' : ''
+  return '/media/plant/' + edition + name + '.webp'
+}
 
 export function operate(area,s,action){
   if(action.type==='fit'){

@@ -41,7 +41,11 @@ function Network({ open, active, onSelect, highlight, gesture }) {
             data-flag={flag}
             className="node"
             style={anchor}
-            data-left={anchor['--x'] < 0}
+            data-left={
+              !open && (examples[active].flag === 'de' || examples[active].flag === 'jp')
+                ? anchor['--x'] > 0
+                : anchor['--x'] < 0
+            }
             data-shown={tip === i}
             hidden={!open && !hub && i !== active}
             aria-label={
@@ -80,7 +84,7 @@ function Network({ open, active, onSelect, highlight, gesture }) {
 
 export default function GlobalSourcing({ paused }) {
   const stage = useRef(null)
-  const canvas = useRef(null)
+  const surface = useRef(null)
   const toggle = useRef(null)
   const [expanded, setExpanded] = useState(false)
   const [rendered, setRendered] = useState(false)
@@ -106,9 +110,7 @@ export default function GlobalSourcing({ paused }) {
   useEffect(() => {
     if (!reveal || navigator.connection?.saveData) return
     const card = stage.current
-    const surface = canvas.current
     const restore = () => setContextVersion((version) => version + 1)
-    surface.addEventListener('webglcontextrestored', restore)
     function advance() {
       if (manual.current || drag.current || card.matches(':hover,:focus-within')) return
       const next = wrap(selection.current + 1)
@@ -116,14 +118,14 @@ export default function GlobalSourcing({ paused }) {
       setActive(next)
       scene.current?.change(next, false)
     }
-    const renderer = createGlobe(surface, rotation, driftX, driftY, zoom, {
+    const renderer = createGlobe(surface.current, rotation, driftX, driftY, zoom, {
       initial: selection.current,
       onArrival: advance,
       onReady: setRendered,
+      onRestore: restore,
     })
     scene.current = renderer
     return () => {
-      surface.removeEventListener('webglcontextrestored', restore)
       renderer?.dispose()
       scene.current = null
     }
@@ -173,7 +175,7 @@ export default function GlobalSourcing({ paused }) {
     else centre()
   }
   function sky(e) {
-    const rect = canvas.current.getBoundingClientRect()
+    const rect = surface.current.getBoundingClientRect()
     const { r, cy } = projection(rect.width, rect.height, 0)
     return Math.hypot(e.clientX - rect.left - rect.width / 2, e.clientY - rect.top - cy) > r
   }
@@ -278,10 +280,10 @@ export default function GlobalSourcing({ paused }) {
             className="still-world"
             fetchPriority="low"
             alt=""
-            src={'/media/flight-' + (expanded ? 'all' : origin.flag) + '.webp?view=graphite'}
+            src={'/media/flight-' + (expanded ? 'all' : origin.flag) + '.webp?view=ivory'}
           />
         )}
-        <canvas ref={canvas} width="1320" height="840" />
+        <div ref={surface} className="globe-surface" />
       </div>
       <span className="sample-route">{expanded ? 'Example routes' : 'Example route'}</span>
       <button

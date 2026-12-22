@@ -12,38 +12,26 @@ import './product-rail.css'
 const count = catalogue.length
 const wrap = (n) => ((n % count) + count) % count
 const distance = (n) => wrap(n + count / 2) - count / 2
-const pitchFor = (width) => clamp(width * 0.423, 135, 231)
+const pitchFor = (width) => clamp(width * 0.44, 126, 242)
 
 // Image padding differs with each silhouette. Place the lowest point of
 // every object on the same plane as the rollers, including during a drag.
 const mounts = {
-  automation: [1, 0.993, 0.02, 0.55],
-  cables: [1.11, 0.918, -0.014, 0.88],
-  earthing: [1.16, 0.888, 0, 0.83],
-  safety: [1.08, 0.895, 0, 0.65],
-  piping: [1.14, 0.775, 0, 0.85],
-  electrical: [1, 0.95, 0, 0.78],
+  automation: [1, 1, .05, .39, -10.5],
+  cables: [1.22, .76, 0, .9, 0],
+  earthing: [1.05, .95, 0, .78, 0],
+  safety: [1, .951, 0, .43, 17],
+  piping: [1.075, .904, 0, .8, 0],
+  electrical: [1, .995, 0, .78, -5],
 }
 
 function RailPart({ item, index, position, pitch, selected, reading, warm }) {
-  const [size, foot, shift, width] = mounts[item.id]
+  const [size, foot, shift, width, roll] = mounts[item.id]
   const offset = useTransform(position, (n) => distance(index - n))
   const x = useTransform([offset, pitch], ([d, p]) => d * p)
-  const scale = useTransform(offset, [-1.8, -1, 0, 1, 1.8], [0.64, 0.76, 1, 0.76, 0.64])
-  const y = useTransform(offset, (d) => -Math.min(1, Math.abs(d)) * 5)
-  const filter = useTransform(
-    offset,
-    [-1.8, -1, -0.3, 0, 0.3, 1, 1.8],
-    [
-      'brightness(.32)',
-      'brightness(.58)',
-      'brightness(.95)',
-      'brightness(1)',
-      'brightness(.95)',
-      'brightness(.58)',
-      'brightness(.32)',
-    ],
-  )
+  const scale = useTransform(offset, [-1.8, -1, 0, 1, 1.8], [0.7, 0.86, 1, 0.86, 0.7])
+  const y = useTransform(offset, (d) => -Math.min(1, Math.abs(d)) * 1.8)
+  const filter = useTransform(offset, [-1, 0, 1], ['saturate(.72)', 'saturate(1)', 'saturate(.72)'])
   return (
     <motion.span className="rail-part" style={{ x, y, scale, filter }} data-main={selected || undefined}>
       <span className="part-shadow" style={{ width: width * 100 + '%' }} />
@@ -53,6 +41,7 @@ function RailPart({ item, index, position, pitch, selected, reading, warm }) {
           width: size * 100 + '%',
           bottom: (foot - 1) * size * 100 + '%',
           left: (0.5 + shift) * 100 + '%',
+          '--roll': roll + 'deg',
         }}
       >
         <ProductArt group={item} priority="low" reading={reading} warm={warm} />
@@ -150,18 +139,19 @@ export default function ProductRail({ initialProduct, paused, onChoose, reading 
         ref={stage}
         {...drag}
         onKeyDown={keys}
-        aria-label={'Inspect ' + group.name}
         aria-haspopup="dialog"
       >
+        <span className="sr-only">
+          Inspect {group.name}
+          {group.id === 'automation' && <>, <motion.span>{reading}</motion.span> bar</>}
+        </span>
         <span className="rail-bed" aria-hidden="true">
           <span className="roller-plane">
             <span className="roller-table">
               <motion.span className="rollers" style={{ x: drive }} />
             </span>
           </span>
-          <span className="roller-edge">
-            <i />
-          </span>
+          <span className="roller-edge" />
         </span>
         <span className="rail-load" aria-hidden="true">
           {catalogue.map((item, i) => (

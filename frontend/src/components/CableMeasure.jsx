@@ -17,10 +17,9 @@ function MetreCounter({ length, direction, still, commit }) {
     <label className="metre-counter" data-editing={editing}>
       <span className="number-window" aria-hidden="true">
         {String(length)
-          .padStart(3, '0')
           .split('')
-          .map((digit, i) => (
-            <Digit key={i} digit={digit} direction={direction} still={still || editing} />
+          .map((digit, i, digits) => (
+            <Digit key={digits.length - i} digit={digit} direction={direction} still={still || editing} />
           ))}
         <span className="day-unit">m</span>
       </span>
@@ -75,7 +74,7 @@ function Ruler({ value, position }) {
 
 export default function CableMeasure({ cableLength, onChoose, paused }) {
   const { tick, still } = useMechanism(paused)
-  const [length, setLength] = useState(cableLength ?? 100)
+  const [length, setLength] = useState(cableLength ?? 50)
   const [direction, setDirection] = useState(1)
   const position = useSpring(length, { stiffness: 553, damping: 39, mass: 0.74 })
   const tension = useSpring(0, { stiffness: 435, damping: 24, mass: 0.68 })

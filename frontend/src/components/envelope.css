@@ -10,7 +10,7 @@
   transition: transform 0.6s var(--ease);
   container-type: inline-size;
 }
-.envelope img {
+.envelope > img {
   position: absolute;
   left: 5%;
   top: -15%;
@@ -36,34 +36,30 @@
   position: absolute;
   inset: 8% 20.5% 15% 17.5%;
   padding: 5%;
-  border-radius: 4cqw;
-  color: #6b2806;
-  background: linear-gradient(155deg, white, #ffebca);
+  border-radius: 2.4cqw;
+  color: #562e1a;
+  background: var(--paper-stock), linear-gradient(155deg, #fffdf6, #ffefd5 68%, #efd5a7);
   rotate: -7deg;
   box-shadow: 0 -3px 10px #bc432d23;
   transition: transform 0.68s cubic-bezier(0.21, 1.3, 0.24, 1);
-  animation: insert-brief 0.68s var(--ease);
 }
-.letter b {
-  display: block;
-  font:
-    800 7cqw/1 'Geist',
-    sans-serif;
-  letter-spacing: -0.05em;
-  color: #e03f14;
-  margin-bottom: 3cqw;
+.letter-logo {
+  width: 7cqw;
+  height: 9.2cqw;
+  margin-bottom: 1.8cqw;
 }
 .letter small {
   position: absolute;
   right: 9%;
   top: 10%;
   font: 700 3.6cqw monospace;
-  border: 1px dashed #dd8746;
+  border: 1px dashed #b87247;
   border-radius: 3px;
   padding: 1.2cqw;
 }
 .letter i {
   display: block;
+  font-style: normal;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -72,19 +68,13 @@
     600 4cqw/1.45 'DM Sans',
     sans-serif;
 }
-.enquiry:is(:hover, :focus-within) .envelope {
-  transform: translate(-1%, 4%) rotate(-10deg);
+/* Touch browsers can retain hover while the buyer edits other cards. */
+@media (hover: hover) and (pointer: fine) {
+  .enquiry:hover .envelope { transform: translate(-1%, 4%) rotate(-10deg); }
+  .enquiry:hover .letter { transform: translateY(-19%) rotate(4deg); }
 }
-.enquiry:is(:hover, :focus-within) .letter {
-  transform: translateY(-19%) rotate(4deg);
-}
-@keyframes insert-brief {
-  from {
-    translate: 0 -24%;
-    rotate: -14deg;
-    opacity: 0;
-  }
-}
+.enquiry:has(a:focus-visible) .envelope { transform: translate(-1%, 4%) rotate(-10deg); }
+.enquiry:has(a:focus-visible) .letter { transform: translateY(-19%) rotate(4deg); }
 .envelope:after {
   content: '';
   position: absolute;

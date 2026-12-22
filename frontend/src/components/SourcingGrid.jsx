@@ -38,7 +38,7 @@ function Enquiry({ product, timing, cableLength, alternatives }) {
       <div className="card-copy">
         <h3>Need a quote?</h3>
         <p>
-          {!selected && 'Send your parts list to our team in Valsad.'}
+          {!selected && <span className="enquiry-invite">Send your parts list to our team in Valsad.</span>}
           <Ink>{product}</Ink>
           {product && cable ? ' · ' : null}
           <Ink>{cable}</Ink>

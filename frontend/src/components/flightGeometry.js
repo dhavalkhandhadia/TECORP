@@ -78,7 +78,7 @@ export function cameraAt(position, yaw = 0, pitch = 0, zoom = 0) {
 // The close-up fills the illustration area. Pull back to fit the full globe
 // inside the same card, keeping its apparent diameter independent of pixel density.
 export function projection(width, height, zoom) {
-  const close = Math.min(width * 0.42, width * 0.22 + 92, height * 0.66) / radius
+  const close = Math.min(width * 0.43, width * 0.235 + 94, height * 0.66) / radius
   const wide = Math.min(0.37 * width, 0.38 * height)
   const r = radius * close * (1 - zoom) + wide * zoom
   const eye = distance + 2.8 * zoom

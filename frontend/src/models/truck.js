@@ -3,7 +3,7 @@ import { cab } from './cab'
 import { tire } from './equipment'
 
 // Local +X points towards the cab. The deck is 1.02 above road level.
-export function truck(k,p,x,y,z,{tanker=false,size=1,facing=0}={}) {
+export function truck(k,p,x,y,z,{tanker=false,size=1,facing=0,enclosed=false}={}) {
   const {box,cyl,drum,ring,shadow}=k
   const root=joint(p,x,y,z)
   root.scale.setScalar(size)
@@ -21,7 +21,7 @@ export function truck(k,p,x,y,z,{tanker=false,size=1,facing=0}={}) {
       shadow(root,a,.009,side*.82,1.1,.75,.58)
     }
   }
-  cab(k,root)
+  cab(k,root,enclosed ? {paint:0xf4f1e8,pressed:0x857e72} : undefined)
   for(const sign of [-1,1]){
     for(const x of axles.slice(0,-1)){
       const cover=ring(root,iron,x,.42,.838*sign,.471,.049,'z',36,2.64)
@@ -53,7 +53,7 @@ export function truck(k,p,x,y,z,{tanker=false,size=1,facing=0}={}) {
     for(let i=0;i<8;i++)cyl(tank,iron,.26*Math.cos(i*PI/4),.917,.26*Math.sin(i*PI/4),.023,.033,'y',6)
     box(tank,iron,-.991,-.717,.84,.426,.192,.12,.03)
     cyl(tank,chrome,-.994,-.689,.952,.061,.137,'z')
-  }else{
+  }else if(!enclosed){
     for(const s of [-1,1]){
       box(root,amber,-1.017,1.107,s*.907,3.211,.176,.084,.025)
       box(root,yellow,-1.017,1.193,s*.904,3.211,.041,.089,.015)

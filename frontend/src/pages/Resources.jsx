@@ -9,19 +9,19 @@ import './guides.css'
 const questions = [
   [
     'Can I send a drawing or a bill of materials?',
-    'Yes. Prepare an enquiry here, then attach your files in your email app before sending it to TEC.',
+    'Yes. Open the email draft and attach the files before sending it.',
   ],
   [
     'What if I only have a part number?',
-    'Include the part number and make, if known. A photo of the nameplate or the original datasheet can help identify the item.',
+    'Send the number and the make if you know it. A nameplate photo or datasheet can help us identify the part.',
   ],
   [
     'How do I ask about a delivery date?',
-    'Include the delivery location, PIN code and the date you need the parts. The delivery dial on the home page sets a target for your request. Availability and timing need confirmation.',
+    'Include the delivery location, PIN code and the date you need the parts. We’ll check availability and timing.',
   ],
   [
     'What if the original part is no longer available?',
-    'Tell us whether you need the exact make and model or can consider an alternative. Include the specifications that must stay the same.',
+    'Tell us if you can consider an alternative and which specifications must stay the same.',
   ],
 ]
 
@@ -37,9 +37,12 @@ function Checklist() {
   const file = 'data:text/plain;charset=utf-8,' + encodeURIComponent(requirementsFrom(request) + '\n')
 
   return (
-    <div className="parts-builder">
-      <div>
-        <h2>Parts list template</h2>
+    <section className="parts-builder">
+      <div className="builder-settings">
+        <div className="intro">
+          <h1>Parts list template</h1>
+          <p>Choose the details you’d like to include in your enquiry.</p>
+        </div>
         <label htmlFor="family-select">Product family</label>
         <div className="family-select">
           <select
@@ -58,14 +61,14 @@ function Checklist() {
           </select>
           <Icon name="chevron" size={18} />
         </div>
-        <p key={group.id} aria-live="polite">
+        <p className="parts-tip" aria-live="polite">
           {group.guide}
         </p>
       </div>
       <fieldset className="template-fields">
         <legend className="sr-only">Fields to include in your template</legend>
         <div>
-          <b>TEC</b>
+          <MediaImage width="32" height="42" src="/tec-ink.svg" alt="TEC" />
           <span>{group.name}</span>
         </div>
         {fields.map((field) => (
@@ -94,38 +97,26 @@ function Checklist() {
           Download .txt <Icon name="download" size={17} />
         </a>
       </div>
-    </div>
+    </section>
   )
 }
 
 export default function Resources() {
   return (
     <main className="wrap guide-page">
-      <div className="intro guide-intro">
-        <div>
-          <h1>
-            Resources<span>.</span>
-          </h1>
-          <p>
-            Choose a product family and keep the fields you need. Download a blank template or fill it in on
-            the quote page.
-          </p>
-        </div>
-        <MediaImage width="520" height="520" src="/media/spec-folder.webp" alt="" fetchPriority="high" />
-      </div>
       <Checklist />
       <section className="resource-notes">
         <div id="compliance">
           <h2>Product documents</h2>
-          <p>Use a sample cable order to compare a datasheet, test certificate and delivery note.</p>
+          <p>See how a cable drum’s batch number connects its datasheet, test certificate and delivery note.</p>
           <Link className="text-link" to="/compliance">
-            Explore sample documents <Icon name="open" size={16} />
+            Check a sample batch <Icon name="open" size={16} />
           </Link>
         </div>
         <div id="faqs" className="questions">
           <h2>Common questions</h2>
           {questions.map(([title, answer]) => (
-            <details key={title}>
+            <details name="questions" key={title}>
               <summary>
                 {title}
                 <Icon name="plus" />

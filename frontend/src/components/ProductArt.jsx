@@ -1,35 +1,51 @@
-import MediaImage from './MediaImage'
+import { useId } from 'react'
 import { motion } from 'framer-motion'
+import CatalogueImage from './CatalogueImage'
+import MediaImage from './MediaImage'
 import './product-art.css'
 
-export default function ProductArt({ group, priority = 'auto', reading, warm }) {
+// The glass and the printed unit belong to the catalogue photograph. Only
+// the digits change, in the same plane as the original recessed display.
+function Display({ reading }) {
+  const id = useId()
   return (
-    <span className="family-art" aria-hidden="true">
-      <MediaImage
-        src={group.src}
-        width={group.id === 'electrical' ? 520 : 480}
-        height={group.id === 'electrical' ? 520 : 480}
-        alt=""
-        fetchPriority={priority}
-        loading={priority === 'low' && !warm ? 'lazy' : 'eager'}
-        draggable={false}
-      />
-      {group.id === 'automation' && (
-        <svg viewBox="0 0 275 275">
-          <motion.text
-            x="160.5"
-            y="124"
-            textAnchor="middle"
-            fontSize="27"
-            letterSpacing="-1.8"
-            fontWeight="600"
-            fontFamily="Geist, sans-serif"
-            fill="#2a5350"
-          >
-            {reading ?? '6.25'}
-          </motion.text>
-        </svg>
+    <svg viewBox="0 0 480 480">
+      <defs>
+        <linearGradient id={id} x2="0" y2="1">
+          <stop stopColor="#848e7a" />
+          <stop offset="1" stopColor="#7f8974" />
+        </linearGradient>
+      </defs>
+      <g transform="rotate(8 207 156)">
+        <rect x="152" y="124" width="116" height="63" rx="11" fill={'url(#' + id + ')'} />
+        <motion.text
+          x="210" y="178" textAnchor="middle" textLength="107" lengthAdjust="spacingAndGlyphs"
+          fontSize="64" fontWeight="535" letterSpacing="-2.6" fontFamily="Geist, sans-serif" fill="#09110d"
+        >
+          {reading}
+        </motion.text>
+      </g>
+    </svg>
+  )
+}
+
+export default function ProductArt({ group, priority = 'auto', reading, warm, cutaway = false }) {
+  const coil = group.id === 'cables' && !cutaway
+  const sizes = priority === 'high' ? '342px' : reading ? '184px' : '(max-width: 640px) 38vw, 240px'
+  const loading = priority === 'low' && !warm ? 'lazy' : 'eager'
+  return (
+    <span className="family-art" data-part={coil ? 'coil' : group.id} aria-hidden="true">
+      {coil ? (
+        <MediaImage
+          width="1200" height="800" src="/media/lead-cables.webp"
+          srcSet="/media/lead-cables-small.webp 640w, /media/lead-cables.webp 1200w"
+          sizes={sizes} fallbackSrc="/media/lead-cables-small.webp" fetchPriority={priority}
+          loading={loading} alt="" draggable={false}
+        />
+      ) : (
+        <CatalogueImage group={group} sizes={sizes} fetchPriority={priority} loading={loading} />
       )}
+      {reading && group.id === 'automation' && <Display reading={reading} />}
     </span>
   )
 }

@@ -56,18 +56,15 @@ export default function Quote() {
   return (
     <main className="wrap quote-page">
       <div className="quote-heading">
-        <h1 className="page-heading">
-          Request a quote<span>.</span>
-        </h1>
+        <h1 className="page-heading">Request a quote</h1>
         <p className="page-lead">
-          Prepare an editable email to our team in Valsad. You can attach drawings or a parts list before you
-          send it.
+          Prepare an email for our team in Valsad. You can attach drawings or a parts list before sending.
         </p>
         <a className="text-link" href={'mailto:' + salesEmail}>
           {salesEmail} <Icon name="open" size={16} />
         </a>
         <div className="quote-art">
-          <Envelope line1={form.company || 'Parts list'} line2={firstLine || 'Valsad'} priority="high" />
+          <Envelope line1={form.company || 'Parts list'} line2={firstLine || 'Valsad'} />
         </div>
       </div>
       <div className="request-panel" id="contact">
@@ -104,7 +101,6 @@ export default function Quote() {
               placeholder="Part numbers, quantities, delivery location, target date and any documents you need."
             />
           </label>
-          <p>This opens a draft. You decide when to send it.</p>
           <div className="actions">
             <button className="site-button" type="submit">
               Open email draft <Icon name="open" size={17} />
@@ -114,6 +110,7 @@ export default function Quote() {
               Copy request
             </button>
           </div>
+          {!status && <p>You can review and send the draft in your email app.</p>}
         </form>
         <p role="status">{status}</p>
         {status && (

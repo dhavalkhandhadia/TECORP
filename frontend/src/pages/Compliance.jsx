@@ -1,15 +1,16 @@
 import { useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { Lifecycle, Compliance as RecordDesk } from '../components/BatchRecords'
+import { Lifecycle, Inspection } from '../components/BatchRecords'
 import { records, sampleRows, batch, otherBatch } from '../config/sampleRecords'
+import { useScrub } from '../components/useScrub'
 import Icon from '../components/SourcingIcon'
-import MediaImage from '../components/MediaImage'
 import './guides.css'
+import './documents.css'
 
 const prompts = [
-  'A datasheet describes the cable. Compare the core count, conductor size and jacket with your specification.',
-  'Use the test reference and the drum ID to check which cable the report covers. Ask for the specific test results you need.',
-  'Compare the drum ID, quantity and cable length with the order and the label on the drum.',
+  'Compare the core count, conductor size and jacket material with your specification.',
+  'Check the test reference and drum ID to see which cable the report covers.',
+  'Compare the drum ID, quantity and cable length with the order and drum label.',
 ]
 
 export default function Compliance() {
@@ -20,23 +21,44 @@ export default function Compliance() {
     setSelected(index)
     compare(null)
   }
+  const scrub = useScrub(selected, select, records.length)
   const record = records[selected]
-  const sheetNumber = comparison === 'mismatch' ? otherBatch : batch
+  const mismatch = comparison === 'mismatch'
+  const sheetNumber = mismatch ? otherBatch : batch
+  const verdict = mismatch ? otherBatch+' differs from '+batch+'.' : batch+' matches the drum tag.'
+
   return (
     <main className="wrap guide-page document-page">
-      <div className="intro guide-intro">
-        <div>
-          <h1>
-            Documentation<span>.</span>
-          </h1>
-          <p>Follow a sample cable drum from its datasheet to delivery.</p>
-        </div>
-        <MediaImage width="520" height="520" src="/media/stamp.webp" alt="" fetchPriority="high" />
+      <div className="intro">
+        <h1>Product documents</h1>
+        <p>Compare the batch number on a sample cable drum with its paperwork.</p>
       </div>
-      <section id="case-studies" className="sourcing sample-reader">
+      <section id="case-studies" className="sample-reader" data-match={comparison}>
         <h2 className="sr-only">Sample cable records</h2>
-        <Lifecycle comparison={comparison} active={selected} select={select} />
-        <RecordDesk comparison={comparison} active={selected} select={select} compare={compare} />
+        <div className="choices" {...scrub} style={{'--choice':selected}} role="group" aria-label="Inspect sample documents">
+          {records.map(({paper,title},i)=>
+            <button type="button" key={paper} aria-label={paper + ', ' + title} onClick={()=>select(i)} aria-pressed={i===selected}>
+              {paper}
+            </button>
+          )}
+        </div>
+        <div className="batch-desk">
+          <Lifecycle comparison={comparison} active={selected} select={select}/>
+          <Inspection index={selected} number={sheetNumber} comparison={comparison}/>
+        </div>
+        <div className="batch-comparison">
+          <p role="status">{comparison ? verdict : record.tip}</p>
+          <div className="compare-actions">
+            <button type="button" onClick={()=>compare(comparison?null:'match')}>
+              <Icon name={comparison?'restart':'search'} size={16} />
+              {comparison?'Reset':'Check batch'}
+            </button>
+            <button type="button" onClick={()=>compare(mismatch?'match':'mismatch')}>
+              {mismatch?'Original sheet':'Swap sheet'}
+              <Icon name="sheet" size={15}/>
+            </button>
+          </div>
+        </div>
       </section>
       <section aria-live="polite" id="sheet-detail">
         <div>
@@ -55,7 +77,7 @@ export default function Compliance() {
       <section className="page-next">
         <div>
           <h2>Need specific documents?</h2>
-          <p>List any certificates, reports or drawings you need so we can check availability.</p>
+          <p>Tell us which reports, certificates or drawings you need.</p>
         </div>
         <Link className="site-button" to="/quote">
           Request a quote <Icon name="arrow" size={18} />

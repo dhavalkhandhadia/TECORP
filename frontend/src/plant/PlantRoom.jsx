@@ -65,7 +65,7 @@ function Status({area,state}){
 function Console({area,part,state,act,contact}){
   return <section className="plant-console" aria-label={part.part+' example'}>
     <div className="part-readout">
-      <h2><span className="work-area">{part.name}</span><Link to={'/products#'+part.id} aria-label={part.link}>{part.part}<Icon name="open" size={17}/></Link></h2>
+      <h2><span className="work-area">{part.name}</span><Link to={'/products#'+part.id} aria-label={part.part+', '+part.link}>{part.part}<Icon name="open" size={17}/></Link></h2>
       <Status area={area} state={area===2?{...state,connected:contact&&state.connected}:state}/>
     </div>
     <div className="fit-selector" role="group" aria-label={'Compare with and without '+part.part.toLowerCase()} data-fitted={state.fitted}>
@@ -176,7 +176,7 @@ export default function PlantRoom({screen,show,areas,onSelect,opener,film,watch}
           <nav className="room-areas" aria-label="Plant sections" hidden={full||clean}>
             <button className="previous" type="button" aria-label="Previous area" onClick={e=>step(-1,e)}><Icon name="chevron" size={18}/></button>
             {areas.map(({name,id},i)=><button type="button" key={id} aria-pressed={area===i}
-              title={name} aria-label={name} onClick={e=>select(area===i?-1:i,e)}><span>{i+1}</span></button>)}
+              title={name} aria-label={(i+1)+'. '+name} onClick={e=>select(area===i?-1:i,e)}><span>{i+1}</span></button>)}
             <button type="button" aria-label="Next area" onClick={e=>step(1,e)}><Icon name="chevron" size={18}/></button>
           </nav>
           <div className="room-tools">
@@ -190,7 +190,7 @@ export default function PlantRoom({screen,show,areas,onSelect,opener,film,watch}
             {!full&&<button className="room-key room-close" type="button" onClick={()=>show(-1)} aria-label="Close tour"><Icon name="close"/></button>}
           </div>
         </div>
-        {!clean&&full&&<h2 className="plant-title">Inside the plant<span>.</span></h2>}
+        {!clean&&full&&<h2 className="plant-title">Inside the plant</h2>}
         <section className="plant-shot" aria-label={label}>
           <div className="viewfinder" key={area}>
             <Plate name={photo} assembly={[null,'isolator','casting','cover'][area]} fitted={state?.fitted} alt={full?'Storage tanks, a workshop, a tanker and a motor pump':label} onShown={demo.done}>

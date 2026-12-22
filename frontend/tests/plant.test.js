@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { initial, makeDemo, operate, output } from '../src/plant/simulation.js'
+import { imagePath, initial, makeDemo, operate, output } from '../src/plant/simulation.js'
 import { chapters, length, rate, sceneAt, timecode } from '../src/plant/story.js'
 import { clampPose } from '../src/plant/clamp.js'
 
@@ -89,7 +89,7 @@ test('the interactive fallback uses the same transitions and ships complete stil
   }
   assert.deepEqual(initial, start)
   for (const name of names) {
-    const bytes = file(name + '.webp')
+    const bytes = readFileSync(new URL('../public' + imagePath(name), import.meta.url))
     assert.equal(bytes.toString('ascii', 8, 12), 'WEBP', name)
     assert.equal(bytes.readUInt32LE(4) + 8, bytes.length, name)
   }

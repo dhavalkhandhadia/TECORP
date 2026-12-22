@@ -8,6 +8,8 @@ import './product-details.css'
 // The card changes aspect ratio. The picture keeps its proportions, the close
 // control follows the top right corner, and the text stays at its final size.
 function project(from, to, ratio) {
+  // Very short viewports use a text-only sheet.
+  if (!to.width || !to.height || !from.width || !from.height) return () => ''
   const dx = from.left + from.width / 2 - (to.left + to.width / 2)
   const dy = from.top + from.height / 2 - (to.top + to.height / 2)
   const scale = ratio && Math.min(from.width / ratio, from.height) / Math.min(to.width / ratio, to.height)
@@ -25,20 +27,27 @@ function position(part, x, y, opacity) {
   part.style.transform = x || y ? 'translate3d(' + x + 'px,' + y + 'px,0)' : ''
 }
 
-function measureTransition(opener, thumb, frame, art, aspect) {
+function measureTransition(opener, thumb, frame, art, cutaway, roll) {
   const shape = frame.querySelector('.product-surface')
   const backdrop = frame.previousElementSibling
   const close = frame.querySelector('.product-dismiss')
   const info = frame.querySelector('.product-info')
   const actions = frame.querySelector('.product-actions')
-  const source = opener.getBoundingClientRect()
+  const source = (opener.querySelector('.family-object') || opener).getBoundingClientRect()
   const start = (thumb || opener).getBoundingClientRect()
   const target = frame.getBoundingClientRect()
   const end = art.parentElement.getBoundingClientRect()
   const moveSurface = project(source, target)
-  const moveArt = project(start, end, aspect)
+  const moveArt = project(start, end, cutaway ? 1.5 : 1)
   const dx = (source.left + source.right - target.left - target.right) / 2
   const dy = start.bottom - end.bottom
+  // The large cable exits the right edge. Clip the moving picture to that
+  // edge as the small catalogue plate grows into the open product sheet.
+  const crop = frame.querySelector('.product-stage-slot')
+  const bounds = crop.getBoundingClientRect()
+  const edge =
+    (opener.classList.contains('feature-view') ? document.documentElement.clientWidth : source.right) -
+    bounds.right
   const bottom = source.bottom - target.bottom
   const right = source.right - target.right
   const top = source.top - target.top
@@ -60,6 +69,9 @@ function measureTransition(opener, thumb, frame, art, aspect) {
         'px'
       : ''
     art.style.transform = remaining ? moveArt(remaining) : ''
+    if (roll) art.firstElementChild.style.rotate = roll * remaining + 'deg'
+    if (cutaway)
+      crop.style.clipPath = remaining ? 'inset(-100vh ' + -edge * remaining + 'px -100vh -100vw)' : ''
     position(close, right * remaining, top * remaining, Math.min(1, t * 1.8))
     position(info, dx * remaining, dy * remaining, reveal)
     position(actions, dx * remaining, bottom * remaining, reveal * reveal)
@@ -70,7 +82,7 @@ function measureTransition(opener, thumb, frame, art, aspect) {
   }
 }
 
-export default function ProductDetails({ group, opener, keyboard, dismiss, reading, paused }) {
+export default function ProductDetails({ group, opener, keyboard, dismiss, reading, paused, cutaway = false }) {
   const dialog = useRef(null)
   const panel = useRef(null)
   const product = useRef(null)
@@ -84,24 +96,15 @@ export default function ProductDetails({ group, opener, keyboard, dismiss, readi
     const frame = panel.current
     const art = product.current
     const thumb = opener.querySelector('[data-main] .family-art') || opener.querySelector('.family-art')
-    const picture = thumb?.querySelector('img')
-    const tilt = picture && getComputedStyle(picture).transform
-    const landing = art.firstElementChild
+    const roll = thumb ? parseFloat(getComputedStyle(thumb).getPropertyValue('--roll')) : 0
     modal.showModal()
     modal.querySelector('button').focus({ preventScroll: true })
     // Hide the original while its duplicate travels. Reserve the entire slot.
     if (thumb) thumb.style.visibility = 'hidden'
     opener.dataset.presenting = 'true'
-    const settle =
-      !reduced && tilt && tilt !== 'none' && landing
-        ? landing.animate([{ transform: tilt }, { transform: 'none' }], {
-            duration: 210,
-            easing: 'cubic-bezier(.25,.8,.3,1)',
-          })
-        : null
     let paint
     function measure() {
-      paint = measureTransition(opener, thumb, frame, art, 1)
+      paint = measureTransition(opener, thumb, frame, art, cutaway, roll)
       paint(progress.get())
     }
     measure()
@@ -121,13 +124,12 @@ export default function ProductDetails({ group, opener, keyboard, dismiss, readi
       unsubscribe()
       observer.disconnect()
       window.removeEventListener('resize', measure)
-      settle?.cancel()
       if (thumb) thumb.style.visibility = ''
       delete opener.dataset.presenting
       modal.close()
       if (opener.isConnected) opener.focus({ preventScroll: true })
     }
-  }, [opener, progress, reduced])
+  }, [opener, progress, reduced, cutaway])
 
   useEffect(() => {
     // WebKit can suspend animation frames as soon as a tab loses visibility.
@@ -182,15 +184,17 @@ export default function ProductDetails({ group, opener, keyboard, dismiss, readi
         <button type="button" onClick={close} className="product-dismiss" aria-label="Close product details">
           <Icon name="close" />
         </button>
-        <div className="product-stage-slot">
-          <div className="product-art" ref={product}>
-            <ProductArt group={group} priority="high" reading={reading} />
+        <div className="product-stage-slot" data-part={cutaway ? group.id : undefined}>
+          <div className="product-placement">
+            <div className="product-art" ref={product}>
+              <ProductArt group={group} priority="high" reading={reading} cutaway={cutaway} />
+            </div>
           </div>
         </div>
         <div className="product-info">
           <h2 id="product-detail-title">{group.name}</h2>
           <p id="product-detail-summary">{group.detail}</p>
-          <h3>For a quote, include</h3>
+          <h3>Include in your enquiry</h3>
           <ul aria-label="Information to include">
             {group.highlights.map((item) => (
               <li key={item}>{item}</li>
@@ -198,8 +202,7 @@ export default function ProductDetails({ group, opener, keyboard, dismiss, readi
           </ul>
         </div>
         <div className="product-actions">
-          <span>Have a part number or a specification?</span>
-          <Link to="/quote" state={{ product: group.name }}>
+          <Link className="site-button" to="/quote" state={{ product: group.name }}>
             Request quote <Icon name="arrow" size={18} />
           </Link>
         </div>

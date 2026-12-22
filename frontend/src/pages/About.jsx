@@ -1,43 +1,42 @@
-import { useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useEffect, useRef, useState } from 'react'
 import MediaImage from '../components/MediaImage'
 import Icon from '../components/SourcingIcon'
 import { address, businessName, salesEmail, mapUrl } from '../config/contact'
 import './about.css'
 
-function ShippingLabel() {
-  const [copied, setCopied] = useState(false)
-  const [manual, setManual] = useState(false)
-  const label = useRef(null)
-  async function copyAddress() {
+function ContactLine({ name, value, href, external }) {
+  const [status, setStatus] = useState('')
+  const text = useRef(null)
+  const reset = useRef()
+  useEffect(() => () => clearTimeout(reset.current), [])
+
+  async function copy() {
     try {
-      await navigator.clipboard.writeText(address)
-      setCopied(true)
-      setManual(false)
+      await navigator.clipboard.writeText(value)
+      setStatus('Copied')
     } catch {
+      if (!text.current) return
       const range = document.createRange()
-      range.selectNodeContents(label.current)
+      range.selectNodeContents(text.current)
       const selection = window.getSelection()
       selection.removeAllRanges()
       selection.addRange(range)
-      setManual(true)
+      setStatus('Copy selected text')
     }
+    clearTimeout(reset.current)
+    reset.current = setTimeout(() => setStatus(''), 2500)
   }
 
   return (
-    <div className="address-art">
-      <MediaImage src="/media/shipment.webp" alt="" width="520" height="520" fetchPriority="high" />
-      <section className="shipping-label" aria-label="Business address">
-        <div>
-          <b>TEC</b>
-          <span>Valsad, IN</span>
-        </div>
-        <address ref={label}>{address}</address>
-        <button type="button" onClick={copyAddress} aria-live="polite">
-          <Icon name={copied ? 'check' : 'copy'} size={16} />
-          {copied ? 'Address copied' : manual ? 'Copy selected text' : 'Copy address'}
-        </button>
-      </section>
+    <div>
+      <a href={href} target={external ? '_blank' : undefined} rel={external ? 'noreferrer' : undefined}>
+        <span ref={text}>{value}</span>
+        <Icon name="open" size={16} />
+      </a>
+      <button type="button" onClick={copy} aria-label={'Copy ' + name} title={'Copy ' + name}>
+        <Icon name={status === 'Copied' ? 'check' : 'copy'} size={19} />
+        <span role="status">{status}</span>
+      </button>
     </div>
   )
 }
@@ -45,41 +44,35 @@ function ShippingLabel() {
 export default function About() {
   return (
     <main className="wrap about-page">
-      <section className="about-intro">
+      <section className="about-intro" aria-labelledby="about-heading">
         <div>
-          <h1 className="page-heading">
+          <h1 className="page-heading" id="about-heading">
             {businessName}
-            <span>.</span>
           </h1>
           <p className="page-lead">
-            We’re an industrial supplier based in Valsad, Gujarat. Our range covers electrical equipment,
-            instrumentation, cables, earthing systems and safety products.
+            Based in Valsad, Gujarat, we supply industrial electrical equipment, instruments, cables, earthing
+            systems and safety products.
           </p>
           <p className="page-lead">
-            We also handle specialised global procurement. If you’re looking for a specific item, send us its
-            make, part number and the quantity you need.
+            If you’re replacing a part, send us the model number or a photo of the nameplate. We’ll check
+            options in India and overseas.
           </p>
-          <div className="actions">
-            <Link className="site-button" to="/products">
-              Explore products <Icon name="arrow" size={18} />
-            </Link>
-            <a href={mapUrl} target="_blank" rel="noreferrer" className="text-link">
-              View map <Icon name="open" size={16} />
-            </a>
-          </div>
         </div>
-        <ShippingLabel />
-      </section>
-      <section className="page-next">
-        <div>
-          <h2>Contact TEC</h2>
-          <a className="text-link" href={'mailto:' + salesEmail}>
-            {salesEmail} <Icon name="open" size={16} />
-          </a>
-        </div>
-        <Link to="/quote" className="site-button button-graphite">
-          Prepare an enquiry <Icon name="arrow" size={18} />
-        </Link>
+        <MediaImage
+          className="equipment-case"
+          src="/media/catalogue/case-620.webp"
+          srcSet="/media/catalogue/case-620.webp 620w, /media/catalogue/case-1120.webp 1120w"
+          sizes="(max-width: 760px) min(86vw, 416px), (max-width: 1440px) 40vw, 548px"
+          width="1312"
+          height="1199"
+          alt="An equipment case with a pressure transmitter, earthing clamp and lockout padlock"
+          fetchPriority="high"
+          draggable="false"
+        />
+        <address className="business-contact" aria-label="Contact TEC">
+          <ContactLine name="email address" value={salesEmail} href={'mailto:' + salesEmail} />
+          <ContactLine name="address" value={address} href={mapUrl} external />
+        </address>
       </section>
     </main>
   )

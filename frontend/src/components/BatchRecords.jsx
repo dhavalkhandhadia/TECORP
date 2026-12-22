@@ -1,34 +1,8 @@
 import MediaImage from './MediaImage'
 import { useCallback, useEffect, useId, useRef } from 'react'
 import { motion, useReducedMotion, useSpring, useTransform } from 'framer-motion'
-import Icon from './SourcingIcon'
-import { useScrub } from './useScrub'
-import { batch, otherBatch, records, sampleRows } from '../config/sampleRecords'
+import { batch, records, sampleRows } from '../config/sampleRecords'
 import './batch-records.css'
-
-function Controls({ active, select, trace = false }) {
-  const scrub = useScrub(active, select, records.length)
-  return (
-    <div
-      className={trace ? 'record-track' : 'choices'}
-      {...scrub}
-      style={{ '--choice': active }}
-      role="group"
-      aria-label={trace ? 'Follow sample batch' : 'Inspect sample documents'}
-    >
-      {records.map(({ paper, step, icon }, i) => (
-        <button key={step} onClick={() => select(i)} aria-pressed={active === i} data-past={active > i}>
-          {trace && (
-            <span>
-              <Icon name={active > i ? 'check' : icon} size={15} />
-            </span>
-          )}
-          {trace ? step : paper}
-        </button>
-      ))}
-    </div>
-  )
-}
 
 export function Lifecycle({ active, select, paused, comparison }) {
   const reduced = useReducedMotion()
@@ -89,7 +63,7 @@ export function Lifecycle({ active, select, paused, comparison }) {
 
   const record = records[active]
   return (
-    <article className="small lifecycle" data-record={active} data-match={comparison}>
+    <div className="lifecycle" data-match={comparison}>
       <button
         className="reel"
         onPointerDown={press}
@@ -119,7 +93,7 @@ export function Lifecycle({ active, select, paused, comparison }) {
             width="480"
             height="480"
             draggable="false"
-            src="/media/satin-reel.webp"
+            src="/media/catalogue/drum-780.webp"
             alt=""
           />
           <svg className="twine" viewBox="0 0 340 226" fill="none">
@@ -142,7 +116,8 @@ export function Lifecycle({ active, select, paused, comparison }) {
           >
             <span className="batch-tag">
               <span className="tag-head">
-                <i /> TEC <small>Sample</small>
+                <i /> <small>Sample</small>
+                <MediaImage alt="" width="30" height="40" src="/tec-ink.svg" />
               </span>
               <span key={active} className="ticket-body">
                 <small>{record.tag}</small>
@@ -159,21 +134,14 @@ export function Lifecycle({ active, select, paused, comparison }) {
           </motion.span>
         </span>
       </button>
-      <div className="card-copy">
-        <h3>Trace the batch</h3>
-        <p key={active} aria-live="polite">
-          {record.trace}
-        </p>
-      </div>
-      <Controls active={active} select={select} trace />
-    </article>
+    </div>
   )
 }
 
 function CableSection() {
   return (
-    <g transform="translate(68 115)" stroke="#254a9b" strokeWidth="1.2">
-      <circle r="31" fill="#dbe8ff" />
+    <g transform="translate(68 115)" stroke="#514939" strokeWidth="1.2">
+      <circle r="31" fill="#dfd6c5" />
       <circle r="27" fill="white" />
       {[
         [0, -13],
@@ -182,13 +150,13 @@ function CableSection() {
         [-13, 0],
       ].map(([x, y]) => (
         <g key={x + '-' + y} transform={'translate(' + x + ' ' + y + ')'}>
-          <circle r="9" fill="#ddeaff" />
+          <circle r="9" fill="#f5e0b8" />
           <circle r="5.9" fill="#fff" />
           {Array.from({ length: 7 }, (_, i) => (
             <circle
               key={i}
               r="1.2"
-              fill="#577dcb"
+              fill="#9e5416"
               stroke="none"
               cx={i ? 3.52 * Math.cos(i * 1.0472) : 0}
               cy={i ? 3.52 * Math.sin(i * 1.0472) : 0}
@@ -211,20 +179,20 @@ function Sheet({ index, number, comparison }) {
   const record = records[index]
   const rows = sampleRows[index]
   return (
-    <g fill="#173367" fontFamily="Geist, sans-serif">
+    <g fill="#292722" fontFamily="Geist, sans-serif">
       <path d="M13 0H213L236 23V199Q236 212 223 212H13Q0 212 0 199V13Q0 0 13 0" fill="#fff" />
-      <path d="M213 0L236 23H218Q213 23 213 18" fill="#dee7f7" />
-      <text x="17" y="23" fill="#586e9a" fontWeight="700" fontSize="8.7" letterSpacing="1.3">
+      <path d="M213 0L236 23H218Q213 23 213 18" fill="#cdc4b4" />
+      <text x="17" y="23" fill="#605d53" fontWeight="700" fontSize="8.7" letterSpacing="1.3">
         SAMPLE / {record.reference}
       </text>
       <text x="17" y="47" fontWeight="700" fontSize="18" letterSpacing="-.6">
         {record.title}
       </text>
-      <path d="M17 58H217" stroke="#284589" strokeWidth="2" />
+      <path d="M17 58H217" stroke="#544d41" strokeWidth="2" />
       {index === 0 && <CableSection />}
       {index === 1 && (
-        <g transform="translate(67 110)" stroke="#3958ab" fill="none">
-          <path d="M-12 20L-27 48 -13 43 -8 55 3 28 12 50 18 39 30 44 16 15Z" fill="#e2edff" />
+        <g transform="translate(67 110)" stroke="#544d41" fill="none">
+          <path d="M-12 20L-27 48 -13 43 -8 55 3 28 12 50 18 39 30 44 16 15Z" fill="#f1ebdf" />
           <circle r="30" strokeDasharray="2.5 1.6" strokeWidth="5" />
           <circle r="25" strokeWidth="1.7" />
           <path d="m-12 0 8 8 17-18" strokeWidth="3" />
@@ -233,20 +201,20 @@ function Sheet({ index, number, comparison }) {
       {index === 2 && (
         <g
           transform="translate(24,83)"
-          fill="#eff5ff"
-          stroke="#4266a4"
+          fill="#f1ebdf"
+          stroke="#544d41"
           strokeWidth="1.5"
           strokeLinejoin="round"
         >
           <path d="M0 16 36 0 76 16 39 33ZM0 16V50L39 69V33ZM39 33V69L76 51V16Z" />
-          <path d="M15 9 54 26V39L61 36V23L22 6Z" fill="#a1b9ec" />
+          <path d="M15 9 54 26V39L61 36V23L22 6Z" fill="#eabb67" />
           <path d="M7 43l16 8m-16-3 10 5" />
         </g>
       )}
       {rows.map(([key, value], i) => (
         <g key={key} transform={'translate(122 ' + (83 + i * 21) + ')'}>
-          <path d="M-1 6H97" stroke="#cbdaec" />
-          <text fontSize="9.5" fill="#576f97">
+          <path d="M-1 6H97" stroke="#cdc4b4" />
+          <text fontSize="9.5" fill="#605d53">
             {key}
           </text>
           <text x="96" fontSize="9.5" textAnchor="end" fontWeight="600">
@@ -260,7 +228,7 @@ function Sheet({ index, number, comparison }) {
         width="202"
         height="26"
         rx="4"
-        fill={comparison === 'match' ? '#d5f5e3' : comparison === 'mismatch' ? '#ffe0d5' : '#e7efff'}
+        fill={comparison === 'match' ? '#d5f5e3' : comparison === 'mismatch' ? '#ffe0d5' : '#f1ebdf'}
       />
       <text x="24" y="187" fontSize="11" fontWeight="600">
         Batch
@@ -353,23 +321,28 @@ export function Inspection({ index, paused, number = batch, comparison }) {
               <circle r="39" />
             </clipPath>
             <linearGradient id={id + '-rim'} x1=".2" y1="0" x2=".8" y2="1">
-              <stop stopColor="#9fbaff" />
-              <stop offset=".47" stopColor="#477cf8" />
-              <stop offset="1" stopColor="#2754cb" />
+              <stop stopColor="#77736a" />
+              <stop offset=".47" stopColor="#201e1a" />
+              <stop offset="1" stopColor="#5d5952" />
             </linearGradient>
             <linearGradient id={id + '-grip'} x1=".02" y1="0" x2=".96" y2=".16">
-              <stop stopColor="#346be0" />
-              <stop offset=".38" stopColor="#628fff" />
-              <stop offset="1" stopColor="#214cbb" />
+              <stop stopColor="#191918" />
+              <stop offset=".38" stopColor="#595751" />
+              <stop offset="1" stopColor="#23221e" />
             </linearGradient>
           </defs>
           <use href={'#' + id + '-page'} className="report-page" key={index + '-' + number} />
           <motion.g className="loupe" style={{ x, y: lensY }}>
             <g transform="rotate(55)">
-              <rect x="-11" y="39" width="22" height="69" rx="11" fill={'url(#' + id + '-grip)'} />
+              <rect x="-9" y="40" width="18" height="65" rx="8" fill={'url(#' + id + '-grip)'} />
+              <rect x="-9.3" y="51" width="18.6" height="5" rx="1.4" fill="#dca03b" />
+              <path d="M-4 62V94" stroke="#fff" strokeWidth="1.4" opacity=".22" />
             </g>
-            <circle r="49" fill="#315ed7" />
+            <circle r="49" fill="#292722" />
+            <circle r="49.4" stroke="#a9a398" strokeWidth="1.2" />
             <circle r="44.5" stroke={'url(#' + id + '-rim)'} strokeWidth="11" />
+            <circle r="46.6" stroke="#f7f3eb" strokeWidth=".58" opacity=".5" />
+            <circle r="39.1" stroke="#dbac58" strokeWidth="1.45" />
             {comparison && (
               <circle r="41" stroke={comparison === 'match' ? '#72edb5' : '#ff8f69'} strokeWidth="3.5" />
             )}
@@ -378,7 +351,7 @@ export function Inspection({ index, paused, number = batch, comparison }) {
               <motion.g style={{ x: shiftX, y: shiftY }}>
                 <use href={'#' + id + '-page'} transform={'scale(' + zoom + ')'} />
               </motion.g>
-              <circle r="39" fill="#9dd7ff29" stroke="#91ace755" strokeWidth="6" />
+              <circle r="39" fill="#e3e1d622" stroke="#68655740" strokeWidth="6" />
               <path
                 d="M-29 -11Q-25-23-13-27"
                 strokeWidth="4"
@@ -391,32 +364,5 @@ export function Inspection({ index, paused, number = batch, comparison }) {
         </svg>
       </span>
     </button>
-  )
-}
-export function Compliance({ active, select, paused, comparison, compare }) {
-  const mismatch = comparison === 'mismatch'
-  const number = mismatch ? otherBatch : batch
-  const verdict = mismatch ? otherBatch + ' differs from ' + batch + '.' : batch + ' matches the drum tag.'
-  return (
-    <article className="small compliance" data-match={comparison}>
-      <Inspection index={active} number={number} comparison={comparison} paused={paused} />
-      <div className="card-copy">
-        <h3>Inspect the sheet</h3>
-        <div className="batch-comparison">
-          <p role="status">{comparison ? verdict : records[active].tip}</p>
-          <div className="compare-actions">
-            <button type="button" onClick={() => compare(comparison ? null : 'match')}>
-              <Icon name={comparison ? 'restart' : 'search'} size={16} />
-              {comparison ? 'Reset' : 'Check batch'}
-            </button>
-            <button type="button" onClick={() => compare(mismatch ? 'match' : 'mismatch')}>
-              {mismatch ? 'Original sheet' : 'Swap sheet'}
-              <Icon name="sheet" size={15} />
-            </button>
-          </div>
-        </div>
-      </div>
-      <Controls active={active} select={select} />
-    </article>
   )
 }

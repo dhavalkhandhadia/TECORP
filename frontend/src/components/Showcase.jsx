@@ -1,205 +1,168 @@
-import { useEffect, useRef, useState } from 'react'
-import { useInView, useReducedMotion } from 'framer-motion'
+import { useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
+import { AnimatePresence, motion, useIsPresent, useSpring } from 'framer-motion'
 import { Link } from 'react-router-dom'
-import MediaImage from './MediaImage'
+import { catalogue } from '../config/products'
+import { useMechanism, usePull } from './useMechanism'
+import CatalogueImage from './CatalogueImage'
+import ProductDetails from './ProductDetails'
 import Icon from './SourcingIcon'
 
-// Original TEC illustrations, including the lettering. Keep one real, focusable
-// link per drawing even where the end of the strip wraps around to the front.
-const marks = [
-  ['cables', 'Armoured cable', '/products#cables', 468, 182],
-  ['instrumentation', 'Instrumentation control panel', '/products#automation', 514, 168],
-  ['earthing', 'Tanker earthing systems', '/products#earthing', 416, 160],
-  ['safety', 'Lockout tagout safety', '/products#safety', 376, 224],
-  ['piping', 'Precision electrical piping', '/products#piping', 418, 185],
-  ['sourcing', 'Global sourcing logistics', '/#sourcing', 404, 201],
-]
-const wrap = (n) => ((((n + 1) % marks.length) + marks.length) % marks.length) - 1
+const features = ['cables', 'automation', 'earthing', 'safety', 'piping', 'electrical'].map((id) =>
+  catalogue.find((part) => part.id === id),
+)
+const wrap = (n) => (n + features.length) % features.length
+const spring = { type: 'spring', stiffness: 430, damping: 34, mass: 0.88 }
 
-function stripMotion(belt) {
-  const items = Array.from(belt.children)
-  let travel = 0,
-    width = 1,
-    frame = 0,
-    last = 0,
-    drift = 0
-  let pressed,
-    drag = false,
-    hover = false,
-    focused = false,
-    auto = false
-  function paint() {
-    travel = wrap(travel)
-    for (let i = 0; i < items.length; i++) {
-      items[i].style.transform = 'translate3d(' + wrap(i - travel) * 100 + '%,0,0)'
-    }
-  }
-  function measure() {
-    width = items[0].getBoundingClientRect().width
-    paint()
-  }
-  function start() {
-    if (!frame && !pressed && !focused && (Math.abs(drift) > 0.005 || (auto && !hover))) {
-      last = performance.now()
-      frame = requestAnimationFrame(move)
-    }
-  }
-  function move(time) {
-    frame = 0
-    if (pressed || focused) return
-    const dt = Math.max(0, Math.min(48, time - last))
-    last = time
-    travel += (((auto && !hover ? 0.033 : 0) + drift) * dt) / width
-    drift *= Math.exp(-dt / 206)
-    paint()
-    if (Math.abs(drift) > 0.005 || (auto && !hover)) frame = requestAnimationFrame(move)
-  }
-  function down(e) {
-    if (pressed || !e.isPrimary || e.button !== 0) return
-    drag = false
-    focused = false
-    drift = 0
-    pressed = { id: e.pointerId, start: e.clientX, from: travel, x: e.clientX, t: e.timeStamp }
-  }
-  function pull(e) {
-    if (!pressed || e.pointerId !== pressed.id) return
-    const dx = pressed.start - e.clientX
-    if (!drag && Math.abs(dx) < 5) return
-    if (!drag) {
-      drag = true
-      belt.setPointerCapture(e.pointerId)
-      belt.dataset.drag = 'true'
-    }
-    const dt = e.timeStamp - pressed.t
-    if (dt > 0) drift = Math.min(1.4, Math.max(-1.4, 0.4 * drift + (0.6 * (pressed.x - e.clientX)) / dt))
-    pressed.x = e.clientX
-    pressed.t = e.timeStamp
-    travel = pressed.from + dx / width
-    paint()
-  }
-  function release(e) {
-    if (!pressed || e.pointerId !== pressed.id) return
-    if (
-      e.type !== 'pointerup' ||
-      e.timeStamp - pressed.t > 85 ||
-      matchMedia('(prefers-reduced-motion: reduce)').matches
-    )
-      drift = 0
-    pressed = null
-    delete belt.dataset.drag
-    start()
-  }
-  function center(item) {
-    focused = true
-    drift = 0
-    travel = items.indexOf(item) - 0.5 * (belt.clientWidth / width - 1)
-    paint()
-  }
-  const events = {
-    pointerdown: down,
-    pointermove: pull,
-    pointerup: release,
-    pointercancel: release,
-    lostpointercapture: release,
-    pointerenter: (e) => {
-      if (e.pointerType === 'mouse') hover = true
-    },
-    pointerleave: () => {
-      hover = false
-      start()
-    },
-    click: (e) => {
-      if (drag && e.detail) e.preventDefault()
-      drag = false
-    },
-    wheel: (e) => {
-      if (e.ctrlKey || Math.abs(e.deltaX) <= Math.abs(e.deltaY) || !e.cancelable) return
-      e.preventDefault()
-      drift = 0
-      travel += e.deltaX / width
-      paint()
-    },
-    focusin: (e) => {
-      if (!e.target.matches(':focus-visible')) return
-      center(e.target)
-    },
-    keydown: (e) => {
-      if (e.altKey || e.ctrlKey || e.metaKey) return
-      const i = items.indexOf(e.target)
-      const key = { ArrowLeft: i - 1, ArrowRight: i + 1, Home: 0, End: items.length - 1 }
-      if (!Object.hasOwn(key, e.key)) return
-      e.preventDefault()
-      const next = items[(key[e.key] + items.length) % items.length]
-      next.focus({ preventScroll: true })
-      center(next)
-    },
-    focusout: () => {
-      focused = false
-      start()
-    },
-  }
-  const observer = new ResizeObserver(measure)
-  observer.observe(belt)
-  measure()
-  for (const [name, handle] of Object.entries(events)) belt.addEventListener(name, handle, { passive: false })
-  return {
-    run(value) {
-      auto = value
-      if (!value) drift = 0
-      start()
-    },
-    destroy() {
-      observer.disconnect()
-      cancelAnimationFrame(frame)
-      for (const [name, handle] of Object.entries(events)) belt.removeEventListener(name, handle)
-    },
-  }
+function Feature({ group, direction, still }) {
+  const [loaded, setLoaded] = useState(false)
+  const current = useIsPresent()
+  const cable = group.id === 'cables'
+  const sizes = cable
+    ? '(max-width: 620px) 96vw, (max-width: 1560px) 52vw, 800px'
+    : '(max-width: 620px) 65vw, (max-width: 1350px) 32vw, 430px'
+  return (
+    <motion.span
+      data-part={group.id}
+      data-main={current || undefined}
+      className="feature-object"
+      initial={still ? false : { x: direction * 42, opacity: 0, scale: 0.96 }}
+      animate={{ x: 0, opacity: 1, scale: 1 }}
+      exit={{ opacity: 0, scale: still ? 1 : 0.96, transition: { duration: still ? 0 : 0.13 } }}
+      transition={{ ...spring, opacity: { duration: still ? 0 : 0.18 } }}
+    >
+      <span className="family-art">
+        {!loaded && <CatalogueImage group={group} miniature className="contact-print" />}
+        <CatalogueImage
+          group={group}
+          alt={group.example}
+          sizes={sizes}
+          fetchPriority="high"
+          onLoad={() => setLoaded(true)}
+        />
+      </span>
+    </motion.span>
+  )
 }
 
 export default function Showcase() {
-  const belt = useRef(null)
-  const motion = useRef(null)
-  const reduced = useReducedMotion()
-  const visible = useInView(belt)
-  const [paused, setPaused] = useState(null)
-  const playing = !(paused ?? reduced)
-  useEffect(() => {
-    const controller = stripMotion(belt.current)
-    motion.current = controller
-    return controller.destroy
-  }, [])
-  useEffect(() => motion.current.run(playing && visible), [playing, visible])
+  const { still, tick } = useMechanism(false)
+  const rail = useRef(null)
+  const [detail, setDetail] = useState(null)
+  const [{ index, direction }, setCurrent] = useState({ index: 0, direction: 1 })
+  const dragX = useSpring(0, spring)
+  const group = features[index]
+
+  function select(n, touch, focus) {
+    const next = wrap(n)
+    if (index !== next) {
+      tick(touch)
+      setCurrent({ index: next, direction: Math.sign(n - index) })
+    }
+    if (focus) rail.current.children[next].focus({ preventScroll: true })
+  }
+
+  function keys(e) {
+    const key = { ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: features.length - 1 }
+    if (!Object.hasOwn(key, e.key)) return
+    e.preventDefault()
+    select(key[e.key], false, rail.current.contains(e.target))
+  }
+  const gesture = usePull({
+    start: () => ({ origin: dragX.get() }),
+    move: (h) => {
+      if (!still) dragX.jump(h.origin + 42 * Math.tanh(h.dx / 120))
+    },
+    release: (h, cancel, e) => {
+      if (!h.moved) return
+      dragX.set(0)
+      if (cancel) return
+      const distance = h.dx + Math.max(-36, Math.min(36, e.timeStamp - h.time < 80 ? h.velocity * 42 : 0))
+      if (
+        Math.sign(distance) === Math.sign(h.dx) &&
+        Math.abs(h.dx) > 12 &&
+        Math.abs(distance) > Math.min(62, h.bounds.width * 0.17)
+      ) {
+        select(index - Math.sign(distance), h.touch)
+      }
+    },
+    tap: (e) => setDetail({ group, opener: e.currentTarget, keyboard: !e.detail }),
+  })
 
   return (
-    <nav aria-label="Product showcase" className="showcase wrap">
-      <div className="showcase-belt" ref={belt}>
-        {marks.map(([name, label, to, w, h], i) => (
-          <Link
-            key={name}
-            to={to}
-            className={'strip-' + name}
-            draggable="false"
-            style={{ transform: 'translate3d(' + i * 100 + '%,0,0)' }}
-          >
-            <MediaImage
-              src={'/media/strip-' + name + '.webp'}
-              alt={label}
-              width={w}
-              height={h}
-              draggable="false"
-              loading="eager"
-              fetchPriority="low"
-            />
+    <section className="home-hero" aria-labelledby="home-heading">
+      <div className="hero-layout wrap">
+        <div className="home-intro">
+          <h1 id="home-heading">
+            Electrical supplies <br />
+            &amp; instrumentation
+          </h1>
+          <p className="hero-lead">
+            Our team in Valsad, Gujarat, sources industrial parts from India and abroad.
+          </p>
+          <Link to="/products" className="site-button">
+            Browse products <Icon name="arrow" size={18} />
           </Link>
-        ))}
+        </div>
+
+        <div className="home-exhibit">
+          <button
+            className="feature-view"
+            type="button"
+            aria-label={'View ' + group.example + ' details'}
+            aria-haspopup="dialog"
+            onKeyDown={keys}
+            {...gesture}
+          >
+            <motion.span className="feature-stage" style={{ x: dragX }} aria-hidden="true">
+              <AnimatePresence initial={false}>
+                <Feature key={group.id} group={group} direction={direction} still={still} />
+              </AnimatePresence>
+            </motion.span>
+            <span className="feature-caption">
+              <span>
+                <Icon name="plus" size={17} />
+              </span>
+              <span aria-live="polite" aria-atomic="true">
+                {group.example}
+              </span>
+            </span>
+          </button>
+          <div
+            className="feature-rail"
+            role="group"
+            aria-label="Featured products"
+            ref={rail}
+            onKeyDown={keys}
+          >
+            {features.map((part, i) => (
+              <button
+                type="button"
+                key={part.id}
+                aria-pressed={index === i}
+                title={part.example}
+                aria-label={part.name}
+                onClick={(e) => select(i, e.nativeEvent.pointerType === 'touch', false)}
+              >
+                <span className="feature-thumb" data-part={part.id}>
+                  <CatalogueImage group={part} miniature />
+                </span>
+                {index === i &&
+                  (still ? (
+                    <i aria-hidden="true" />
+                  ) : (
+                    <motion.i layoutId="selected-product" transition={spring} aria-hidden="true" />
+                  ))}
+              </button>
+            ))}
+          </div>
+        </div>
       </div>
-      <button
-        type="button"
-        onClick={() => setPaused(playing)}
-        aria-label={(playing ? 'Pause' : 'Play') + ' product showcase'}
-      >
-        <Icon name={playing ? 'pause' : 'play'} size={15} />
-      </button>
-    </nav>
+      {detail &&
+        createPortal(
+          <ProductDetails {...detail} cutaway={detail.group.id === 'cables'} paused={still} dismiss={() => setDetail(null)} />,
+          document.body,
+        )}
+    </section>
   )
 }

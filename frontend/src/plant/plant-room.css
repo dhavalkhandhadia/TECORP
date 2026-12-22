@@ -2,12 +2,10 @@
    shares the very same coordinate space in portrait, landscape and split view. */
 html:has(.plant-room[open]) {overflow:hidden}
 .plant-room {
-  --gold-edge:inset 0 1px 1px #fff9,inset 0 -1px 1px #c66f0d88,0 2px 4px #0008;
-  --key-edge:inset 0 1px .7px #ffffff3b,inset 0 -1px .8px #0004,0 1px 3px #0008,0 0 0 1px #0004;
-  --dark-key:linear-gradient(165deg,#48474a,#313134 76%);
+  --gold-edge:inset 0 1px 1px #fff9,inset 0 -1px 1px #c66f0d6e,0 2px 4px #8a510432;
   --amber-key:linear-gradient(#ffda64,#ffb421);
   --settle:cubic-bezier(.23,1.28,.36,1);
-  background:radial-gradient(ellipse at 32% 12%,#312b26 0%,#1b1a1b 37%,#111113 78%);
+  background:var(--page);
   color:var(--text);
   margin:0;
   border:0;
@@ -22,12 +20,11 @@ html:has(.plant-room[open]) {overflow:hidden}
   font:550 15px/1.28 var(--font);
   letter-spacing:-.018em;
 }
-.plant-room::backdrop {background:#101011}
+.plant-room::backdrop {background:var(--linen)}
 .plant-room[open] {animation:reveal-room .3s var(--ease-out)}
-.plant-room[data-overview=true]{background:radial-gradient(ellipse at 17% 7%,#423022 2%,#1e1a19 27%,#101012 75%)}
 .plant-room * {box-sizing:border-box}
 .plant-room-inner:focus {outline:none}
-.plant-room :focus-visible {outline-color:#ffda6b;outline-width:2px}
+.plant-room :focus-visible {outline-color:var(--focus);outline-width:2px}
 .plant-room [hidden]{display:none}
 .plant-room img,.plant-room canvas {pointer-events:none;user-select:none;-webkit-user-select:none}
 .plant-room-inner {
@@ -54,14 +51,14 @@ html:has(.plant-room[open]) {overflow:hidden}
   justify-content:space-between;
 }
 .plant-room :where(button,a) {transition:transform .32s var(--settle),filter .24s,color .2s}
-.plant-room :where(button,a):hover {filter:brightness(1.14)}
+.plant-room :where(button,a):hover {filter:brightness(.98)}
 .plant-room :where(button):active {transform:scale(.953);filter:brightness(.92)}
 .room-tools {gap:10px}
 .room-key,.bench-action,.inspect-key,.exposure-error button {
-  background:var(--dark-key);
-  color:#faf9f8;
+  background:var(--key-face);
+  color:var(--text);
   border-radius:40px;
-  box-shadow:var(--key-edge);
+  box-shadow:var(--key-shadow);
   gap:8px;
   min-width:44px;
   height:44px;
@@ -70,15 +67,15 @@ html:has(.plant-room[open]) {overflow:hidden}
 .back-room {padding-left:14px}
 .back-room svg,.previous svg {rotate:180deg}
 .player {position:relative;overflow:hidden}
-.player svg {color:var(--gold);fill:var(--gold);stroke-linejoin:round}
+.player svg {color:var(--brass);fill:currentColor;stroke-linejoin:round}
 .player i {position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--gold);transform:scaleX(0);transform-origin:0 50%}
 .room-areas,.fit-selector {
-  background:#101012;
+  background:#e4e2db;
   border-radius:28px;
-  box-shadow:inset 0 2px 4px #000b,0 1px 1px #ffffff29;
+  box-shadow:inset 0 1px 3px #231e1345,0 1px 1px #fff;
 }
 .room-areas {position:absolute;left:50%;translate:-50% 0;gap:1px;padding:3px}
-.room-areas button {height:40px;width:40px;color:#bdbbc1;border-radius:50%}
+.room-areas button {height:44px;width:44px;color:var(--subtle);border-radius:50%}
 .room-areas span,.work-stud span,.work-index span {
   display:grid;place-items:center;
   border-radius:50%;
@@ -86,8 +83,8 @@ html:has(.plant-room[open]) {overflow:hidden}
   font:650 15px/1 var(--font);
   transition:color .22s,transform .42s var(--settle),box-shadow .28s;
 }
-.room-areas button:hover {color:#fff}
-.room-areas button:hover span {background:#303033}
+.room-areas button:hover {color:var(--text)}
+.room-areas button:hover span {background:var(--paper)}
 .room-areas button[aria-pressed=true] span,.work-stud span,.work-index button[data-hover=true] span {
   color:#2e1c07;
   background:var(--amber-key);
@@ -111,8 +108,8 @@ html:has(.plant-room[open]) {overflow:hidden}
   border-radius:clamp(17px,2.75cqh,30px);
   overflow:hidden;
   isolation:isolate;
-  background:#19191a;
-  box-shadow:0 1px 0 #ffffff18,0 10px 36px #0004;
+  background:var(--linen);
+  box-shadow:0 0 0 1px #25170618,0 14px 34px -16px #22160836;
   animation:expose .42s var(--ease-out);
 }
 .exposure,.exposure-art,.exposure .proof,.apparatus,.printed-gauge,.clamp-rig,.work-stops {
@@ -124,7 +121,7 @@ html:has(.plant-room[open]) {overflow:hidden}
 .exposure-art[data-ready=true] {opacity:1}
 .apparatus[data-ready=false] {visibility:hidden}
 .exposure-wait {position:absolute;left:50%;top:50%;translate:-50% -50%;pointer-events:none;border:2px solid #0006;border-top-color:#ffd55c; border-radius:100px;width:30px;height:30px;animation:waiting-plate .75s .34s infinite linear backwards}
-.exposure-error {position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:20px;text-align:center;padding:24px;background:#19191b}
+.exposure-error {position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:20px;text-align:center;padding:24px;background:var(--linen)}
 .exposure-error button {padding:0 14px}
 @keyframes waiting-plate {0%{transform:rotate(0);opacity:0}10%{opacity:1}100%{opacity:1;transform:rotate(360deg)}}
 @keyframes reveal-room {from {opacity:0}}
@@ -141,9 +138,9 @@ html:has(.plant-room[open]) {overflow:hidden}
   left:50%;translate:-50% -4px;
   white-space:nowrap;
   padding:7px 11px;
-  background:#18171a;
+  background:var(--paper);
   border-radius:22px;
-  box-shadow:var(--key-edge);
+  box-shadow:var(--key-shadow);
   font:540 14px var(--font);
   pointer-events:none;
   visibility:hidden;
@@ -157,10 +154,10 @@ html:has(.plant-room[open]) {overflow:hidden}
   margin-inline:auto;
   gap:clamp(5px,1.7vw,26px);
   font:550 clamp(14px,1.2vw,16px) var(--font);
-  color:#ebe9e8;
+  color:var(--text);
 }
 .work-index button {gap:10px;border-radius:40px;min-height:48px;padding-inline:9px}
-.work-index span {background:var(--dark-key);box-shadow:var(--key-edge);color:var(--gold)}
+.work-index span {background:var(--key-face);box-shadow:var(--key-shadow);color:var(--brass)}
 .plant-title,.work-area,.work-index small,.work-index svg {display:none}
 .plant-room[data-clean=true] .plant-room-inner {grid-template-rows:auto minmax(205px,1fr)}
 .plant-room[data-clean=true] .plant-hit {visibility:hidden}
@@ -170,61 +167,61 @@ html:has(.plant-room[open]) {overflow:hidden}
   gap:18px;
 }
 .part-readout {min-width:244px}
-.part-readout a {justify-content:flex-start;gap:7px}
-.part-readout a svg {color:#b7b5b1}
-.part-readout a:hover svg {color:var(--gold)}
+.part-readout a {justify-content:flex-start;gap:7px;min-height:44px;margin-block:-6px}
+.part-readout a svg {color:var(--muted)}
+.part-readout a:hover svg {color:var(--brass)}
 .part-readout h2 {font:575 clamp(21px,2vw,26px)/1.18 var(--font);letter-spacing:-.042em}
 .outcome {
   justify-content:flex-start;
   gap:8px;margin-top:6px;
-  font-size:15px;color:#cac8c8;
+  font-size:15px;color:var(--subtle);
   font-weight:465;
   font-variant-numeric:tabular-nums;
 }
 .outcome i,.starter-keys i {
   position:relative;
   width:8px;height:8px;
-  color:#ffc54d;
+  color:#c57800;
   border-radius:50%;
   background:currentColor;
-  box-shadow:0 0 10px currentColor,inset 0 -1px #0004;
+  box-shadow:0 0 6px color-mix(in srgb, currentColor 55%, transparent),inset 0 -1px #0004;
 }
 .outcome i::before,.starter-keys i::before {content:"";position:absolute;inset:1px 2px 55%;border-radius:50%;background:#fff9}
 .outcome i {animation:result-light .4s var(--settle)}
 @keyframes result-light {from {transform:scale(.35)} 60% {transform:scale(1.33)}}
-.outcome[data-state=ok] i {color:#75deb2}
-.outcome[data-state=attention] i {color:#ff855a}
-.outcome strong {color:var(--gold);font-weight:590}
-.outcome[data-state=attention] strong {color:#ff9674}
+.outcome[data-state=ok] i {color:#149758}
+.outcome[data-state=attention] i {color:#db500e}
+.outcome strong {color:var(--brass);font-weight:590}
+.outcome[data-state=attention] strong {color:#a73b10}
 .fit-selector {position:relative;padding:4px;isolation:isolate}
 .fit-selector button {
-  color:#b7b7bf;width:90px;height:42px;
+  color:var(--subtle);width:90px;height:44px;
   border-radius:24px;transition:color .2s;
 }
-.fit-selector button[aria-pressed=true] {color:#fff}
+.fit-selector button[aria-pressed=true] {color:var(--text)}
 .fit-selector::before {
   content:"";
   z-index:-1;
   position:absolute;
   inset:4px auto 4px 4px;
   width:calc(50% - 4px);
-  background:var(--dark-key);
-  border-radius:25px;box-shadow:var(--key-edge);
+  background:var(--key-face);
+  border-radius:25px;box-shadow:var(--key-shadow);
   transition:translate .41s var(--settle);
 }
 .fit-selector[data-fitted=false]::before {translate:100% 0}
 .plant-controls {width:243px;justify-content:flex-end}
 .wheel-control {width:100%;gap:11px}
-.wheel-control button {min-width:42px;height:44px;border-radius:50%;background:var(--dark-key);box-shadow:var(--key-edge)}
-.wheel-control input {min-width:45px;width:100%;height:44px;cursor:ew-resize;appearance:none;background:transparent;accent-color:var(--gold)}
-.wheel-control input::-webkit-slider-runnable-track {border-radius:4px;height:6px;background:linear-gradient(90deg,#ffbf36 0 var(--level),#09090a var(--level));box-shadow:0 1px #fff3,inset 0 1px 2px #0005}
+.wheel-control button {min-width:42px;height:44px;border-radius:50%;background:var(--key-face);box-shadow:var(--key-shadow)}
+.wheel-control input {min-width:45px;width:100%;height:44px;cursor:ew-resize;appearance:none;background:transparent;accent-color:var(--brass)}
+.wheel-control input::-webkit-slider-runnable-track {border-radius:4px;height:6px;background:linear-gradient(90deg,#ffbf36 0 var(--level),#d3d0c5 var(--level));box-shadow:0 1px #fff3,inset 0 1px 2px #0005}
 .wheel-control input::-webkit-slider-thumb {appearance:none;margin-top:-8px;width:22px;height:22px;border-radius:50%;background:linear-gradient(#fafafa,#ddd);box-shadow:inset 0 1px 1px #fff,0 2px 5px #0007}
 .bench-action {height:49px;min-width:166px;background:var(--amber-key);color:#2b1c08;box-shadow:var(--gold-edge);font-weight:620;padding:0 15px}
 .starter-keys {gap:10px}
 .starter-keys .bench-action,.inspect-key {height:48px;min-width:103px}
 .starter-keys i {color:#254437;background:#205332;box-shadow:inset 0 1px 3px #0008}
 .starter-keys [data-running=true] i {color:#a32713;background:currentColor}
-.inspect-key[aria-pressed=true] {color:var(--gold)}
+.inspect-key[aria-pressed=true] {color:var(--brass)}
 /* Hotspots are transparent. Light on the actual grip, pilot and glass is
    the feedback, with an equivalent keyboard control in the plinth. */
 .plant-hit {position:absolute;border-radius:50%;touch-action:manipulation;min-width:40px;min-height:40px;translate:-50% -50%;cursor:pointer}
@@ -359,8 +356,8 @@ html:has(.plant-room[open]) {overflow:hidden}
   }
   .part-readout h2 svg {width:.69em;height:.69em}
   .plant-title {font-size:clamp(32px,9vw,45px)}
-  .plant-title span {color:var(--gold)}
-  .work-area {display:block;font:530 clamp(14px,3.68vw,17px)/1.1 var(--font);color:#cfcbc6;margin:0 0 8px;letter-spacing:-.02em}
+  .plant-title span {color:var(--brass)}
+  .work-area {display:block;font:530 clamp(14px,3.68vw,17px)/1.1 var(--font);color:var(--subtle);margin:0 0 8px;letter-spacing:-.02em}
   .fit-selector {
     grid-row:4;
     width:min(64vw,320px);
@@ -386,11 +383,11 @@ html:has(.plant-room[open]) {overflow:hidden}
 @media (min-height:732px) and (max-aspect-ratio: 7/10), (min-height:985px) and (max-aspect-ratio: 4/5){
   .work-index {display:grid;grid-template-columns:1fr;gap:0;padding-inline:min(2vw,20px);text-align:left}
   .work-index button {justify-content:flex-start;border-radius:0;min-height:clamp(57px,7.78dvh,80px);font-size:clamp(16px,4.18vw,19px);line-height:1.16;gap:15px;text-align:left}
-  .work-index button:not(:last-child) {border-bottom:1px solid #ffffff15}
+  .work-index button:not(:last-child) {border-bottom:1px solid var(--edge)}
   .work-index button:active {transform:scale(.979)}
   .work-index button div {display:grid;gap:3px}
-  .work-index small {display:block;color:#b7b5b8;font-size:.83em;font-weight:445}
-  .work-index svg {display:block;color:#a7a5a4;margin-left:auto}
+  .work-index small {display:block;color:var(--subtle);font-size:.83em;font-weight:445}
+  .work-index svg {display:block;color:var(--muted);margin-left:auto}
   .work-index span {width:35px;height:35px;font-size:15px}
 }
 @media(max-height:525px) and (min-width:560px){

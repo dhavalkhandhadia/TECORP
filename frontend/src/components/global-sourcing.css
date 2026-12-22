@@ -1,15 +1,12 @@
-.sourcing .world {
-  background: radial-gradient(ellipse at 43% 5%, #4b4238, transparent 65%), var(--graphite);
-}
 .sourcing .orbit {
   position: relative;
   display: block;
   flex: 1;
-  min-height: 236px;
+  min-height: var(--art);
   background: transparent;
   cursor: grab;
   user-select: none;
-  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom;
 }
 .sourcing .orbit:active {
   cursor: grabbing !important;
@@ -24,28 +21,47 @@
 .network {
   pointer-events: none;
   container-type: size;
-  --r: min(42cqw, 22cqw + 92px, 66cqh);
+  --r: min(43cqw, 23.5cqw + 94px, 66cqh);
 }
 .map-view {
   overflow: hidden;
-  mask-image: linear-gradient(black 70%, transparent 82%);
+  mask-image: linear-gradient(black 72%, #000d 75%, transparent 83.5%);
   mask-size: 100% 200%;
   mask-position: bottom;
   transition: mask-position 0.4s var(--ease);
 }
-.map-view canvas {
+.globe-surface, .map-view canvas {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
 }
+.map-view canvas:not([data-ready]) { opacity: 0; }
+.map-view::before {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  left: 50%;
+  width: calc(var(--r) * 2);
+  aspect-ratio: 1;
+  translate: -50% 0;
+  top: calc(var(--r) * 50 / 352);
+  box-shadow: 0 8px 27px #34260c2b;
+  transition: opacity .22s;
+}
+.world[data-wide='true'] .map-view::before { opacity: 0; }
 .still-world {
   position: absolute;
   max-width: none;
-  width: calc(var(--r) * 660 / 237.2);
+  width: calc(var(--r) * 660 / 249.1);
   left: 50%;
   top: 0;
   translate: -50% 0;
+}
+/* The lower edge of the still is 420 / 249.1 radii from the top.
+   Fade both surfaces before that edge, even in a tall, narrow card. */
+.world[data-wide='false'] :is(.globe-surface, .still-world) {
+  mask-image: linear-gradient(black calc(var(--r) * 1.28), transparent calc(var(--r) * 1.68));
 }
 .world[data-wide='true'] .map-view {
   mask-position: top;
@@ -56,8 +72,6 @@
   translate: -50% -52%;
 }
 .world .card-copy {
-  position: relative;
-  padding-top: 0;
   transition: opacity 0.24s 0.14s;
 }
 .world[data-wide='true'] .card-copy {
@@ -69,10 +83,10 @@
   z-index: 2;
   pointer-events: none;
   top: 22px;
-  left: 24px;
-  font-size: 12px;
+  left: 27px;
+  font-size: 13px;
   font-weight: 540;
-  color: #e0dbd4;
+  color: var(--subtle);
 }
 .world-title,
 .route-controls {
@@ -81,19 +95,18 @@
   justify-content: space-between;
 }
 .world-title {
-  height: clamp(28px, 2.8vw, 38.08px);
+  min-height: 1.12em;
 }
 .world p {
-  min-height: 2.96em;
   text-wrap: pretty;
 }
 .route-controls {
-  margin-right: -7px;
+  margin: -6px -13px -6px 0;
 }
 .route-controls button {
-  width: 28px;
-  height: 40px;
-  border-radius: 15px;
+  width: clamp(40px, 7.85cqw, 44px);
+  height: 44px;
+  border-radius: 17px;
   display: grid;
   place-items: center;
 }
@@ -102,11 +115,8 @@
   width: 8px;
   height: 8px;
   border-radius: 8px;
-  background: #84848a;
-  box-shadow:
-    0 0 0 2px #121214,
-    0 2px 1px 1px #ffffff30,
-    inset 0 1.5px 2px #0008;
+  background: linear-gradient(#77756f, #a6a49d);
+  box-shadow: 0 1px #fff, inset 0 1px 1px #0003;
   transition:
     width 0.38s cubic-bezier(0.2, 1.55, 0.42, 1),
     background 0.28s,
@@ -114,28 +124,24 @@
     scale 0.26s var(--ease);
 }
 .route-controls button:hover::before {
-  background: #dddce2;
+  background: #5b5347;
   scale: 1.2;
 }
 .route-controls button[aria-pressed='true']::before {
   width: 18px;
-  background: var(--amber);
-  box-shadow:
-    0 0 0 2px #141416,
-    0 1px 2px 2px #ffffff12,
-    inset 0 1px 1px #fff9,
-    0 0 12px #ffac258c;
+  background: linear-gradient(#ffa508, #e97f00);
+  box-shadow: inset 0 0 0 1px #9e57042b, 0 1px #fff;
 }
 .map-zoom {
   position: absolute;
-  right: 14px;
-  top: 14px;
+  right: 17px;
+  top: 17px;
   z-index: 4;
   display: grid;
   place-items: center;
-  width: 39px;
-  height: 39px;
-  color: #efedef;
+  width: 44px;
+  height: 44px;
+  color: #484742;
   background: var(--key-face);
   box-shadow: var(--key-shadow);
   border-radius: 50%;
@@ -144,8 +150,8 @@
     color 0.18s;
 }
 .map-zoom:hover {
-  color: var(--amber);
-  filter: brightness(1.13);
+  color: var(--brass);
+  filter: brightness(1.045);
 }
 .space-back {
   z-index: 1;
@@ -164,8 +170,8 @@
   left: calc(50% + var(--r) * var(--x));
   top: calc(var(--r) * (402 / 352 + var(--y)));
   translate: -50% -50%;
-  width: clamp(34px, 9cqw, 42px);
-  height: clamp(34px, 9cqw, 42px);
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   pointer-events: auto;
   -webkit-tap-highlight-color: transparent;
@@ -174,10 +180,15 @@
   display: none;
 }
 .world[data-wide='false'] .node {
-  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom;
 }
 .world[data-wide='true'] .node {
   top: calc(52% + var(--r) * var(--y));
+}
+.world[data-wide='true'] .node[data-flag='in'] {
+  /* Keep the UAE and the hub separately selectable on the smallest map. */
+  width: clamp(32px,10cqw,44px);
+  height: clamp(32px,10cqw,44px);
 }
 .world[data-wide='true'] .node:not([data-flag='in']) {
   cursor: zoom-in;
@@ -187,23 +198,15 @@
   left: calc(50% + 17px);
   top: 50%;
   translate: 0 -50%;
-  font: 590 13px/1.4 var(--font);
-  color: #f9f8f5;
-  letter-spacing: -0.014em;
+  font: 590 14px/1.18 var(--body);
+  color: #24221f;
+  letter-spacing: -.018em;
   white-space: nowrap;
-  text-shadow:
-    0 1px 2px #000,
-    0 0 7px #000c;
+  background-color: #f4f0e9f5;
+  text-shadow: 0 1px #fffd;
+  border-radius: 4px;
+  box-shadow: 0 0 6px 3px #f4f0e9db;
   pointer-events: none;
-}
-.node span::before {
-  content: '';
-  position: absolute;
-  inset: -4px -8px;
-  background: #10101261;
-  border-radius: 16px;
-  z-index: -1;
-  filter: blur(5px);
 }
 .node b {
   font: inherit;
@@ -224,7 +227,7 @@
   z-index: 1;
 }
 .node[data-shown='true'] span {
-  color: #ffe2a2;
+  color: #814000;
 }
 .world[data-wide='true'] .node span {
   opacity: 0;
@@ -237,74 +240,38 @@
   opacity: 1;
   transform: none;
 }
-@container (max-width:520px) {
-  .node span {
-    font-size: 11px;
-  }
-  .world[data-wide='false'] .node:not([data-flag='ae']) span,
+@container (max-width: 570px) {
+  .node span { font-size: clamp(11.5px, 3.45cqw, 13px); }
+  .world[data-wide='false'] .node:not([data-flag='ae']):not([data-flag='de']):not([data-flag='jp']):not([data-flag='in']) span,
   .world[data-wide='true'] .node span {
     left: 50%;
     right: auto;
-    top: calc(50% + 15px);
+    top: calc(50% + 14px);
     translate: -50% 0;
   }
-  .world[data-wide='false']:has(.node[data-flag='ae']:not([hidden])) .node[data-flag='in'] span {
-    top: 50%;
-    left: calc(50% + 14px);
-    translate: 0 -50%;
+  .world[data-wide='true'] .node[data-flag='za'] span { margin-left: 10px; }
+  .route-controls button::before { width: 7px; height: 7px; }
+  .route-controls button[aria-pressed='true']::before { width: 14px; }
+  .route-controls { margin-right: -12px; }
+  .sample-route { top: 16px; left: 17px; font-size: 11.5px; }
+  .map-zoom { top: 8px; right: 8px; border: 5px solid transparent; background-clip: padding-box; box-shadow: none; }
+  .map-zoom::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    box-shadow: var(--key-shadow);
   }
-  .world[data-wide='true'] .node[data-flag='za'] span {
-    margin-left: 10px;
-  }
+  .map-zoom svg { width:16px; height:16px; }
 }
-@media (min-width: 731px) and (max-width: 1000px) {
-  .sourcing .orbit {
-    flex: auto;
-    aspect-ratio: 2.52;
-  }
-  .world p {
-    min-height: 0;
-  }
+/* Give each route a full tap target before it crowds the heading. */
+@container (max-width: 484px) {
+  .world-title { flex-direction: column-reverse; align-items: flex-start; gap: 8px; }
+  .route-controls { align-self: center; margin: -19px 0 -4px; }
+  .route-controls button { width: min(44px, 14.5cqw); }
 }
-@media (max-width: 730px) {
-  .sourcing .orbit {
-    min-height: 0;
-    aspect-ratio: 1.75;
-    flex: auto;
-  }
-  .map-view {
-    mask-image: linear-gradient(black 70%, transparent 80%);
-  }
-  .world p {
-    min-height: 0;
-  }
-  .sample-route {
-    top: 15px;
-    left: 17px;
-    font-size: 10.5px;
-  }
-  .map-zoom {
-    width: 36px;
-    height: 36px;
-    right: 11px;
-    top: 11px;
-  }
-  .map-zoom svg {
-    width: 15px;
-    height: 15px;
-  }
-  .sourcing .world h3 {
-    font-size: clamp(17px, 5.67vw, 25px);
-  }
-  .route-controls button {
-    width: 24px;
-    height: 39px;
-  }
-}
-@media (max-width: 345px) {
-  .sourcing .world h3 {
-    font-size: 16.5px;
-  }
+@container (max-width: 341px) {
+  .node span { font-size: 11.5px; }
 }
 .sourcing.paused .world *,
 .sourcing.paused .world *::before {
